@@ -10,8 +10,8 @@
  * 6. Appeler initSupabase() depuis admin/index.html pour activer la sync
  */
 
-const SUPABASE_URL = 'VOTRE_URL_SUPABASE'; // ex: https://xxxx.supabase.co
-const SUPABASE_ANON_KEY = 'VOTRE_ANON_KEY'; // clé anon publique
+const SUPABASE_URL = 'https://kudpduceglskljzzwlzb.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_asaw-10ckpg1khGq1sJytw_EJthT1df';
 
 // Client Supabase (nécessite le CDN ou npm @supabase/supabase-js)
 let supabaseClient = null;

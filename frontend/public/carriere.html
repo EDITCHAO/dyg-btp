@@ -366,6 +366,14 @@
 </footer>
 
 <script src="js/nav.js?v=1" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// ---- Supabase init ----
+const _SB_URL = 'https://kudpduceglskljzzwlzb.supabase.co';
+const _SB_KEY = 'sb_publishable_asaw-10ckpg1khGq1sJytw_EJthT1df';
+let _sb = null;
+try { _sb = window.supabase.createClient(_SB_URL, _SB_KEY); } catch(e) {}
+</script>
 <script>
 // ============================================================
 // CARRIÈRE — Sélection d'offre et synchronisation formulaire
@@ -488,6 +496,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const existing = JSON.parse(localStorage.getItem('dyg_candidatures') || '[]');
         existing.unshift(candidature);
         localStorage.setItem('dyg_candidatures', JSON.stringify(existing));
+
+        // Supabase
+        if (typeof _sb !== 'undefined' && _sb) {
+            _sb.from('candidatures').insert([candidature])
+               .then(({error}) => { if (error) console.warn('Supabase candidature:', error.message); else console.log('✅ Candidature sauvegardée Supabase'); });
+        }
 
         // Feedback
         if (status) {
