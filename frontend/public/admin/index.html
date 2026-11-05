@@ -33,14 +33,18 @@ table{border-collapse:collapse;width:100%}
    TOPBAR
    ================================================ */
 .tb{
-  position:fixed;top:0;left:0;right:0;height:var(--th);
+  position:fixed;top:0;left:0;right:0;height:70px;
   background:var(--p);display:flex;align-items:center;
   justify-content:space-between;padding:0 1.5rem;
   z-index:1000;gap:1rem;
   box-shadow:0 2px 12px rgba(0,0,0,.25);
 }
 .tb-l{display:flex;align-items:center;gap:.8rem;flex-shrink:0}
-.tb-logo{height:34px;width:auto;filter:brightness(0) invert(1);display:block}
+.tb-logo-wrap{
+  background:#fff;border-radius:10px;
+  padding:4px 8px;display:flex;align-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
 .tb-name{color:#fff;font-size:.95rem;font-weight:700;letter-spacing:.04em}
 .tb-tag{
   background:var(--acc);color:#fff;font-size:.58rem;font-weight:800;
@@ -88,8 +92,8 @@ table{border-collapse:collapse;width:100%}
    ================================================ */
 .layout{
   display:flex;
-  margin-top:var(--th);
-  min-height:calc(100vh - var(--th));
+  margin-top:70px;
+  min-height:calc(100vh - 70px);
 }
 
 /* ================================================
@@ -98,7 +102,7 @@ table{border-collapse:collapse;width:100%}
 .sb{
   width:var(--sw);background:var(--w);
   border-right:1px solid var(--bd);
-  position:fixed;top:var(--th);bottom:0;left:0;
+  position:fixed;top:70px;bottom:0;left:0;
   overflow-y:auto;display:flex;flex-direction:column;
   z-index:100;
 }
@@ -147,7 +151,7 @@ table{border-collapse:collapse;width:100%}
 .main{
   margin-left:var(--sw);padding:2rem;
   flex:1;width:calc(100% - var(--sw));
-  min-height:calc(100vh - var(--th));
+  min-height:calc(100vh - 70px);
 }
 
 /* ================================================
@@ -335,9 +339,8 @@ tbody tr:last-child td{border-bottom:none}
 <!-- TOPBAR -->
 <div class="tb">
   <div class="tb-l">
-    <img class="tb-logo" src="../logo-dyg-btp.png" alt="DYG-BTP">
+    <img class="tb-logo" src="../logo-dyg-btp.png" alt="DYG-BTP" style="height:52px;width:auto;filter:none;mix-blend-mode:multiply">
     <div>
-      <span class="tb-name">DYG-BTP</span>
       <span class="tb-tag">BACK-OFFICE</span>
       <div class="tb-sub">Plateforme d'administration & gestion</div>
     </div>
