@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8" />
@@ -834,6 +834,30 @@
 
     </section>
 
+    <style>
+      .cms-public-section{padding:4rem max(5vw,1.25rem);background:#f7f8fa}
+      .cms-public-head{text-align:center;margin:0 auto 2rem;max-width:720px}
+      .cms-public-head h2{color:#1a2855;font-size:clamp(1.7rem,3vw,2.4rem);margin:.4rem 0}
+      .cms-public-head p{color:#64748b}
+      .cms-public-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;max-width:1200px;margin:auto}
+      .cms-public-card{background:#fff;border:1px solid #e5eaf0;border-radius:14px;overflow:hidden;box-shadow:0 5px 18px rgba(15,23,42,.06)}
+      .cms-public-card img{width:100%;height:175px;object-fit:cover}
+      .cms-public-card-body{padding:1rem 1.1rem}
+      .cms-public-card h3{font-size:1rem;color:#1a2855;margin:0 0 .45rem}
+      .cms-public-card p{font-size:.88rem;line-height:1.6;color:#64748b;margin:0}
+      .cms-partner-card{min-height:120px;display:grid;place-items:center;padding:1.2rem}
+      .cms-partner-card img{height:65px;max-width:100%;object-fit:contain}
+      @media(max-width:600px){.cms-public-section{padding:3rem 1rem}}
+    </style>
+    <section id="cms-partners" class="cms-public-section" hidden>
+      <div class="cms-public-head"><span class="about-inger-tag">NOS PARTENAIRES</span><h2>Ils nous font confiance</h2></div>
+      <div class="cms-public-grid" id="cms-partners-grid"></div>
+    </section>
+    <section id="cms-news" class="cms-public-section" hidden>
+      <div class="cms-public-head"><span class="about-inger-tag">ACTUALITÉS</span><h2>La vie de DYG-BTP</h2><p>Nos actualités, projets et opportunités.</p></div>
+      <div class="cms-public-grid" id="cms-news-grid"></div>
+    </section>
+
     <!-- Expertise Section — Design UX/UI Premium -->
     <section class="expertise-v2" id="expertise">
         <div class="exp-container">
@@ -1300,16 +1324,17 @@
     <script src="js/chatbot.js?v=3"></script>
     
     <!-- 6. Script principal du site -->
-    <script src="js/dyg.js?v=2"></script>
+    <script src="js/dyg.js?v=3"></script>
     
     <!-- 7. Architecture modulaire professionnelle -->
     <script src="js/main.js?v=1" defer></script>
     <!-- 8. Navigation Pill -->
     <script src="js/nav.js?v=1" defer></script>
-    <!-- 9. Témoignages Slider -->
-    <script src="js/temoignages.js?v=1" defer></script>
+    <!-- 9. Témoignages Slider — avec sync admin -->
+    <script src="js/temoignages.js?v=2" defer></script>
+
     <!-- 10. Réalisations Lightbox -->
-    <script src="js/realisations.js?v=1" defer></script>
+    <script src="js/realisations.js?v=2" defer></script>
     <!-- 12. FAQ accordion -->
     <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -1341,8 +1366,12 @@
         'use strict';
         const SB_URL = 'https://kudpduceglskljzzwlzb.supabase.co';
         const SB_KEY = 'sb_publishable_asaw-10ckpg1khGq1sJytw_EJthT1df';
-        let sb = null;
-        try { sb = window.supabase.createClient(SB_URL, SB_KEY); console.log('✅ Supabase connecté'); } catch(e) {}
+        let sb = window.DYG_SUPABASE_CLIENT || null;
+        try {
+            if (!sb) sb = window.supabase.createClient(SB_URL, SB_KEY);
+            window.DYG_SUPABASE_CLIENT = sb;
+            console.log('Supabase connecté');
+        } catch(e) {}
 
         document.addEventListener('DOMContentLoaded', () => {
             const form = document.getElementById('contact-form');
@@ -1362,28 +1391,59 @@
                     domaine:     fd.get('domaine') || '',
                     message:     fd.get('message') || '',
                     statut:      'nouveau',
+                    source:      'formulaire_site',
+                    date:        new Date().toISOString(),
                     lu:          false,
                     created_at:  new Date().toISOString()
                 };
+                const table = data.prestation || data.domaine ? 'devis' : 'messages';
+                const submission = table === 'devis' ? data : {
+                    prenom: data.prenom, nom: data.nom, email: data.email,
+                    telephone: data.telephone, message: data.message,
+                    statut: data.statut, source: data.source, date: data.date,
+                    created_at: data.created_at, lu: data.lu
+                };
+                const localId = window.crypto?.randomUUID?.() || `local-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 
                 // 1. localStorage (toujours)
                 try {
-                    const arr = JSON.parse(localStorage.getItem('dyg_devis') || '[]');
-                    arr.unshift(data);
-                    localStorage.setItem('dyg_devis', JSON.stringify(arr));
+                    const key = `dyg_${table}`;
+                    const arr = JSON.parse(localStorage.getItem(key) || '[]');
+                    arr.unshift({ ...submission, _local_id: localId });
+                    localStorage.setItem(key, JSON.stringify(arr));
+                    const pending = JSON.parse(localStorage.getItem('dyg_pending_submissions') || '[]');
+                    pending.push({ type: table, local_id: localId, data: submission });
+                    localStorage.setItem('dyg_pending_submissions', JSON.stringify(pending));
                 } catch(err) {}
 
                 // 2. Supabase (si disponible)
+                let delivered = false;
                 if (sb) {
-                    const { error } = await sb.from('devis').insert([data]);
-                    if (error) console.warn('Supabase devis error:', error.message);
-                    else console.log('✅ Devis sauvegardé dans Supabase');
+                    const { error } = await sb.from(table).insert([submission]);
+                    if (error) console.warn('Supabase submission error:', error.message);
+                    else {
+                        delivered = true;
+                        const pending = JSON.parse(localStorage.getItem('dyg_pending_submissions') || '[]')
+                            .filter(item => item.local_id !== localId);
+                        localStorage.setItem('dyg_pending_submissions', JSON.stringify(pending));
+                        const key = `dyg_${table}`;
+                        const local = JSON.parse(localStorage.getItem(key) || '[]');
+                        const entry = local.find(item => item._local_id === localId);
+                        if (entry) {
+                            delete entry._local_id;
+                            localStorage.setItem(key, JSON.stringify(local));
+                        }
+                        console.log('Soumission sauvegardée dans Supabase :', table);
+                    }
                 }
 
                 // Feedback
                 const status = document.getElementById('form-status');
                 if (status) {
-                    status.innerHTML = '<div style="color:#22c55e;font-weight:600;margin-top:.8rem;padding:1rem;background:#dcfce7;border-radius:8px"><i class="fas fa-check-circle"></i> Demande envoyée ! Nous vous recontactons sous 24h.</div>';
+                    const message = delivered
+                        ? (table === 'devis' ? 'Demande envoyée ! Nous vous recontactons sous 24h.' : 'Message envoyé ! Nous vous répondrons rapidement.')
+                        : 'Soumission enregistrée sur cet appareil. Elle sera synchronisée dès qu’un administrateur se connectera.';
+                    status.innerHTML = `<div style="color:${delivered ? '#22c55e' : '#b45309'};font-weight:600;margin-top:.8rem;padding:1rem;background:${delivered ? '#dcfce7' : '#fef3c7'};border-radius:8px"><i class="fas ${delivered ? 'fa-check-circle' : 'fa-clock'}"></i> ${message}</div>`;
                     setTimeout(() => { status.innerHTML = ''; }, 5000);
                 }
                 form.reset();
@@ -1391,6 +1451,7 @@
         });
     })();
     </script>
+    <script src="js/cms-content.js?v=2"></script>
 
 </body>
 </html>
