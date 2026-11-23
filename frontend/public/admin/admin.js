@@ -2311,6 +2311,11 @@ async function renderOffres(items) {
         offres = offres.map((item, index) => ({ ...item, _sourceIndex: index }));
     }
 
+    // Pré-charger le cache candidatures si absent (nécessaire pour le compteur par offre)
+    if (!window._cache['candidatures']) {
+        try { window._cache['candidatures'] = await getData('candidatures'); } catch(e) { window._cache['candidatures'] = []; }
+    }
+
     setTxt('off-total',  offres.length);
     setTxt('off-emploi', offres.filter(o => o.type === 'emploi').length);
     setTxt('off-stage',  offres.filter(o => o.type === 'stage').length);
@@ -2329,7 +2334,7 @@ async function renderOffres(items) {
         const now = new Date();
         const expired = o.deadline && new Date(o.deadline) < now;
         const dl = o.deadline ? new Date(o.deadline).toLocaleDateString('fr-FR') : '—';
-        const cands = JSON.parse(localStorage.getItem('dyg_candidatures') || '[]')
+        const cands = (window._cache['candidatures'] || [])
             .filter(c => c.poste === o.titre).length;
         const publishedDate = o.created_at || o.date;
         const pubDate = publishedDate ? new Date(publishedDate).toLocaleDateString('fr-FR') : '—';
@@ -2463,10 +2468,6 @@ function deleteOffre(i) {
 // DEMANDES DE SERVICE
 // ============================================================
 
-function getDemandesService() {
-    return JSON.parse(localStorage.getItem('dyg_demandes_service') || '[]');
-}
-
 async function renderDemandesService(items) {
     const tbody = document.getElementById('tb-ds');
     if (!tbody) return;
@@ -2521,7 +2522,7 @@ async function filterDemandesService() {
 }
 
 async function changeStatutDS(idx, statut) {
-    const arr = window._cache.demandes_service || getDemandesService();
+    const arr = window._cache.demandes_service || [];
     if (arr[idx]) {
         const previous = arr[idx].statut;
         arr[idx].statut = statut;
@@ -2533,7 +2534,8 @@ async function changeStatutDS(idx, statut) {
                 return;
             }
         } else {
-            localStorage.setItem('dyg_demandes_service', JSON.stringify(arr));
+            showNotice('Connectez-vous à Supabase pour modifier le statut.', true);
+            return;
         }
     }
     renderDashboard();
@@ -2541,7 +2543,7 @@ async function changeStatutDS(idx, statut) {
 }
 
 function showDetailDS(idx) {
-    const arr = window._cache.demandes_service || getDemandesService();
+    const arr = window._cache.demandes_service || [];
     if (!arr[idx]) return;
     showDetail('demandes_service', idx);
     document.getElementById('m-ttl').textContent = 'Détail de la demande de service';
