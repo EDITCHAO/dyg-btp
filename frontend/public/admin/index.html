@@ -1,18 +1,18 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DYG-BTP — Back-Office</title>
-<link rel="icon" type="image/png" href="../logo-dyg-btp.png">
+<link rel="icon" type="image/png" href="/logo-dyg-btp.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 /* ================================================
    RESET TOTAL — CSS Admin Self-Contained
    ================================================ */
-html{font-size:14px;height:100%}
+html{font-size:15px;height:100%}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f4f9;color:#1e293b;line-height:1.5;height:100%;overflow-x:hidden}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f4f9;color:#1e293b;line-height:1.6;height:100%;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
 input,select,textarea{font-family:inherit;outline:none}
@@ -25,7 +25,7 @@ table{border-collapse:collapse;width:100%}
   --p:#1a2855;--pl:#2c5f7f;--acc:#f59e0b;
   --bg:#f0f4f9;--w:#fff;--bd:#e2e8f0;
   --tx:#1e293b;--ts:#64748b;
-  --sw:240px;--th:60px;--r:10px;
+  --sw:260px;--th:70px;--r:10px;
   --sh:0 2px 12px rgba(0,0,0,.07);
 }
 
@@ -33,58 +33,58 @@ table{border-collapse:collapse;width:100%}
    TOPBAR
    ================================================ */
 .tb{
-  position:fixed;top:0;left:0;right:0;height:70px;
+  position:fixed;top:0;left:0;right:0;height:72px;
   background:var(--p);display:flex;align-items:center;
-  justify-content:space-between;padding:0 1.5rem;
+  justify-content:space-between;padding:0 1.8rem;
   z-index:1000;gap:1rem;
   box-shadow:0 2px 12px rgba(0,0,0,.25);
 }
-.tb-l{display:flex;align-items:center;gap:.8rem;flex-shrink:0}
+.tb-l{display:flex;align-items:center;gap:1rem;flex-shrink:0}
 .tb-logo-wrap{
   background:#fff;border-radius:10px;
-  padding:4px 8px;display:flex;align-items:center;
-  box-shadow:0 2px 8px rgba(0,0,0,.15);
+  padding:5px 10px;display:flex;align-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
 }
-.tb-name{color:#fff;font-size:.95rem;font-weight:700;letter-spacing:.04em}
+.tb-name{color:#fff;font-size:1.05rem;font-weight:700;letter-spacing:.04em}
 .tb-tag{
-  background:var(--acc);color:#fff;font-size:.58rem;font-weight:800;
-  padding:.17rem .44rem;border-radius:4px;letter-spacing:.06em;
+  background:var(--acc);color:#fff;font-size:.65rem;font-weight:800;
+  padding:.2rem .5rem;border-radius:4px;letter-spacing:.06em;
   margin-left:.3rem;vertical-align:middle;
 }
-.tb-sub{color:rgba(255,255,255,.45);font-size:.68rem;margin-left:.3rem}
-.tb-c{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
-.rl{color:rgba(255,255,255,.6);font-size:.75rem}
+.tb-sub{color:rgba(255,255,255,.5);font-size:.72rem;margin-left:.3rem}
+.tb-c{display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+.rl{color:rgba(255,255,255,.65);font-size:.82rem}
 .rb{
-  padding:.36rem .85rem;border-radius:20px;
+  padding:.42rem 1rem;border-radius:20px;
   border:1px solid rgba(255,255,255,.2);
   background:rgba(255,255,255,.08);
-  color:rgba(255,255,255,.6);
-  font-size:.73rem;font-weight:600;transition:all .2s;cursor:pointer;
+  color:rgba(255,255,255,.65);
+  font-size:.8rem;font-weight:600;transition:all .2s;cursor:pointer;
 }
 .rb.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .rb:hover:not(.on){background:rgba(255,255,255,.18);color:#fff}
-.tb-r{display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+.tb-r{display:flex;align-items:center;gap:.7rem;flex-shrink:0}
 .btn-sync{
-  padding:.4rem .9rem;border-radius:7px;
-  background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);
-  font-size:.76rem;font-weight:600;
-  display:inline-flex;align-items:center;gap:.35rem;
+  padding:.48rem 1.1rem;border-radius:7px;
+  background:rgba(255,255,255,.1);color:rgba(255,255,255,.9);
+  font-size:.82rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:.4rem;
   transition:all .2s;cursor:pointer;border:none;
 }
 .btn-sync:hover{background:rgba(255,255,255,.2);color:#fff}
 .btn-site{
-  padding:.4rem .9rem;border-radius:7px;
+  padding:.48rem 1.1rem;border-radius:7px;
   background:var(--acc);color:#fff;
-  font-size:.76rem;font-weight:600;
-  display:inline-flex;align-items:center;gap:.35rem;
+  font-size:.82rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:.4rem;
   transition:all .2s;text-decoration:none;
 }
 .btn-site:hover{background:#d97706}
 .av{
-  width:34px;height:34px;border-radius:50%;
+  width:38px;height:38px;border-radius:50%;
   background:rgba(255,255,255,.2);color:#fff;
   display:flex;align-items:center;justify-content:center;
-  font-weight:700;font-size:.78rem;flex-shrink:0;
+  font-weight:700;font-size:.85rem;flex-shrink:0;
 }
 
 /* ================================================
@@ -92,8 +92,8 @@ table{border-collapse:collapse;width:100%}
    ================================================ */
 .layout{
   display:flex;
-  margin-top:70px;
-  min-height:calc(100vh - 70px);
+  margin-top:72px;
+  min-height:calc(100vh - 72px);
 }
 
 /* ================================================
@@ -102,56 +102,56 @@ table{border-collapse:collapse;width:100%}
 .sb{
   width:var(--sw);background:var(--w);
   border-right:1px solid var(--bd);
-  position:fixed;top:70px;bottom:0;left:0;
+  position:fixed;top:72px;bottom:0;left:0;
   overflow-y:auto;display:flex;flex-direction:column;
   z-index:100;
 }
 .sb-nav{flex:1;padding:.8rem 0}
 .sec-ttl{
-  font-size:.6rem;font-weight:700;letter-spacing:.14em;
+  font-size:.65rem;font-weight:700;letter-spacing:.14em;
   text-transform:uppercase;color:var(--ts);
-  padding:1rem 1.2rem .35rem;display:block;
+  padding:1.1rem 1.3rem .4rem;display:block;
 }
 .ni{
-  display:flex;align-items:center;gap:.65rem;
-  padding:.65rem 1.2rem;color:var(--ts);
-  font-size:.83rem;font-weight:500;
+  display:flex;align-items:center;gap:.75rem;
+  padding:.75rem 1.3rem;color:var(--ts);
+  font-size:.9rem;font-weight:500;
   background:transparent;border:none;
   width:100%;text-align:left;
   cursor:pointer;transition:all .18s;
   border-right:3px solid transparent;
 }
-.ni i{width:15px;font-size:.88rem;flex-shrink:0}
+.ni i{width:16px;font-size:.95rem;flex-shrink:0}
 .ni:hover{background:#f1f5f9;color:var(--p)}
 .ni.on{background:#eff6ff;color:var(--p);border-right-color:var(--p);font-weight:600}
 .bdg{
   margin-left:auto;background:var(--p);color:#fff;
-  font-size:.6rem;font-weight:700;
-  padding:.1rem .4rem;border-radius:10px;min-width:18px;
+  font-size:.62rem;font-weight:700;
+  padding:.1rem .45rem;border-radius:10px;min-width:20px;
   text-align:center;line-height:1.5;
 }
 .bdg.o{background:var(--acc)}
 .bdg.r{background:#ef4444}
 .bdg.b{background:#3b82f6}
-.sb-ft{padding:.9rem 1.2rem;border-top:1px solid var(--bd)}
-.u-inf{display:flex;align-items:center;gap:.65rem}
+.sb-ft{padding:1rem 1.3rem;border-top:1px solid var(--bd)}
+.u-inf{display:flex;align-items:center;gap:.75rem}
 .u-av{
-  width:32px;height:32px;border-radius:50%;
+  width:36px;height:36px;border-radius:50%;
   background:var(--p);color:#fff;
   display:flex;align-items:center;justify-content:center;
-  font-weight:700;font-size:.73rem;flex-shrink:0;
+  font-weight:700;font-size:.78rem;flex-shrink:0;
 }
-.u-nm{font-size:.83rem;font-weight:600;color:var(--tx)}
-.u-st{font-size:.7rem;color:var(--ts);display:flex;align-items:center;gap:.3rem;margin-top:.1rem}
+.u-nm{font-size:.9rem;font-weight:600;color:var(--tx)}
+.u-st{font-size:.74rem;color:var(--ts);display:flex;align-items:center;gap:.3rem;margin-top:.1rem}
 .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block;flex-shrink:0}
 
 /* ================================================
    MAIN
    ================================================ */
 .main{
-  margin-left:var(--sw);padding:2rem;
+  margin-left:var(--sw);padding:2rem 2.2rem;
   flex:1;width:calc(100% - var(--sw));
-  min-height:calc(100vh - 70px);
+  min-height:calc(100vh - 72px);
 }
 
 /* ================================================
@@ -163,23 +163,23 @@ table{border-collapse:collapse;width:100%}
 .ph{
   display:flex;align-items:flex-start;
   justify-content:space-between;gap:1rem;
-  margin-bottom:1.8rem;flex-wrap:wrap;
+  margin-bottom:2rem;flex-wrap:wrap;
 }
 .ph h1{
-  font-size:1.45rem;font-weight:700;color:var(--p);
-  display:flex;align-items:center;gap:.5rem;line-height:1.2;
+  font-size:1.6rem;font-weight:700;color:var(--p);
+  display:flex;align-items:center;gap:.55rem;line-height:1.2;
 }
-.ph h1 i{font-size:1.1rem;color:var(--pl)}
-.ph-sub{color:var(--ts);font-size:.85rem;margin-top:.3rem}
+.ph h1 i{font-size:1.25rem;color:var(--pl)}
+.ph-sub{color:var(--ts);font-size:.92rem;margin-top:.35rem}
 
-.btn-r{padding:.48rem 1.1rem;border-radius:8px;background:#f1f5f9;color:var(--ts);font-size:.79rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;border:none;transition:all .2s;white-space:nowrap}
-.btn-e{padding:.48rem 1.1rem;border-radius:8px;background:#ecfdf5;color:#059669;font-size:.79rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;border:none;transition:all .2s;white-space:nowrap}
+.btn-r{padding:.55rem 1.2rem;border-radius:8px;background:#f1f5f9;color:var(--ts);font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;border:none;transition:all .2s;white-space:nowrap}
+.btn-e{padding:.55rem 1.2rem;border-radius:8px;background:#ecfdf5;color:#059669;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;border:none;transition:all .2s;white-space:nowrap}
 .btn-e:hover{background:#059669;color:#fff}
-.btn-a{padding:.48rem 1.1rem;border-radius:8px;background:var(--p);color:#fff;font-size:.79rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;border:none;transition:all .2s;white-space:nowrap}
+.btn-a{padding:.55rem 1.2rem;border-radius:8px;background:var(--p);color:#fff;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;border:none;transition:all .2s;white-space:nowrap}
 .btn-a:hover{background:var(--pl)}
-.btn-sv{padding:.48rem 1.1rem;border-radius:8px;background:#22c55e;color:#fff;font-size:.79rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;border:none;transition:all .2s}
+.btn-sv{padding:.55rem 1.2rem;border-radius:8px;background:#22c55e;color:#fff;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;border:none;transition:all .2s}
 .btn-sv:hover{background:#16a34a}
-.btn-cn{padding:.48rem 1.1rem;border-radius:8px;background:#f1f5f9;color:var(--ts);font-size:.79rem;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.btn-cn{padding:.55rem 1.2rem;border-radius:8px;background:#f1f5f9;color:var(--ts);font-size:.85rem;font-weight:600;cursor:pointer;border:none;transition:all .2s}
 
 /* ================================================
    KPI
@@ -191,16 +191,16 @@ table{border-collapse:collapse;width:100%}
 }
 .kpi-c{
   background:var(--w);border-radius:var(--r);
-  padding:1.2rem 1.3rem;
+  padding:1.3rem 1.5rem;
   box-shadow:var(--sh);border:1px solid var(--bd);
   transition:transform .2s,box-shadow .2s;
 }
 .kpi-c:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.1)}
 .kpi-t{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
-.kpi-l{font-size:.58rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ts);line-height:1.3}
-.kpi-t i{font-size:1.1rem;flex-shrink:0}
-.kpi-n{font-size:2.4rem;font-weight:800;color:var(--p);line-height:1;margin-bottom:.4rem}
-.kpi-m{font-size:.68rem;line-height:1.4}
+.kpi-l{font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ts);line-height:1.3}
+.kpi-t i{font-size:1.2rem;flex-shrink:0}
+.kpi-n{font-size:2.6rem;font-weight:800;color:var(--p);line-height:1;margin-bottom:.4rem}
+.kpi-m{font-size:.74rem;line-height:1.4}
 .kpi-m.o{color:#d97706}.kpi-m.b{color:#2563eb}.kpi-m.g{color:#16a34a}.kpi-m.gr{color:var(--ts)}
 
 /* ================================================
@@ -208,14 +208,14 @@ table{border-collapse:collapse;width:100%}
    ================================================ */
 .ts-wrap{
   background:var(--w);border-radius:var(--r);
-  padding:1.5rem;box-shadow:var(--sh);
+  padding:1.6rem;box-shadow:var(--sh);
   border:1px solid var(--bd);margin-bottom:1.5rem;
 }
-.ts-h{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1rem;flex-wrap:wrap}
-.ts-h h2{font-size:.95rem;font-weight:700;color:var(--p);display:flex;align-items:center;gap:.38rem}
-.ts-h h2 i{font-size:.85rem;color:var(--pl)}
-.ts-sub{font-size:.75rem;color:var(--ts)}
-.ts-lnk{margin-left:auto;font-size:.75rem;color:var(--pl);font-weight:600;cursor:pointer}
+.ts-h{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1.1rem;flex-wrap:wrap}
+.ts-h h2{font-size:1rem;font-weight:700;color:var(--p);display:flex;align-items:center;gap:.4rem}
+.ts-h h2 i{font-size:.9rem;color:var(--pl)}
+.ts-sub{font-size:.8rem;color:var(--ts)}
+.ts-lnk{margin-left:auto;font-size:.8rem;color:var(--pl);font-weight:600;cursor:pointer}
 .ts-lnk:hover{text-decoration:underline}
 
 /* ================================================
@@ -224,44 +224,44 @@ table{border-collapse:collapse;width:100%}
 .tw{overflow-x:auto;border-radius:8px}
 table{min-width:500px}
 thead th{
-  background:#f8fafc;padding:.65rem 1rem;
-  text-align:left;font-size:.63rem;font-weight:700;
+  background:#f8fafc;padding:.75rem 1.1rem;
+  text-align:left;font-size:.68rem;font-weight:700;
   letter-spacing:.06em;text-transform:uppercase;
   color:var(--ts);border-bottom:1px solid var(--bd);
   white-space:nowrap;
 }
 tbody td{
-  padding:.72rem 1rem;border-bottom:1px solid #f1f5f9;
-  vertical-align:middle;color:var(--tx);
+  padding:.85rem 1.1rem;border-bottom:1px solid #f1f5f9;
+  vertical-align:middle;color:var(--tx);font-size:.9rem;
 }
 tbody tr:hover td{background:#f8fafc}
 tbody tr:last-child td{border-bottom:none}
 .es{text-align:center!important;padding:3rem 1rem!important;color:var(--ts)}
-.es i{font-size:2.2rem;margin-bottom:.8rem;display:block;opacity:.25}
-.es p{font-size:.9rem;font-weight:500;margin-bottom:.3rem}
-.es small{font-size:.73rem}
+.es i{font-size:2.5rem;margin-bottom:.8rem;display:block;opacity:.25}
+.es p{font-size:.95rem;font-weight:500;margin-bottom:.3rem}
+.es small{font-size:.78rem}
 
 /* ================================================
    STATUS + FILTERS + ACTIONS
    ================================================ */
-.st{display:inline-block;padding:.22rem .65rem;border-radius:20px;font-size:.68rem;font-weight:700;letter-spacing:.04em}
+.st{display:inline-block;padding:.28rem .75rem;border-radius:20px;font-size:.74rem;font-weight:700;letter-spacing:.04em}
 .st.gn{background:#dcfce7;color:#166534}
 .st.og{background:#fef3c7;color:#92400e}
 .st.rd{background:#fee2e2;color:#991b1b}
 .st.bl{background:#dbeafe;color:#1d4ed8}
 .st.gy{background:#f1f5f9;color:var(--ts)}
 
-.flt{display:flex;gap:.7rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.flt{display:flex;gap:.75rem;margin-bottom:1.3rem;flex-wrap:wrap}
 .flt select,.flt input{
-  padding:.5rem .9rem;border:1.5px solid var(--bd);border-radius:8px;
-  font-size:.82rem;color:var(--tx);background:var(--w);transition:border .2s;
+  padding:.58rem 1rem;border:1.5px solid var(--bd);border-radius:8px;
+  font-size:.88rem;color:var(--tx);background:var(--w);transition:border .2s;
 }
 .flt input{flex:1;min-width:180px}
 .flt select:focus,.flt input:focus{border-color:var(--pl)}
 
-.btn-ed{padding:.28rem .65rem;border-radius:6px;border:none;font-size:.76rem;font-weight:600;transition:all .2s;margin-right:.2rem;cursor:pointer;background:#eff6ff;color:#1d4ed8}
+.btn-ed{padding:.35rem .8rem;border-radius:6px;border:none;font-size:.82rem;font-weight:600;transition:all .2s;margin-right:.25rem;cursor:pointer;background:#eff6ff;color:#1d4ed8}
 .btn-ed:hover{background:#1d4ed8;color:#fff}
-.btn-dl{padding:.28rem .65rem;border-radius:6px;border:none;font-size:.76rem;font-weight:600;transition:all .2s;cursor:pointer;background:#fee2e2;color:#dc2626}
+.btn-dl{padding:.35rem .8rem;border-radius:6px;border:none;font-size:.82rem;font-weight:600;transition:all .2s;cursor:pointer;background:#fee2e2;color:#dc2626}
 .btn-dl:hover{background:#dc2626;color:#fff}
 
 /* ================================================
@@ -294,19 +294,72 @@ tbody tr:last-child td{border-bottom:none}
 /* ================================================
    SEO FORM
    ================================================ */
-.sf{background:var(--w);border-radius:var(--r);padding:2rem;box-shadow:var(--sh);border:1px solid var(--bd);max-width:680px}
-.fg{margin-bottom:1.1rem}
-.fg label{display:block;font-size:.78rem;font-weight:600;color:var(--tx);margin-bottom:.38rem}
-.fg input,.fg textarea{width:100%;padding:.65rem .9rem;border:1.5px solid var(--bd);border-radius:8px;font-size:.85rem;color:var(--tx);background:var(--w);resize:vertical;transition:border .2s}
+.sf{background:var(--w);border-radius:var(--r);padding:2rem;box-shadow:var(--sh);border:1px solid var(--bd);max-width:700px}
+.fg{margin-bottom:1.2rem}
+.fg label{display:block;font-size:.85rem;font-weight:600;color:var(--tx);margin-bottom:.42rem}
+.fg input,.fg textarea{width:100%;padding:.72rem 1rem;border:1.5px solid var(--bd);border-radius:8px;font-size:.92rem;color:var(--tx);background:var(--w);resize:vertical;transition:border .2s}
 .fg input:focus,.fg textarea:focus{border-color:var(--pl)}
+.fg select{width:100%;padding:.72rem 1rem;border:1.5px solid var(--bd);border-radius:8px;font-size:.92rem;color:var(--tx);background:var(--w);transition:border .2s}
+.fg select:focus{border-color:var(--pl)}
 
 /* ================================================
    DEPT TAGS + AVATAR
    ================================================ */
-.td-ad{background:#eff6ff;color:#1d4ed8;font-size:.68rem;font-weight:700;padding:.22rem .6rem;border-radius:20px}
-.td-tr{background:#fef9c3;color:#854d0e;font-size:.68rem;font-weight:700;padding:.22rem .6rem;border-radius:20px}
-.td-qh{background:#f0fdf4;color:#166534;font-size:.68rem;font-weight:700;padding:.22rem .6rem;border-radius:20px}
-.avsm{width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.68rem}
+.td-ad{background:#eff6ff;color:#1d4ed8;font-size:.72rem;font-weight:700;padding:.22rem .6rem;border-radius:20px}
+.td-tr{background:#fef9c3;color:#854d0e;font-size:.72rem;font-weight:700;padding:.22rem .6rem;border-radius:20px}
+.td-qh{background:#f0fdf4;color:#166534;font-size:.72rem;font-weight:700;padding:.22rem .6rem;border-radius:20px}
+.avsm{width:32px;height:32px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.73rem}
+
+/* ================================================
+   TÉMOIGNAGES CARDS
+   ================================================ */
+.temo-card{
+  background:#fff;border-radius:14px;
+  border:2px solid #e2e8f0;
+  padding:1.4rem;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+  transition:all .22s;position:relative;
+  display:flex;flex-direction:column;gap:.9rem;
+}
+.temo-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(0,0,0,.1)}
+.temo-card.is-une{border-color:#f59e0b;box-shadow:0 2px 16px rgba(245,158,11,.18)}
+.temo-card-top{display:flex;align-items:center;gap:.9rem}
+.temo-card-avatar{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,#1a2855,#2c5f7f);
+  color:#fff;font-weight:800;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;overflow:hidden;
+}
+.temo-card-avatar img{width:100%;height:100%;object-fit:cover}
+.temo-card-info{flex:1;min-width:0}
+.temo-card-name{font-weight:700;font-size:.98rem;color:#1a2855;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.temo-card-role{font-size:.8rem;color:#f59e0b;font-weight:600;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.temo-card-badges{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.35rem}
+.temo-badge-une{background:#fef3c7;color:#92400e;font-size:.68rem;font-weight:800;padding:.18rem .55rem;border-radius:20px;display:inline-flex;align-items:center;gap:.3rem}
+.temo-badge-une i{color:#f59e0b}
+.temo-badge-pub{background:#dcfce7;color:#166534;font-size:.68rem;font-weight:700;padding:.18rem .55rem;border-radius:20px}
+.temo-badge-hide{background:#f1f5f9;color:#64748b;font-size:.68rem;font-weight:700;padding:.18rem .55rem;border-radius:20px}
+.temo-stars{color:#f59e0b;font-size:.95rem;letter-spacing:.05em;margin-bottom:.1rem}
+.temo-stars .empty{color:#e2e8f0}
+.temo-card-text{
+  font-size:.88rem;color:#475569;line-height:1.65;
+  font-style:italic;
+  border-left:3px solid #e2e8f0;
+  padding-left:.85rem;
+  flex:1;
+}
+.temo-card.is-une .temo-card-text{border-color:#f59e0b}
+.temo-card-actions{display:flex;gap:.5rem;padding-top:.5rem;border-top:1px solid #f1f5f9}
+.temo-card-add{
+  background:#fff;border:2px dashed #e2e8f0;border-radius:14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:220px;cursor:pointer;color:#94a3b8;
+  transition:all .2s;gap:.5rem;font-size:.9rem;font-weight:600;
+}
+.temo-card-add:hover{border-color:#2c5f7f;color:#2c5f7f;background:#eff6ff}
+.temo-card-add i{font-size:2rem;opacity:.4}
+.temo-card-add:hover i{opacity:1}
 
 /* ================================================
    MODAL
@@ -314,24 +367,88 @@ tbody tr:last-child td{border-bottom:none}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;padding:1rem}
 .modal.on{display:flex}
 .mc{background:var(--w);border-radius:var(--r);width:95%;max-width:580px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.mh{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.4rem;border-bottom:1px solid var(--bd)}
-.mh h3{font-size:.95rem;font-weight:700;color:var(--p)}
-.mx{background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--ts);line-height:1;transition:color .2s}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.5rem;border-bottom:1px solid var(--bd)}
+.mh h3{font-size:1.05rem;font-weight:700;color:var(--p)}
+.mx{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--ts);line-height:1;transition:color .2s}
 .mx:hover{color:var(--p)}
-.mb{padding:1.4rem}
-.mf{padding:.9rem 1.4rem;border-top:1px solid var(--bd);display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
-.mf select{padding:.45rem .75rem;border:1px solid var(--bd);border-radius:6px;font-size:.8rem}
-.dr{display:flex;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
-.dl{font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--ts);min-width:110px;padding-top:.1rem}
-.dv{font-size:.86rem;color:var(--tx);flex:1}
+.mb{padding:1.5rem}
+.mf{padding:1rem 1.5rem;border-top:1px solid var(--bd);display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.mf select{padding:.5rem .85rem;border:1px solid var(--bd);border-radius:6px;font-size:.85rem}
+.dr{display:flex;gap:1rem;margin-bottom:.8rem;flex-wrap:wrap}
+.dl{font-size:.76rem;font-weight:700;text-transform:uppercase;color:var(--ts);min-width:120px;padding-top:.1rem}
+.dv{font-size:.92rem;color:var(--tx);flex:1}
 
 /* ================================================
    RESPONSIVE
    ================================================ */
 @media(max-width:1280px){.kpi{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:1024px){.kpi{grid-template-columns:repeat(2,1fr)}.tb-sub{display:none}}
-@media(max-width:768px){.sb{display:none}.main{margin-left:0;width:100%;padding:1rem}.tb-c{display:none}.kpi{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.kpi{grid-template-columns:1fr}.tb{padding:0 1rem}}
+@media(max-width:1024px){.kpi{grid-template-columns:repeat(2,1fr)}.tb-sub{display:none}.main{padding:1.4rem}}
+@media(max-width:768px){.sb{display:flex;transform:translateX(-100%);transition:transform .25s;box-shadow:0 12px 32px rgba(0,0,0,.22)}.sb.open{transform:translateX(0)}.main{margin-left:0;width:100%;padding:1rem}.tb-c{display:none}.kpi{grid-template-columns:1fr 1fr}.tb{height:62px;padding:0 .8rem}.layout{margin-top:62px}.sb{top:62px}.tb-name{font-size:.9rem}.tb-logo-wrap{display:none}.mobile-nav{display:flex!important}}
+@media(max-width:520px){.kpi{grid-template-columns:1fr 1fr;gap:.55rem}.kpi-c{padding:.9rem}.kpi-n{font-size:2rem}.tb-r .btn-site{display:none}.ph h1{font-size:1.25rem}.ph-sub{font-size:.82rem}.ts-wrap{padding:1rem}.mc{width:100%}.flt>*{width:100%;min-width:0!important}.content-grid{grid-template-columns:1fr!important}}
+
+/* Admin CMS: interface compacte inspiree du frontend */
+:root{--acc:#f0640a;--bg:#f5f6f8;--sw:248px}
+.tb{height:66px;background:#070d1c;padding:0 1.35rem}
+.layout{margin-top:66px;min-height:calc(100vh - 66px)}
+.sb{top:66px;background:#080e1c;border-right:1px solid #202a3d}
+.sec-ttl{color:#9aa6ba;padding:.95rem 1rem .35rem}
+.ni{color:#d2d8e2;padding:.62rem 1rem;font-size:.84rem;border-radius:8px;margin:.08rem .55rem;width:calc(100% - 1.1rem);border-right:0}
+.ni:hover{background:#151e30;color:#fff}
+.ni.on{background:var(--acc);color:#fff;box-shadow:0 5px 14px rgba(240,100,10,.2)}
+.main{padding:1.65rem 1.8rem;background:#f5f6f8}
+.ph{margin-bottom:1.35rem}
+.ph h1{font-size:1.45rem}
+.kpi-c,.ts-wrap,.cc,.sf{border-radius:12px;box-shadow:0 2px 7px rgba(15,23,42,.05)}
+.btn-a,.btn-site{background:var(--acc)}
+.btn-a:hover,.btn-site:hover{background:#d95100}
+.btn-ed{border:1px solid #e7eaf0}
+.btn-sync{border:1px solid rgba(255,255,255,.15)}
+.content-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.content-card{background:#fff;border:1px solid #e1e5eb;border-radius:12px;overflow:hidden;box-shadow:0 2px 7px rgba(15,23,42,.05);display:flex;flex-direction:column;min-width:0}
+.content-card-media{height:154px;background:#edf0f4;position:relative}
+.content-card-media img{height:100%;width:100%;object-fit:cover}
+.content-card-body{padding:1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.content-card-body h3{font-size:1rem;color:var(--p);line-height:1.35}
+.content-card-body p{font-size:.84rem;color:#64748b;line-height:1.5}
+.content-card-actions{display:flex;gap:.45rem;margin-top:auto;padding-top:.5rem}
+.content-card-actions button{flex:1}
+.searchbar{width:100%;padding:.75rem 1rem;border:1px solid var(--bd);border-radius:9px;margin-bottom:1rem;background:#fff}
+.status-line{font-size:.8rem;color:var(--ts);margin-top:.15rem}
+.mobile-nav{display:none;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:.45rem .6rem}
+.auth-gate{position:fixed;inset:0;z-index:20000;background:rgba(4,9,20,.76);display:none;align-items:center;justify-content:center;padding:1rem}
+.auth-gate.on{display:flex}
+.auth-card{width:min(420px,100%);background:#fff;border-radius:16px;padding:1.5rem;box-shadow:0 24px 80px rgba(0,0,0,.3)}
+.auth-card h2{color:var(--p);margin-bottom:.3rem}
+.auth-card p{color:var(--ts);font-size:.9rem;margin-bottom:1rem}
+.auth-card input{width:100%;padding:.75rem .85rem;border:1px solid var(--bd);border-radius:8px;margin:.35rem 0}
+.auth-error{color:#b91c1c;font-size:.83rem;min-height:1.2rem;margin:.35rem 0}
+.media-card{cursor:pointer}
+.admin-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:1rem}
+.page-card,.service-admin-card{background:#fff;border:1px solid #e1e5eb;border-radius:12px;box-shadow:0 2px 7px rgba(15,23,42,.05);min-width:0}
+.page-card{padding:1.15rem;display:flex;flex-direction:column;gap:.65rem}
+.page-card-top,.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+.page-card-icon{width:40px;height:40px;border-radius:10px;background:#fff1e8;color:var(--acc);display:grid;place-items:center;font-size:1.1rem}
+.page-card h2,.service-admin-card h2{font-size:1rem;line-height:1.35;color:var(--p)}
+.page-card code{font-size:.78rem;color:var(--acc);font-family:ui-monospace,Consolas,monospace}
+.page-card p,.service-admin-card p{font-size:.84rem;color:#64748b;line-height:1.55;flex:1}
+.page-card-actions,.service-admin-actions{display:flex;gap:.45rem;border-top:1px solid #edf0f4;padding-top:.8rem;margin-top:.2rem}
+.page-card-actions .btn-ed,.service-admin-actions .btn-ed{flex:1;justify-content:center}
+.service-admin-card{overflow:hidden;display:flex;flex-direction:column}
+.service-admin-visual{height:126px;background:linear-gradient(145deg,#fff5eb,#eef1f5);display:flex;align-items:center;justify-content:center;position:relative}
+.service-admin-icon{width:62px;height:62px;border-radius:16px;background:#fff;color:var(--acc);box-shadow:0 5px 18px rgba(15,23,42,.09);display:grid;place-items:center;font-size:1.5rem}
+.service-admin-visual>.st{position:absolute;top:.7rem;right:.7rem}
+.service-admin-body{padding:1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.service-admin-actions{margin-top:auto}
+.card-meta .st{font-size:.66rem}
+.offer-thumb{width:52px;height:52px;border-radius:8px;object-fit:cover;background:#f1f5f9;display:grid;place-items:center;color:#94a3b8}
+.offer-title-cell{min-width:200px}
+.offer-title-cell strong{display:block;color:var(--p);font-size:.9rem}
+.offer-title-cell small{display:block;color:#8490a2;margin-top:.18rem}
+.offer-status-select{min-width:105px;padding:.38rem .55rem;border:1px solid var(--bd);border-radius:7px;background:#fff;color:var(--tx)}
+.offer-date-cell{min-width:128px;color:#64748b;font-size:.78rem}
+.offer-action-cell{white-space:nowrap}
+@media(max-width:768px){.admin-card-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.page-card-actions,.service-admin-actions{flex-wrap:wrap}}
+@media(max-width:520px){.admin-card-grid{grid-template-columns:1fr}.service-admin-visual{height:108px}.page-card-actions .btn-ed,.service-admin-actions .btn-ed{font-size:.76rem;padding:.4rem .45rem}}
 </style>
 </head>
 <body>
@@ -339,7 +456,13 @@ tbody tr:last-child td{border-bottom:none}
 <!-- TOPBAR -->
 <div class="tb">
   <div class="tb-l">
-    <img class="tb-logo" src="../logo-dyg-btp.png" alt="DYG-BTP" style="height:52px;width:auto;filter:none;mix-blend-mode:multiply">
+    <button class="mobile-nav" onclick="toggleSidebar()" aria-label="Ouvrir le menu"><i class="fas fa-bars"></i></button>
+    <!-- Logo inline directement sur le fond sombre : DYG blanc + BTP doré -->
+    <div style="display:flex;align-items:center;gap:.3rem;line-height:1">
+      <span style="font-size:1.75rem;font-weight:900;color:#ffffff;letter-spacing:-.02em;font-family:'Segoe UI',Arial,sans-serif">DYG</span>
+      <span style="width:2px;height:28px;background:#f59e0b;border-radius:2px;display:inline-block;margin:0 .15rem"></span>
+      <span style="font-size:1.75rem;font-weight:900;color:#f59e0b;letter-spacing:-.02em;font-family:'Segoe UI',Arial,sans-serif">BTP</span>
+    </div>
     <div>
       <span class="tb-tag">BACK-OFFICE</span>
       <div class="tb-sub">Plateforme d'administration & gestion</div>
@@ -347,12 +470,15 @@ tbody tr:last-child td{border-bottom:none}
   </div>
   <div class="tb-c">
     <span class="rl">Rôle actif :</span>
-    <button class="rb on">Administrateur</button>
-    <button class="rb">Éditeur</button>
+    <button class="rb on" onclick="setRole(this)">Administrateur</button>
+    <button class="rb" onclick="setRole(this)">Éditeur</button>
+    <button class="rb" onclick="setRole(this)">Commercial</button>
+    <button class="rb" onclick="setRole(this)">RH</button>
   </div>
   <div class="tb-r">
     <button class="btn-sync" onclick="syncData()"><i class="fas fa-sync-alt"></i> Sync Données</button>
-    <a href="../index.html" class="btn-site" target="_blank"><i class="fas fa-external-link-alt"></i> Voir le site</a>
+    <a href="/index.html" class="btn-site" target="_blank"><i class="fas fa-external-link-alt"></i> Voir le site</a>
+    <button class="btn-sync" id="auth-action" onclick="signOutAdmin()" title="Fermer la session"><i class="fas fa-sign-out-alt"></i></button>
     <div class="av">AD</div>
   </div>
 </div>
@@ -366,16 +492,20 @@ tbody tr:last-child td{border-bottom:none}
       <span class="sec-ttl">1. GÉNÉRAL (CONTENU)</span>
       <button class="ni on" onclick="go('dashboard')"><i class="fas fa-chart-bar"></i> Tableau de bord</button>
       <button class="ni" onclick="go('pages')"><i class="fas fa-file-alt"></i> Pages statiques</button>
+      <button class="ni" onclick="go('articles')"><i class="fas fa-newspaper"></i> Articles / Actualités <span class="bdg b" id="bdg-art">0</span></button>
       <button class="ni" onclick="go('realisations')"><i class="fas fa-images"></i> Réalisations (Portfolio)</button>
-      <button class="ni" onclick="go('services')"><i class="fas fa-cog"></i> Services <span class="bdg">8</span></button>
+      <button class="ni" onclick="go('services')"><i class="fas fa-cog"></i> Services <span class="bdg" id="bdg-services">8</span></button>
       <button class="ni" onclick="go('temoignages')"><i class="fas fa-star"></i> Témoignages</button>
       <button class="ni" onclick="go('equipes')"><i class="fas fa-users"></i> Équipes</button>
+      <button class="ni" onclick="go('partenaires')"><i class="fas fa-handshake"></i> Partenaires</button>
+      <button class="ni" onclick="go('offres')"><i class="fas fa-briefcase"></i> Gestion des offres</button>
       <button class="ni" onclick="go('mediatheque')"><i class="fas fa-photo-video"></i> Médiathèque</button>
 
-      <span class="sec-ttl">2. RELATION CLIENT</span>
+      <span class="sec-ttl">2. RELATION CLIENT & VENTES</span>
       <button class="ni" onclick="go('devis')"><i class="fas fa-file-invoice"></i> Demandes de devis <span class="bdg o" id="bdg-d">0</span></button>
-      <button class="ni" onclick="go('messages')"><i class="fas fa-envelope"></i> Messages <span class="bdg r" id="bdg-m">0</span></button>
-      <button class="ni" onclick="go('candidatures')"><i class="fas fa-user-graduate"></i> Candidatures <span class="bdg b" id="bdg-c">0</span></button>
+      <button class="ni" onclick="go('demandes-service')"><i class="fas fa-tools"></i> Demandes de service <span class="bdg o" id="bdg-ds">0</span></button>
+      <button class="ni" onclick="go('messages')"><i class="fas fa-envelope"></i> Messages de contact <span class="bdg r" id="bdg-m">0</span></button>
+      <button class="ni" onclick="go('candidatures')"><i class="fas fa-user-graduate"></i> Candidatures / Stages <span class="bdg b" id="bdg-c">0</span></button>
 
       <span class="sec-ttl">3. SYSTÈME</span>
       <button class="ni" onclick="go('seo')"><i class="fas fa-globe"></i> SEO & Paramètres</button>
@@ -385,8 +515,8 @@ tbody tr:last-child td{border-bottom:none}
       <div class="u-inf">
         <div class="u-av">AD</div>
         <div>
-          <div class="u-nm">Administrateur</div>
-          <div class="u-st"><span class="dot"></span> Connecté</div>
+          <div class="u-nm" id="session-name">Administrateur</div>
+          <div class="u-st" id="session-status"><span class="dot"></span> Connecté à Supabase</div>
         </div>
       </div>
     </div>
@@ -411,14 +541,14 @@ tbody tr:last-child td{border-bottom:none}
           <div class="kpi-m o">⬤ Traitement requis sous 24h</div>
         </div>
         <div class="kpi-c">
+          <div class="kpi-t"><span class="kpi-l">DEMANDES SERVICE</span><i class="fas fa-tools" style="color:#10b981"></i></div>
+          <div class="kpi-n" id="kn-ds">0</div>
+          <div class="kpi-m g">⚠ En attente de traitement</div>
+        </div>
+        <div class="kpi-c">
           <div class="kpi-t"><span class="kpi-l">MESSAGES NON LUS</span><i class="fas fa-envelope" style="color:#3b82f6"></i></div>
           <div class="kpi-n" id="kn-m">0</div>
           <div class="kpi-m b">✉ Formulaire de contact</div>
-        </div>
-        <div class="kpi-c">
-          <div class="kpi-t"><span class="kpi-l">NOUVELLES DEMANDES</span><i class="fas fa-tools" style="color:#10b981"></i></div>
-          <div class="kpi-n" id="kn-s">0</div>
-          <div class="kpi-m g">⚠ En attente de traitement</div>
         </div>
         <div class="kpi-c">
           <div class="kpi-t"><span class="kpi-l">CANDIDATURES</span><i class="fas fa-user-graduate" style="color:#8b5cf6"></i></div>
@@ -426,9 +556,24 @@ tbody tr:last-child td{border-bottom:none}
           <div class="kpi-m gr">☐ Statut non traité</div>
         </div>
         <div class="kpi-c">
-          <div class="kpi-t"><span class="kpi-l">VISITEURS CE MOIS</span><i class="fas fa-chart-line" style="color:#ec4899"></i></div>
-          <div class="kpi-n" id="kn-v">—</div>
-          <div class="kpi-m gr">📊 Analytics</div>
+          <div class="kpi-t"><span class="kpi-l">NOTE TÉMOIGNAGES</span><i class="fas fa-star" style="color:#f59e0b"></i></div>
+          <div class="kpi-n" id="kn-note" style="color:#f59e0b">—</div>
+          <div class="kpi-m o" id="kn-note-sub">⭐ Note moyenne / 5</div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-t"><span class="kpi-l">RÉALISATIONS</span><i class="fas fa-images" style="color:#14b8a6"></i></div>
+          <div class="kpi-n" id="kn-real" style="color:#14b8a6">6</div>
+          <div class="kpi-m gr">📁 Projets publiés</div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-t"><span class="kpi-l">ARTICLES PUBLIÉS</span><i class="fas fa-newspaper" style="color:#6366f1"></i></div>
+          <div class="kpi-n" id="kn-art" style="color:#6366f1">0</div>
+          <div class="kpi-m gr">📰 Actualités en ligne</div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-t"><span class="kpi-l">PARTENAIRES</span><i class="fas fa-handshake" style="color:#ec4899"></i></div>
+          <div class="kpi-n" id="kn-part" style="color:#ec4899">0</div>
+          <div class="kpi-m gr">🤝 Partenaires actifs</div>
         </div>
       </div>
       <div class="ts-wrap">
@@ -476,83 +621,216 @@ tbody tr:last-child td{border-bottom:none}
       <div class="ph"><div><h1><i class="fas fa-envelope"></i> Messages de contact</h1><div class="ph-sub">Messages reçus via le formulaire public</div></div></div>
       <div class="tw"><table>
         <thead><tr><th>NOM</th><th>EMAIL</th><th>MESSAGE</th><th>DATE</th><th>STATUT</th><th>ACTIONS</th></tr></thead>
-        <tbody><tr><td colspan="6" class="es"><i class="fas fa-envelope-open"></i><p>Aucun message</p></td></tr></tbody>
+        <tbody id="tb-msg"><tr><td colspan="6" class="es"><i class="fas fa-envelope-open"></i><p>Aucun message</p></td></tr></tbody>
       </table></div>
     </div>
 
     <!-- RÉALISATIONS -->
     <div id="pg-realisations" class="pg">
-      <div class="ph"><div><h1><i class="fas fa-images"></i> Réalisations (Portfolio)</h1><div class="ph-sub">Gestion des projets affichés sur le site</div></div><button class="btn-a"><i class="fas fa-plus"></i> Ajouter</button></div>
-      <div class="cg">
-        <div class="cc"><img src="../images/projet-pont.jfif" alt="Pont Autoroutier"><div class="cc-b"><span class="tg-ct">Infrastructure</span><h3>Pont Autoroutier</h3><div class="acts"><button class="btn-ed"><i class="fas fa-edit"></i> Modifier</button><button class="btn-dl"><i class="fas fa-trash"></i></button></div></div></div>
-        <div class="cc"><img src="../images/projet-immeuble.jfif" alt="Immeuble Commercial"><div class="cc-b"><span class="tg-ct">Bâtiment</span><h3>Immeuble Commercial</h3><div class="acts"><button class="btn-ed"><i class="fas fa-edit"></i> Modifier</button><button class="btn-dl"><i class="fas fa-trash"></i></button></div></div></div>
-        <div class="cc"><img src="../images/projet-autoroute.jfif" alt="Autoroute Urbaine"><div class="cc-b"><span class="tg-ct">Route</span><h3>Autoroute Urbaine</h3><div class="acts"><button class="btn-ed"><i class="fas fa-edit"></i> Modifier</button><button class="btn-dl"><i class="fas fa-trash"></i></button></div></div></div>
-        <div class="cc"><img src="../images/projet-ecole.jfif" onerror="this.src='https://placehold.co/400x200/e2e8f0/64748b?text=École+Publique'" alt="École Publique"><div class="cc-b"><span class="tg-ct">Bâtiment</span><h3>École Publique</h3><div class="acts"><button class="btn-ed"><i class="fas fa-edit"></i> Modifier</button><button class="btn-dl"><i class="fas fa-trash"></i></button></div></div></div>
-        <div class="cc"><img src="../images/domaine-batiments.jfif" alt="Bâtiments Résidentiels"><div class="cc-b"><span class="tg-ct">Bâtiment</span><h3>Bâtiments Résidentiels</h3><div class="acts"><button class="btn-ed"><i class="fas fa-edit"></i> Modifier</button><button class="btn-dl"><i class="fas fa-trash"></i></button></div></div></div>
-        <div class="cc"><img src="../images/domaine-routes.jfif" alt="Routes & VRD"><div class="cc-b"><span class="tg-ct">Infrastructure</span><h3>Routes &amp; VRD</h3><div class="acts"><button class="btn-ed"><i class="fas fa-edit"></i> Modifier</button><button class="btn-dl"><i class="fas fa-trash"></i></button></div></div></div>
-        <div class="cc-add" onclick="alert('Ajouter un projet')"><i class="fas fa-plus"></i><p>Ajouter un projet</p></div>
-      </div>
+      <div class="ph"><div><h1><i class="fas fa-images"></i> Réalisations (Portfolio)</h1><div class="ph-sub">Gérez les projets affichés dans le portfolio public</div></div><button class="btn-a" onclick="openEntityModal('realisations')"><i class="fas fa-plus"></i> Ajouter un projet</button></div>
+      <input class="searchbar" id="flt-real" oninput="renderRealisations()" placeholder="Rechercher un projet...">
+      <div class="content-grid" id="real-grid"></div>
     </div>
 
     <!-- SERVICES -->
     <div id="pg-services" class="pg">
-      <div class="ph"><div><h1><i class="fas fa-cog"></i> Services</h1><div class="ph-sub">Gestion des services affichés sur le site</div></div><button class="btn-a"><i class="fas fa-plus"></i> Ajouter</button></div>
-      <div class="tw"><table>
-        <thead><tr><th>#</th><th>ICÔNE</th><th>SERVICE</th><th>STATUT</th><th>ACTIONS</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td><i class="fas fa-building"></i></td><td>Construction de Bâtiments</td><td><span class="st gn">Actif</span></td><td><button class="btn-ed"><i class="fas fa-edit"></i> Modifier</button> <button class="btn-dl">Désactiver</button></td></tr>
-          <tr><td>2</td><td><i class="fas fa-road"></i></td><td>Travaux Publics</td><td><span class="st gn">Actif</span></td><td><button class="btn-ed"><i class="fas fa-edit"></i> Modifier</button> <button class="btn-dl">Désactiver</button></td></tr>
-          <tr><td>3</td><td><i class="fas fa-drafting-compass"></i></td><td>Conception Architecturale</td><td><span class="st gn">Actif</span></td><td><button class="btn-ed"><i class="fas fa-edit"></i> Modifier</button> <button class="btn-dl">Désactiver</button></td></tr>
-          <tr><td>4</td><td><i class="fas fa-ruler-combined"></i></td><td>Études et Réalisation</td><td><span class="st gn">Actif</span></td><td><button class="btn-ed"><i class="fas fa-edit"></i> Modifier</button> <button class="btn-dl">Désactiver</button></td></tr>
-          <tr><td>5</td><td><i class="fas fa-truck-moving"></i></td><td>Location d'Engins</td><td><span class="st gn">Actif</span></td><td><button class="btn-ed"><i class="fas fa-edit"></i> Modifier</button> <button class="btn-dl">Désactiver</button></td></tr>
-          <tr><td>6</td><td><i class="fas fa-map-marked-alt"></i></td><td>Topographie</td><td><span class="st gn">Actif</span></td><td><button class="btn-ed"><i class="fas fa-edit"></i> Modifier</button> <button class="btn-dl">Désactiver</button></td></tr>
-          <tr><td>7</td><td><i class="fas fa-water"></i></td><td>Travaux d'Assainissement</td><td><span class="st gn">Actif</span></td><td><button class="btn-ed"><i class="fas fa-edit"></i> Modifier</button> <button class="btn-dl">Désactiver</button></td></tr>
-          <tr><td>8</td><td><i class="fas fa-tint"></i></td><td>Hydraulique</td><td><span class="st gn">Actif</span></td><td><button class="btn-ed"><i class="fas fa-edit"></i> Modifier</button> <button class="btn-dl">Désactiver</button></td></tr>
-        </tbody>
-      </table></div>
+      <div class="ph"><div><h1><i class="fas fa-cog"></i> Services</h1><div class="ph-sub" id="services-summary">Gérez les services affichés sur le site</div></div><button class="btn-a" onclick="openEntityModal('services')"><i class="fas fa-plus"></i> Ajouter un service</button></div>
+      <input class="searchbar" id="flt-services" oninput="renderServices()" placeholder="Rechercher un service...">
+      <div class="admin-card-grid" id="services-grid"></div>
     </div>
 
     <!-- TÉMOIGNAGES -->
     <div id="pg-temoignages" class="pg">
-      <div class="ph"><div><h1><i class="fas fa-star"></i> Témoignages</h1><div class="ph-sub">Gestion des avis clients</div></div><button class="btn-a"><i class="fas fa-plus"></i> Ajouter</button></div>
-      <div class="tw"><table>
-        <thead><tr><th>NOM</th><th>RÔLE</th><th>TÉMOIGNAGE</th><th>NOTE</th><th>STATUT</th><th>ACTIONS</th></tr></thead>
-        <tbody>
-          <tr><td>Kofi Mensah</td><td>Promoteur immobilier</td><td>DYG-BTP a réalisé notre immeuble dans les délais impartis avec une qualité irréprochable. Équipe professionnelle et réactive.</td><td>⭐ 5/5</td><td><span class="st gn">Publié</span></td><td><button class="btn-ed"><i class="fas fa-edit"></i></button><button class="btn-dl"><i class="fas fa-trash"></i></button></td></tr>
-          <tr><td>Afi Dossou</td><td>Mairie d'Agoe</td><td>Nous avons fait appel à DYG-BTP pour la réhabilitation d'une route dans notre arrondissement. Résultat excellent.</td><td>⭐ 5/5</td><td><span class="st gn">Publié</span></td><td><button class="btn-ed"><i class="fas fa-edit"></i></button><button class="btn-dl"><i class="fas fa-trash"></i></button></td></tr>
-          <tr><td>Ibrahim Traoré</td><td>Entrepreneur privé</td><td>Service de topographie très précis. Respect des délais et tarifs compétitifs. Je recommande vivement.</td><td>⭐ 4/5</td><td><span class="st gn">Publié</span></td><td><button class="btn-ed"><i class="fas fa-edit"></i></button><button class="btn-dl"><i class="fas fa-trash"></i></button></td></tr>
-          <tr><td>Marie Gbetode</td><td>Directrice d'école</td><td>Construction de notre nouveau bâtiment scolaire livrée en avance. DYG-BTP est fiable et compétent.</td><td>⭐ 5/5</td><td><span class="st gn">Publié</span></td><td><button class="btn-ed"><i class="fas fa-edit"></i></button><button class="btn-dl"><i class="fas fa-trash"></i></button></td></tr>
-        </tbody>
-      </table></div>
+      <div class="ph">
+        <div><h1><i class="fas fa-star"></i> Témoignages & Avis Clients</h1><div class="ph-sub">Gérez les témoignages affichés sur votre site</div></div>
+        <button class="btn-a" onclick="openTemoignageModal()"><i class="fas fa-plus"></i> Ajouter un témoignage</button>
+      </div>
+      <!-- KPI -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.8rem">
+        <div class="kpi-c">
+          <div class="kpi-t"><span class="kpi-l">TOTAL</span><i class="fas fa-comment-dots" style="color:#2c5f7f"></i></div>
+          <div class="kpi-n" id="temo-total" style="color:#2c5f7f">0</div>
+          <div class="kpi-m gr">Tous les témoignages</div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-t"><span class="kpi-l">ACTIFS</span><i class="fas fa-check-circle" style="color:#22c55e"></i></div>
+          <div class="kpi-n" id="temo-actif" style="color:#22c55e">0</div>
+          <div class="kpi-m g">Publiés sur le site</div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-t"><span class="kpi-l">EN AVANT</span><i class="fas fa-star" style="color:#f59e0b"></i></div>
+          <div class="kpi-n" id="temo-une" style="color:#f59e0b">0</div>
+          <div class="kpi-m o">Mis en valeur</div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-t"><span class="kpi-l">NOTE MOYENNE</span><i class="fas fa-star-half-alt" style="color:#f59e0b"></i></div>
+          <div class="kpi-n" id="temo-note" style="color:#f59e0b;font-size:2rem">—</div>
+          <div class="kpi-m o" id="temo-note-stars"></div>
+        </div>
+      </div>
+      <!-- Barre de recherche -->
+      <div class="flt">
+        <input type="text" id="flt-temo-sr" placeholder="🔍  Rechercher par nom, entreprise ou contenu..." oninput="filterTemoignages()" style="flex:1;font-size:.92rem">
+        <select id="flt-temo-statut" onchange="filterTemoignages()" style="min-width:160px">
+          <option value="">Tous les statuts</option>
+          <option value="publié">Publié</option>
+          <option value="masqué">Masqué</option>
+        </select>
+        <button class="btn-e" onclick="syncTemoignagesAccueil()" title="Synchroniser avec la page d'accueil">
+          <i class="fas fa-sync-alt"></i> Sync Accueil
+        </button>
+      </div>
+      <!-- Cards -->
+      <div id="temo-cards-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem"></div>
     </div>
 
     <!-- ÉQUIPES -->
     <div id="pg-equipes" class="pg">
-      <div class="ph"><div><h1><i class="fas fa-users"></i> Équipes</h1><div class="ph-sub">Pages équipes du site institutionnel</div></div></div>
-      <div class="tw"><table>
-        <thead><tr><th>ÉQUIPE</th><th>DESCRIPTION</th><th>STATUT</th><th>ACTIONS</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Équipe Administration</strong></td><td>Direction et administration générale</td><td><span class="st gn">Publié</span></td><td><a href="../equipe-administration.html" target="_blank" class="btn-ed"><i class="fas fa-eye"></i> Voir la page</a></td></tr>
-          <tr><td><strong>Équipe Travaux</strong></td><td>Conducteurs de travaux et techniciens</td><td><span class="st gn">Publié</span></td><td><a href="../equipe-travaux.html" target="_blank" class="btn-ed"><i class="fas fa-eye"></i> Voir la page</a></td></tr>
-          <tr><td><strong>Équipe QHSE</strong></td><td>Qualité, Hygiène, Sécurité, Environnement</td><td><span class="st gn">Publié</span></td><td><a href="../equipe-qhse.html" target="_blank" class="btn-ed"><i class="fas fa-eye"></i> Voir la page</a></td></tr>
-        </tbody>
-      </table></div>
-    </div>
 
+      <!-- VUE LISTE : 3 cards -->
+      <div id="equipes-vue-liste">
+        <div class="ph">
+          <div><h1><i class="fas fa-users"></i> Équipes</h1><div class="ph-sub">Cliquez sur une équipe pour gérer ses membres</div></div>
+        </div>
+        <style>
+          .eq-admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2rem}
+          @media(max-width:900px){.eq-admin-grid{grid-template-columns:1fr}}
+          .eq-admin-card{border-radius:16px;overflow:hidden;cursor:pointer;border:2px solid #e2e8f0;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.07);transition:all .25s;position:relative}
+          .eq-admin-card:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(26,40,85,.15);border-color:#1a2855}
+          .eq-admin-card-img{height:210px;overflow:hidden;position:relative}
+          .eq-admin-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+          .eq-admin-card:hover .eq-admin-card-img img{transform:scale(1.07)}
+          .eq-admin-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,40,85,.8) 0%,transparent 55%);display:flex;align-items:flex-end;padding:1.1rem;opacity:0;transition:opacity .25s}
+          .eq-admin-card:hover .eq-admin-card-overlay{opacity:1}
+          .eq-admin-card-overlay span{color:#fff;font-weight:700;font-size:.9rem;background:rgba(245,158,11,.92);padding:.4rem 1rem;border-radius:20px;display:inline-flex;align-items:center;gap:.4rem}
+          .eq-admin-card-body{padding:1.3rem 1.4rem 1.4rem}
+          .eq-admin-card-body h3{font-size:1.1rem;font-weight:800;color:#1a2855;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.45rem}
+          .eq-admin-card-body p{font-size:.85rem;color:#64748b;line-height:1.6;margin-bottom:1rem}
+          .eq-admin-card-footer{display:flex;align-items:center;justify-content:space-between}
+          .eq-admin-card-count{font-size:.8rem;font-weight:700;color:#2c5f7f;background:#eff6ff;padding:.28rem .75rem;border-radius:20px}
+          .eq-admin-card-btn{font-size:.82rem;font-weight:700;color:#fff;background:#1a2855;padding:.38rem 1rem;border-radius:8px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;transition:background .2s}
+          .eq-admin-card-btn:hover{background:#2c5f7f}
+          .eq-admin-card-badge{position:absolute;top:.8rem;left:.8rem;background:rgba(26,40,85,.85);color:#fff;font-size:.68rem;font-weight:700;padding:.2rem .65rem;border-radius:20px;backdrop-filter:blur(4px)}
+          /* Cards membres */
+          .mb-card{background:#fff;border-radius:14px;overflow:hidden;border:1.5px solid #e2e8f0;box-shadow:0 2px 12px rgba(0,0,0,.06);transition:all .22s;display:flex;flex-direction:column}
+          .mb-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+          .mb-card-photo{
+            height:160px;
+            background:linear-gradient(135deg,#1a2855,#2c5f7f);
+            display:flex;align-items:center;justify-content:center;
+            position:relative;overflow:hidden;flex-shrink:0;
+          }
+          .mb-card-photo img{
+            position:absolute;inset:0;
+            width:100%;height:100%;
+            object-fit:cover;object-position:center top;
+            display:block;
+            image-rendering:-webkit-optimize-contrast;
+            image-rendering:crisp-edges;
+            transition:none;
+          }
+          .mb-card-photo .mb-initials{
+            position:relative;z-index:1;
+            width:80px;height:80px;border-radius:50%;
+            background:rgba(255,255,255,.18);color:#fff;
+            font-weight:800;font-size:1.4rem;
+            display:flex;align-items:center;justify-content:center;
+            border:3px solid rgba(255,255,255,.3);
+          }
+          .mb-card-body{padding:1rem 1.1rem;flex:1}
+          .mb-card-nom{font-weight:700;font-size:.98rem;color:#1a2855;margin-bottom:.18rem}
+          .mb-card-poste{font-size:.76rem;color:#f59e0b;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.3rem}
+          .mb-card-dept{font-size:.74rem;color:#64748b;margin-bottom:.3rem}
+          .mb-card-email{font-size:.76rem;color:#2c5f7f;margin-bottom:.4rem}
+          .mb-card-desc{font-size:.78rem;color:#64748b;line-height:1.55;margin-top:.4rem}
+          .mb-card-actions{padding:.6rem 1rem;border-top:1px solid #f1f5f9;display:flex;gap:.35rem;flex-shrink:0}
+          .mb-card-add{background:#fff;border:2px dashed #e2e8f0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px;cursor:pointer;color:#94a3b8;transition:all .2s;gap:.5rem;font-size:.88rem;font-weight:600}
+          .mb-card-add:hover{border-color:#1a2855;color:#1a2855;background:#f8faff}
+          .mb-card-add i{font-size:2rem;opacity:.35}
+          .mb-card-add:hover i{opacity:1}
+          .mb-masked{opacity:.6}
+          .mb-badge-masked{position:absolute;top:.5rem;right:.5rem;background:#fee2e2;color:#dc2626;font-size:.65rem;font-weight:700;padding:.15rem .45rem;border-radius:10px;z-index:2}
+          /* Photo upload hover */
+          #membre-photo-wrap:hover #membre-photo-hover{opacity:1!important}
+        </style>
+        <div class="eq-admin-grid">
+          <div class="eq-admin-card" onclick="ouvrirEquipe('administration')">
+            <div class="eq-admin-card-img">
+              <img src="/images/equipe-administration.jfif" alt="Administration" onerror="this.src='/images/about-equipe.jpeg'">
+              <div class="eq-admin-card-overlay"><span><i class="fas fa-users-cog"></i> Gérer les membres →</span></div>
+            </div>
+            <span class="eq-admin-card-badge" id="badge-equipe-administration">— membres</span>
+            <div class="eq-admin-card-body">
+              <h3>Administration</h3>
+              <p>Direction, gestion de projets, coordination administrative et ressources humaines.</p>
+              <div class="eq-admin-card-footer">
+                <span class="eq-admin-card-count" id="count-administration">— membres</span>
+                <button class="eq-admin-card-btn" onclick="event.stopPropagation();ouvrirEquipe('administration')"><i class="fas fa-arrow-right"></i> Ouvrir</button>
+              </div>
+            </div>
+          </div>
+          <div class="eq-admin-card" onclick="ouvrirEquipe('travaux')">
+            <div class="eq-admin-card-img">
+              <img src="/images/equipe-travaux.jpeg" alt="Travaux" onerror="this.src='/images/about-chantier.jpeg'">
+              <div class="eq-admin-card-overlay"><span><i class="fas fa-hard-hat"></i> Gérer les membres →</span></div>
+            </div>
+            <span class="eq-admin-card-badge" id="badge-equipe-travaux">— membres</span>
+            <div class="eq-admin-card-body">
+              <h3>Travaux</h3>
+              <p>Conduite de travaux, ingénierie structure, voirie et réseaux divers.</p>
+              <div class="eq-admin-card-footer">
+                <span class="eq-admin-card-count" id="count-travaux">— membres</span>
+                <button class="eq-admin-card-btn" onclick="event.stopPropagation();ouvrirEquipe('travaux')"><i class="fas fa-arrow-right"></i> Ouvrir</button>
+              </div>
+            </div>
+          </div>
+          <div class="eq-admin-card" onclick="ouvrirEquipe('qhse')">
+            <div class="eq-admin-card-img">
+              <img src="/images/equipe-qhse.jpg" alt="QHSE" onerror="this.src='/images/about-equipe.jpeg'">
+              <div class="eq-admin-card-overlay"><span><i class="fas fa-shield-alt"></i> Gérer les membres →</span></div>
+            </div>
+            <span class="eq-admin-card-badge" id="badge-equipe-qhse">— membres</span>
+            <div class="eq-admin-card-body">
+              <h3>QHSE</h3>
+              <p>Qualité, Hygiène, Sécurité et Environnement sur tous les chantiers DYG-BTP.</p>
+              <div class="eq-admin-card-footer">
+                <span class="eq-admin-card-count" id="count-qhse">— membres</span>
+                <button class="eq-admin-card-btn" onclick="event.stopPropagation();ouvrirEquipe('qhse')"><i class="fas fa-arrow-right"></i> Ouvrir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VUE DÉTAIL : membres d'une équipe -->
+      <div id="equipes-vue-detail" style="display:none">
+        <div class="ph">
+          <div style="display:flex;align-items:center;gap:1rem">
+            <button onclick="retourEquipes()" style="background:#f1f5f9;border:none;border-radius:8px;padding:.52rem .95rem;cursor:pointer;color:#1a2855;font-weight:600;font-size:.88rem;display:inline-flex;align-items:center;gap:.4rem"><i class="fas fa-arrow-left"></i> Retour</button>
+            <div>
+              <h1 id="detail-equipe-titre"><i class="fas fa-users"></i> Équipe</h1>
+              <div class="ph-sub" id="detail-equipe-sub"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:.6rem">
+            <a id="detail-voir-page" href="#" target="_blank" class="btn-e"><i class="fas fa-eye"></i> Voir la page</a>
+            <button class="btn-a" id="detail-ajouter-btn" onclick="openMembreModal('')"><i class="fas fa-plus"></i> Ajouter un membre</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.8rem">
+          <div class="kpi-c"><div class="kpi-t"><span class="kpi-l">TOTAL</span><i class="fas fa-users" style="color:#1a2855"></i></div><div class="kpi-n" id="stat-total" style="color:#1a2855">0</div><div class="kpi-m gr">Membres enregistrés</div></div>
+          <div class="kpi-c"><div class="kpi-t"><span class="kpi-l">PUBLIÉS</span><i class="fas fa-check-circle" style="color:#22c55e"></i></div><div class="kpi-n" id="stat-pub" style="color:#22c55e">0</div><div class="kpi-m g">Visibles sur le site</div></div>
+          <div class="kpi-c"><div class="kpi-t"><span class="kpi-l">MASQUÉS</span><i class="fas fa-eye-slash" style="color:#94a3b8"></i></div><div class="kpi-n" id="stat-mask" style="color:#94a3b8">0</div><div class="kpi-m gr">Non visibles</div></div>
+        </div>
+        <div id="detail-membres-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.3rem"></div>
+      </div>
+    </div>
     <!-- MÉDIATHÈQUE -->
     <div id="pg-mediatheque" class="pg">
-      <div class="ph"><div><h1><i class="fas fa-photo-video"></i> Médiathèque</h1><div class="ph-sub">Images et fichiers du site</div></div><button class="btn-a"><i class="fas fa-upload"></i> Uploader</button></div>
-      <div class="mg">
-        <div class="mi mi-hov"><img src="../images/projet-pont.jfif" alt="projet-pont"><span>projet-pont.jfif</span><button class="mi-add-btn btn-a"><i class="fas fa-plus"></i> Ajouter</button></div>
-        <div class="mi mi-hov"><img src="../images/projet-immeuble.jfif" alt="projet-immeuble"><span>projet-immeuble.jfif</span><button class="mi-add-btn btn-a"><i class="fas fa-plus"></i> Ajouter</button></div>
-        <div class="mi mi-hov"><img src="../images/projet-autoroute.jfif" alt="projet-autoroute"><span>projet-autoroute.jfif</span><button class="mi-add-btn btn-a"><i class="fas fa-plus"></i> Ajouter</button></div>
-        <div class="mi mi-hov"><img src="../images/domaine-batiments.jfif" alt="domaine-batiments"><span>domaine-batiments.jfif</span><button class="mi-add-btn btn-a"><i class="fas fa-plus"></i> Ajouter</button></div>
-        <div class="mi mi-hov"><img src="../images/domaine-routes.jfif" alt="domaine-routes"><span>domaine-routes.jfif</span><button class="mi-add-btn btn-a"><i class="fas fa-plus"></i> Ajouter</button></div>
-        <div class="mi mi-hov"><img src="../images/hero-route.jfif" alt="hero-route"><span>hero-route.jfif</span><button class="mi-add-btn btn-a"><i class="fas fa-plus"></i> Ajouter</button></div>
-        <div class="mi mi-hov"><img src="../images/hero-batiment.jfif" alt="hero-batiment"><span>hero-batiment.jfif</span><button class="mi-add-btn btn-a"><i class="fas fa-plus"></i> Ajouter</button></div>
-        <div class="mi mi-hov"><img src="../images/equipe-administration.jfif" alt="equipe-administration"><span>equipe-administration.jfif</span><button class="mi-add-btn btn-a"><i class="fas fa-plus"></i> Ajouter</button></div>
-        <div class="mi mi-hov"><img src="../images/equipe-travaux.jpeg" alt="equipe-travaux"><span>equipe-travaux.jpeg</span><button class="mi-add-btn btn-a"><i class="fas fa-plus"></i> Ajouter</button></div>
-      </div>
+      <div class="ph"><div><h1><i class="fas fa-photo-video"></i> Médiathèque</h1><div class="ph-sub">Bibliothèque d’images réutilisables dans les contenus du site</div></div><button class="btn-a" onclick="uploadMedia()"><i class="fas fa-upload"></i> Ajouter une image</button></div>
+      <input type="file" id="media-file" accept="image/*" hidden onchange="handleMediaUpload(this)">
+      <input class="searchbar" id="flt-media" oninput="renderMediatheque()" placeholder="Rechercher un média...">
+      <div class="mg" id="media-grid"></div>
     </div>
 
     <!-- CANDIDATURES -->
@@ -560,7 +838,7 @@ tbody tr:last-child td{border-bottom:none}
       <div class="ph"><div><h1><i class="fas fa-user-graduate"></i> Candidatures / Stages</h1><div class="ph-sub">Candidatures reçues</div></div></div>
       <div class="tw"><table>
         <thead><tr><th>NOM</th><th>EMAIL</th><th>POSTE</th><th>DATE</th><th>STATUT</th><th>ACTIONS</th></tr></thead>
-        <tbody><tr><td colspan="6" class="es"><i class="fas fa-user-graduate"></i><p>Aucune candidature</p></td></tr></tbody>
+        <tbody id="tb-cand"><tr><td colspan="6" class="es"><i class="fas fa-user-graduate"></i><p>Aucune candidature</p></td></tr></tbody>
       </table></div>
     </div>
 
@@ -568,13 +846,13 @@ tbody tr:last-child td{border-bottom:none}
     <div id="pg-seo" class="pg">
       <div class="ph"><div><h1><i class="fas fa-globe"></i> SEO & Paramètres</h1><div class="ph-sub">Référencement et informations du site</div></div></div>
       <div class="sf">
-        <div class="fg"><label>Titre du site</label><input type="text" value="DYG-BTP — Ingénieurs Conseils & Experts · Génie Civil"></div>
-        <div class="fg"><label>Description meta</label><textarea rows="3">DYG-BTP, ingénieurs-conseils agréés. Depuis 2020 : études et contrôle technique en bâtiments, routes, topographie.</textarea></div>
-        <div class="fg"><label>URL du site</label><input type="text" value="https://dyg-btp.vercel.app"></div>
-        <div class="fg"><label>Téléphone</label><input type="text" value="+228 99 33 96 58"></div>
-        <div class="fg"><label>Email</label><input type="text" value="contact@dyg-btp.com"></div>
-        <div class="fg"><label>Adresse</label><input type="text" value="VAKPOSSITO, Rue AGOE NYIVE, Lomé, Togo"></div>
-        <button class="btn-sv"><i class="fas fa-save"></i> Enregistrer</button>
+        <div class="fg"><label>Titre du site</label><input name="titre" type="text" value="DYG-BTP — Ingénieurs Conseils & Experts · Génie Civil"></div>
+        <div class="fg"><label>Description meta</label><textarea name="description" rows="3">DYG-BTP, ingénieurs-conseils agréés. Depuis 2020 : études et contrôle technique en bâtiments, routes, topographie.</textarea></div>
+        <div class="fg"><label>URL du site</label><input name="url" type="text" value="https://dyg-btp.vercel.app"></div>
+        <div class="fg"><label>Téléphone</label><input name="telephone" type="text" value="+228 99 33 96 58"></div>
+        <div class="fg"><label>Email</label><input name="email_seo" type="email" value="contact@dyg-btp.com"></div>
+        <div class="fg"><label>Adresse</label><input name="adresse" type="text" value="VAKPOSSITO, Rue AGOE NYIVE, Lomé, Togo"></div>
+        <button class="btn-sv" onclick="saveSEO()"><i class="fas fa-save"></i> Enregistrer</button>
       </div>
     </div>
 
@@ -591,24 +869,117 @@ tbody tr:last-child td{border-bottom:none}
 
     <!-- PAGES STATIQUES -->
     <div id="pg-pages" class="pg">
-      <div class="ph"><div><h1><i class="fas fa-file-alt"></i> Pages statiques</h1><div class="ph-sub">Pages du site institutionnel</div></div></div>
+      <div class="ph"><div><h1><i class="fas fa-file-alt"></i> Gestion des pages statiques</h1><div class="ph-sub" id="pages-summary">Pages du site institutionnel</div></div></div>
+      <div class="admin-card-grid" id="pages-grid"></div>
+    </div>
+
+    <!-- ARTICLES / ACTUALITÉS -->
+    <div id="pg-articles" class="pg">
+      <div class="ph">
+        <div><h1><i class="fas fa-newspaper"></i> Articles / Actualités</h1><div class="ph-sub">Gérez les articles et actualités publiés sur votre site</div></div>
+        <button class="btn-a" onclick="openArticleModal()"><i class="fas fa-plus"></i> Ajouter un article</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem">
+        <div class="kpi-c"><div class="kpi-t"><span class="kpi-l">TOTAL</span><i class="fas fa-newspaper" style="color:#6366f1"></i></div><div class="kpi-n" id="art-total" style="color:#6366f1">0</div></div>
+        <div class="kpi-c"><div class="kpi-t"><span class="kpi-l">PUBLIÉS</span><i class="fas fa-check-circle" style="color:#22c55e"></i></div><div class="kpi-n" id="art-pub" style="color:#22c55e">0</div></div>
+        <div class="kpi-c"><div class="kpi-t"><span class="kpi-l">BROUILLONS</span><i class="fas fa-edit" style="color:#f59e0b"></i></div><div class="kpi-n" id="art-draft" style="color:#f59e0b">0</div></div>
+        <div class="kpi-c"><div class="kpi-t"><span class="kpi-l">À LA UNE</span><i class="fas fa-star" style="color:#ec4899"></i></div><div class="kpi-n" id="art-une" style="color:#ec4899">0</div></div>
+      </div>
+      <div class="flt">
+        <select id="flt-art-st" onchange="filterArticles()"><option value="">Tous les statuts</option><option value="publié">Publié</option><option value="brouillon">Brouillon</option></select>
+        <select id="flt-art-cat" onchange="filterArticles()"><option value="">Toutes catégories</option><option value="actualité">Actualité</option><option value="projet">Projet</option><option value="recrutement">Recrutement</option></select>
+        <input type="text" id="flt-art-sr" placeholder="Rechercher un article..." oninput="filterArticles()" style="flex:1;min-width:200px">
+      </div>
       <div class="tw"><table>
-        <thead><tr><th>PAGE</th><th>URL</th><th>STATUT</th><th>ACTIONS</th></tr></thead>
-        <tbody>
-          <tr><td>Accueil</td><td>../index.html</td><td><span class="st gn">Publié</span></td><td><a href="../index.html" target="_blank" class="btn-ed"><i class="fas fa-eye"></i> Voir</a> <button class="btn-ed" disabled style="opacity:.45;cursor:not-allowed" title="Modification côté serveur requise"><i class="fas fa-edit"></i> Modifier</button></td></tr>
-          <tr><td>À propos</td><td>../apropos.html</td><td><span class="st gn">Publié</span></td><td><a href="../apropos.html" target="_blank" class="btn-ed"><i class="fas fa-eye"></i> Voir</a> <button class="btn-ed" disabled style="opacity:.45;cursor:not-allowed" title="Modification côté serveur requise"><i class="fas fa-edit"></i> Modifier</button></td></tr>
-          <tr><td>Carrière</td><td>../carriere.html</td><td><span class="st gn">Publié</span></td><td><a href="../carriere.html" target="_blank" class="btn-ed"><i class="fas fa-eye"></i> Voir</a> <button class="btn-ed" disabled style="opacity:.45;cursor:not-allowed" title="Modification côté serveur requise"><i class="fas fa-edit"></i> Modifier</button></td></tr>
-          <tr><td>Équipe Administration</td><td>../equipe-administration.html</td><td><span class="st gn">Publié</span></td><td><a href="../equipe-administration.html" target="_blank" class="btn-ed"><i class="fas fa-eye"></i> Voir</a> <button class="btn-ed" disabled style="opacity:.45;cursor:not-allowed" title="Modification côté serveur requise"><i class="fas fa-edit"></i> Modifier</button></td></tr>
-          <tr><td>Équipe Travaux</td><td>../equipe-travaux.html</td><td><span class="st gn">Publié</span></td><td><a href="../equipe-travaux.html" target="_blank" class="btn-ed"><i class="fas fa-eye"></i> Voir</a> <button class="btn-ed" disabled style="opacity:.45;cursor:not-allowed" title="Modification côté serveur requise"><i class="fas fa-edit"></i> Modifier</button></td></tr>
-          <tr><td>Équipe QHSE</td><td>../equipe-qhse.html</td><td><span class="st gn">Publié</span></td><td><a href="../equipe-qhse.html" target="_blank" class="btn-ed"><i class="fas fa-eye"></i> Voir</a> <button class="btn-ed" disabled style="opacity:.45;cursor:not-allowed" title="Modification côté serveur requise"><i class="fas fa-edit"></i> Modifier</button></td></tr>
-        </tbody>
+        <thead><tr><th>TITRE</th><th>CATÉGORIE</th><th>AUTEUR</th><th>DATE</th><th>UNE</th><th>STATUT</th><th>ACTIONS</th></tr></thead>
+        <tbody id="tb-articles"><tr><td colspan="7" class="es"><i class="fas fa-newspaper"></i><p>Aucun article pour le moment</p><small>Cliquez sur "+ Ajouter un article" pour commencer</small></td></tr></tbody>
+      </table></div>
+    </div>
+
+    <!-- PARTENAIRES -->
+    <div id="pg-partenaires" class="pg">
+      <div class="ph">
+        <div><h1><i class="fas fa-handshake"></i> Partenaires</h1><div class="ph-sub">Gérez les logos partenaires affichés sur le site</div></div>
+        <button class="btn-a" onclick="openPartenaire()"><i class="fas fa-plus"></i> Ajouter un partenaire</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem">
+        <div class="kpi-c"><div class="kpi-t"><span class="kpi-l">TOTAL</span><i class="fas fa-handshake" style="color:#ec4899"></i></div><div class="kpi-n" id="part-total" style="color:#ec4899">0</div></div>
+        <div class="kpi-c"><div class="kpi-t"><span class="kpi-l">ACTIFS</span><i class="fas fa-check-circle" style="color:#22c55e"></i></div><div class="kpi-n" id="part-actif" style="color:#22c55e">0</div></div>
+        <div class="kpi-c"><div class="kpi-t"><span class="kpi-l">INACTIFS</span><i class="fas fa-pause-circle" style="color:#94a3b8"></i></div><div class="kpi-n" id="part-inactif" style="color:#94a3b8">0</div></div>
+      </div>
+      <div class="cg" id="grid-partenaires">
+        <div class="cc-add" onclick="openPartenaire()"><i class="fas fa-plus"></i><p>Ajouter un partenaire</p></div>
+      </div>
+    </div>
+
+    <!-- OFFRES -->
+    <div id="pg-offres" class="pg">
+      <div class="ph">
+        <div><h1><i class="fas fa-briefcase"></i> Gestion des offres</h1><div class="ph-sub">Offres d'emploi, stages et appels d'offres</div></div>
+        <button class="btn-a" onclick="openOffreModal()"><i class="fas fa-plus"></i> Ajouter une offre</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem">
+        <div class="kpi-c"><div class="kpi-t"><span class="kpi-l">TOTAL OFFRES</span><i class="fas fa-briefcase" style="color:#2c5f7f"></i></div><div class="kpi-n" id="off-total" style="color:#2c5f7f">0</div></div>
+        <div class="kpi-c"><div class="kpi-t"><span class="kpi-l">OFFRES EMPLOI</span><i class="fas fa-user-tie" style="color:#22c55e"></i></div><div class="kpi-n" id="off-emploi" style="color:#22c55e">0</div></div>
+        <div class="kpi-c"><div class="kpi-t"><span class="kpi-l">STAGES</span><i class="fas fa-graduation-cap" style="color:#f59e0b"></i></div><div class="kpi-n" id="off-stage" style="color:#f59e0b">0</div></div>
+        <div class="kpi-c"><div class="kpi-t"><span class="kpi-l">APPELS D'OFFRES</span><i class="fas fa-gavel" style="color:#8b5cf6"></i></div><div class="kpi-n" id="off-ao" style="color:#8b5cf6">0</div></div>
+      </div>
+      <div class="flt">
+        <select id="flt-off-type" onchange="filterOffres()"><option value="">Tous les types</option><option value="emploi">Offre d'emploi</option><option value="stage">Stage</option><option value="appel-offres">Appel d'offres</option></select>
+        <select id="flt-off-st" onchange="filterOffres()"><option value="">Tous les statuts</option><option value="actif">Actif</option><option value="clôturé">Clôturé</option></select>
+        <input type="text" id="flt-off-sr" placeholder="Rechercher..." oninput="filterOffres()" style="flex:1">
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>IMAGE</th><th>OFFRE</th><th>TYPE / LIEU</th><th>STATUT</th><th>DATES</th><th>ACTIONS</th></tr></thead>
+        <tbody id="tb-offres"><tr><td colspan="6" class="es"><i class="fas fa-briefcase"></i><p>Aucune offre publiée</p><small>Ajoutez des offres d'emploi, stages ou appels d'offres</small></td></tr></tbody>
+      </table></div>
+    </div>
+
+    <!-- DEMANDES DE SERVICE -->
+    <div id="pg-demandes-service" class="pg">
+      <div class="ph">
+        <div><h1><i class="fas fa-tools"></i> Demandes de service</h1><div class="ph-sub">Demandes de prestations reçues hors devis formel</div></div>
+        <button class="btn-e" onclick="exportCSV('demandes_service')"><i class="fas fa-download"></i> Exporter CSV</button>
+      </div>
+      <div class="flt">
+        <select id="flt-ds-st" onchange="filterDemandesService()"><option value="">Tous les statuts</option><option value="nouveau">Nouveau</option><option value="en-cours">En cours</option><option value="traite">Traité</option><option value="archive">Archivé</option></select>
+        <select id="flt-ds-type" onchange="filterDemandesService()"><option value="">Tous les services</option><option value="construction">Construction</option><option value="travaux-publics">Travaux publics</option><option value="topographie">Topographie</option><option value="assainissement">Assainissement</option><option value="autre">Autre</option></select>
+        <input type="text" id="flt-ds-sr" placeholder="Rechercher..." oninput="filterDemandesService()" style="flex:1">
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>RÉF.</th><th>NOM</th><th>EMAIL</th><th>SERVICE</th><th>DESCRIPTION</th><th>DATE</th><th>STATUT</th><th>ACTIONS</th></tr></thead>
+        <tbody id="tb-ds"><tr><td colspan="8" class="es"><i class="fas fa-tools"></i><p>Aucune demande de service</p><small>Les demandes du formulaire apparaîtront ici</small></td></tr></tbody>
       </table></div>
     </div>
 
   </div><!-- end main -->
 </div><!-- end layout -->
 
-<!-- MODAL -->
+<!-- MODAL GÉNÉRAL (devis/messages/candidatures) -->
+<div id="auth-gate" class="auth-gate">
+  <form class="auth-card" onsubmit="signInAdmin(event)">
+    <div style="color:#f0640a;font-size:1.5rem;margin-bottom:.5rem"><i class="fas fa-lock"></i></div>
+    <h2>Accès administrateur</h2>
+    <p>Connectez-vous avec un compte créé dans Supabase Auth pour gérer le contenu et les demandes.</p>
+    <input id="auth-email" type="email" autocomplete="username" placeholder="Adresse e-mail" required>
+    <input id="auth-password" type="password" autocomplete="current-password" placeholder="Mot de passe" required>
+    <div id="auth-error" class="auth-error" role="status"></div>
+    <button class="btn-a" type="submit" style="width:100%;justify-content:center"><i class="fas fa-sign-in-alt"></i> Se connecter</button>
+    <button class="btn-cn" type="button" onclick="continueLocalMode()" style="width:100%;margin-top:.5rem">Continuer en mode local</button>
+  </form>
+</div>
+
+<div id="modal-entity" class="modal">
+  <div class="mc">
+    <div class="mh"><h3 id="entity-title">Modifier le contenu</h3><button class="mx" onclick="closeModal()">×</button></div>
+    <div class="mb"><input type="hidden" id="entity-kind"><input type="hidden" id="entity-index"><div id="entity-fields"></div></div>
+    <div class="mf" style="justify-content:flex-end">
+      <button class="btn-cn" onclick="closeModal()">Annuler</button>
+      <button class="btn-sv" onclick="saveEntityModal()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
 <div id="modal" class="modal">
   <div class="mc">
     <div class="mh"><h3 id="m-ttl">Détails</h3><button class="mx" onclick="closeModal()">×</button></div>
@@ -617,288 +988,241 @@ tbody tr:last-child td{border-bottom:none}
   </div>
 </div>
 
-<script>
-// Navigation
-function go(id) {
-  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
-  document.querySelectorAll('.ni').forEach(n => n.classList.remove('on'));
-  const pg = document.getElementById('pg-' + id);
-  if (pg) pg.classList.add('on');
-  document.querySelectorAll('.ni').forEach(n => {
-    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + id + "'")) n.classList.add('on');
-  });
-  addLog('Navigation vers : ' + id);
-}
+<!-- MODAL TÉMOIGNAGE -->
+<div id="modal-temo" class="modal">
+  <div class="mc" style="max-width:540px">
+    <div class="mh"><h3 id="temo-modal-ttl"><i class="fas fa-star" style="color:#f59e0b"></i> Ajouter un témoignage</h3><button class="mx" onclick="closeModal()">×</button></div>
+    <div class="mb">
+      <input type="hidden" id="temo-edit-idx" value="-1">
+      <div style="display:flex;gap:1rem">
+        <div class="fg" style="flex:1"><label>Nom du client *</label><input type="text" id="temo-nom" placeholder="Ex: Kofi Mensah"></div>
+        <div class="fg" style="flex:1"><label>Note (1-5)</label>
+          <select id="temo-note-sel">
+            <option value="5">⭐⭐⭐⭐⭐ — 5 / 5</option>
+            <option value="4">⭐⭐⭐⭐ — 4 / 5</option>
+            <option value="3">⭐⭐⭐ — 3 / 5</option>
+            <option value="2">⭐⭐ — 2 / 5</option>
+            <option value="1">⭐ — 1 / 5</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label>Rôle / Entreprise</label><input type="text" id="temo-role" placeholder="Ex: Promoteur immobilier, Lomé"></div>
+      <div class="fg"><label>Témoignage *</label><textarea id="temo-texte" rows="4" placeholder="Contenu du témoignage du client..."></textarea></div>
+      <div class="fg">
+        <label>Photo / Avatar <span style="color:#94a3b8;font-weight:400;font-size:.8rem">— upload ou URL (vide = avatar auto)</span></label>
+        <div style="display:flex;gap:.7rem;align-items:center">
+          <div id="temo-avatar-preview-wrap" style="width:60px;height:60px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#1a2855,#2c5f7f);flex-shrink:0;display:flex;align-items:center;justify-content:center;border:2px solid #e2e8f0">
+            <img id="temo-avatar-preview" src="" style="width:100%;height:100%;object-fit:cover;display:none">
+            <i class="fas fa-user" style="color:rgba(255,255,255,.5);font-size:1.3rem" id="temo-avatar-icon"></i>
+          </div>
+          <div style="flex:1">
+            <input type="file" id="temo-avatar-file" accept="image/*" style="display:none" onchange="previewUpload(this,'temo-avatar','temo-avatar-preview','temo-avatar-icon')">
+            <button type="button" class="btn-a" onclick="document.getElementById('temo-avatar-file').click()" style="width:100%;justify-content:center;margin-bottom:.4rem;font-size:.8rem"><i class="fas fa-upload"></i> Choisir une photo</button>
+            <input type="text" id="temo-avatar" placeholder="Ou coller une URL..." oninput="applyUrlPreview(this.value,'temo-avatar-preview','temo-avatar-icon')" style="width:100%;padding:.5rem .8rem;border:1.5px solid #e2e8f0;border-radius:7px;font-size:.82rem">
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:1rem;align-items:center">
+        <div class="fg" style="flex:1"><label>Statut</label>
+          <select id="temo-statut"><option value="publié">Publié ✅</option><option value="masqué">Masqué 🚫</option></select>
+        </div>
+        <div class="fg" style="flex:1;display:flex;align-items:flex-end;padding-bottom:.2rem">
+          <label style="display:flex;align-items:center;gap:.6rem;cursor:pointer;font-size:.92rem">
+            <input type="checkbox" id="temo-une" style="width:18px;height:18px;accent-color:#f59e0b">
+            <span><i class="fas fa-star" style="color:#f59e0b"></i> Mettre en avant</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="mf" style="justify-content:flex-end">
+      <button class="btn-cn" onclick="closeModal()">Annuler</button>
+      <button class="btn-sv" onclick="saveTemoignage()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
 
-// Données localStorage
-function loadData() {
-  const devis = JSON.parse(localStorage.getItem('dyg_devis') || '[]');
-  const messages = JSON.parse(localStorage.getItem('dyg_messages') || '[]');
-  const candidatures = JSON.parse(localStorage.getItem('dyg_candidatures') || '[]');
+<!-- MODAL ARTICLE -->
+<div id="modal-article" class="modal">
+  <div class="mc" style="max-width:620px">
+    <div class="mh"><h3 id="art-modal-ttl"><i class="fas fa-newspaper" style="color:#6366f1"></i> Ajouter un article</h3><button class="mx" onclick="closeModal()">×</button></div>
+    <div class="mb">
+      <input type="hidden" id="art-edit-idx" value="-1">
+      <div class="fg"><label>Titre *</label><input type="text" id="art-titre" placeholder="Titre de l'article..."></div>
+      <div style="display:flex;gap:1rem">
+        <div class="fg" style="flex:1"><label>Catégorie</label>
+          <select id="art-cat">
+            <option value="actualité">Actualité</option>
+            <option value="projet">Projet</option>
+            <option value="recrutement">Recrutement</option>
+            <option value="communiqué">Communiqué</option>
+          </select>
+        </div>
+        <div class="fg" style="flex:1"><label>Statut</label>
+          <select id="art-statut"><option value="publié">Publié</option><option value="brouillon">Brouillon</option></select>
+        </div>
+      </div>
+      <div class="fg"><label>Résumé / Extrait</label><textarea id="art-resume" rows="2" placeholder="Bref résumé de l'article..."></textarea></div>
+      <div class="fg"><label>Contenu</label><textarea id="art-contenu" rows="5" placeholder="Contenu complet de l'article..."></textarea></div>
+      <div class="fg">
+        <label>Image de couverture <span style="color:#94a3b8;font-weight:400;font-size:.8rem">— upload ou URL</span></label>
+        <div style="border:1.5px solid #e2e8f0;border-radius:8px;overflow:hidden;margin-bottom:.4rem">
+          <img id="art-img-preview" src="" alt="" style="width:100%;height:120px;object-fit:cover;display:none">
+          <div id="art-img-placeholder" style="width:100%;height:80px;background:#f8fafc;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:.82rem;gap:.5rem">
+            <i class="fas fa-image"></i> Aperçu de l'image
+          </div>
+        </div>
+        <div style="display:flex;gap:.5rem">
+          <input type="file" id="art-img-file" accept="image/*" style="display:none" onchange="previewUpload(this,'art-img','art-img-preview','art-img-placeholder',true)">
+          <button type="button" class="btn-a" onclick="document.getElementById('art-img-file').click()" style="flex:1;justify-content:center;font-size:.8rem"><i class="fas fa-upload"></i> Choisir</button>
+          <input type="text" id="art-img" placeholder="Ou coller une URL..." oninput="applyUrlPreview(this.value,'art-img-preview','art-img-placeholder',true)" style="flex:2;padding:.5rem .8rem;border:1.5px solid #e2e8f0;border-radius:7px;font-size:.82rem">
+        </div>
+      </div>
+      <div style="display:flex;gap:1rem">
+        <div class="fg" style="flex:1"><label>Auteur</label><input type="text" id="art-auteur" value="DYG-BTP" placeholder="Auteur..."></div>
+        <div class="fg" style="flex:1;display:flex;align-items:flex-end;padding-bottom:.15rem">
+          <label style="display:flex;align-items:center;gap:.5rem;cursor:pointer">
+            <input type="checkbox" id="art-une" style="width:16px;height:16px;accent-color:#6366f1">
+            <span>Mettre à la une</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="mf" style="justify-content:flex-end">
+      <button class="btn-cn" onclick="closeModal()">Annuler</button>
+      <button class="btn-sv" onclick="saveArticle()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
 
-  // Badges sidebar
-  document.getElementById('bdg-d').textContent = devis.length;
-  document.getElementById('bdg-m').textContent = messages.length;
-  document.getElementById('bdg-c').textContent = candidatures.length;
+<!-- MODAL PARTENAIRE -->
+<div id="modal-partenaire" class="modal">
+  <div class="mc" style="max-width:460px">
+    <div class="mh"><h3 id="part-modal-ttl"><i class="fas fa-handshake" style="color:#ec4899"></i> Ajouter un partenaire</h3><button class="mx" onclick="closeModal()">×</button></div>
+    <div class="mb">
+      <input type="hidden" id="part-edit-idx" value="-1">
+      <div class="fg"><label>Nom du partenaire *</label><input type="text" id="part-nom" placeholder="Ex: Ministère des Travaux Publics"></div>
+      <div class="fg">
+        <label>Logo <span style="color:#94a3b8;font-weight:400;font-size:.8rem">— upload ou URL (PNG transparent recommandé)</span></label>
+        <div style="display:flex;gap:.7rem;align-items:center">
+          <div style="width:70px;height:50px;border:1.5px solid #e2e8f0;border-radius:8px;overflow:hidden;flex-shrink:0;background:#f8fafc;display:flex;align-items:center;justify-content:center">
+            <img id="part-logo-preview" src="" style="max-width:100%;max-height:100%;object-fit:contain;display:none">
+            <i class="fas fa-handshake" style="color:#cbd5e1;font-size:1.2rem" id="part-logo-icon"></i>
+          </div>
+          <div style="flex:1">
+            <input type="file" id="part-logo-file" accept="image/*" style="display:none" onchange="previewUpload(this,'part-logo','part-logo-preview','part-logo-icon')">
+            <button type="button" class="btn-a" onclick="document.getElementById('part-logo-file').click()" style="width:100%;justify-content:center;margin-bottom:.4rem;font-size:.8rem"><i class="fas fa-upload"></i> Choisir un logo</button>
+            <input type="text" id="part-logo" placeholder="Ou coller une URL..." oninput="applyUrlPreview(this.value,'part-logo-preview','part-logo-icon')" style="width:100%;padding:.5rem .8rem;border:1.5px solid #e2e8f0;border-radius:7px;font-size:.82rem">
+          </div>
+        </div>
+      </div>
+      <div class="fg"><label>Site web</label><input type="text" id="part-lien" placeholder="https://www.partenaire.tg"></div>
+      <div class="fg"><label>Description courte</label><input type="text" id="part-desc" placeholder="Brève description..."></div>
+      <div class="fg"><label>Statut</label>
+        <select id="part-statut"><option value="actif">Actif</option><option value="inactif">Inactif</option></select>
+      </div>
+    </div>
+    <div class="mf" style="justify-content:flex-end">
+      <button class="btn-cn" onclick="closeModal()">Annuler</button>
+      <button class="btn-sv" onclick="savePartenaire()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
 
-  // KPIs dashboard
-  document.getElementById('kn-d').textContent = devis.length;
-  document.getElementById('kn-m').textContent = messages.length;
-  document.getElementById('kn-s').textContent = devis.filter(d=>d.statut==='nouveau'||!d.statut).length;
-  document.getElementById('kn-c').textContent = candidatures.length;
+<!-- MODAL OFFRE -->
+<div id="modal-offre" class="modal">
+  <div class="mc" style="max-width:560px">
+    <div class="mh"><h3 id="offre-modal-ttl"><i class="fas fa-briefcase" style="color:#2c5f7f"></i> Ajouter une offre</h3><button class="mx" onclick="closeModal()">×</button></div>
+    <div class="mb">
+      <input type="hidden" id="offre-edit-idx" value="-1">
+      <div class="fg"><label>Titre *</label><input type="text" id="offre-titre" placeholder="Ex: Ingénieur Génie Civil"></div>
+      <div style="display:flex;gap:1rem">
+        <div class="fg" style="flex:1"><label>Type</label>
+          <select id="offre-type">
+            <option value="emploi">Offre d'emploi</option>
+            <option value="stage">Stage</option>
+            <option value="appel-offres">Appel d'offres</option>
+          </select>
+        </div>
+        <div class="fg" style="flex:1"><label>Statut</label>
+          <select id="offre-statut"><option value="actif">Actif</option><option value="clôturé">Clôturé</option></select>
+        </div>
+      </div>
+      <div style="display:flex;gap:1rem">
+        <div class="fg" style="flex:1"><label>Lieu</label><input type="text" id="offre-lieu" placeholder="Ex: Lomé, Togo" value="Lomé, Togo"></div>
+        <div class="fg" style="flex:1"><label>Date limite</label><input type="date" id="offre-deadline"></div>
+      </div>
+      <div class="fg"><label>Image (URL, facultatif)</label><input type="text" id="offre-img" placeholder="/images/offre.jpg ou https://..."></div>
+      <div class="fg"><label>Description</label><textarea id="offre-desc" rows="4" placeholder="Description du poste, missions, profil recherché..."></textarea></div>
+    </div>
+    <div class="mf" style="justify-content:flex-end">
+      <button class="btn-cn" onclick="closeModal()">Annuler</button>
+      <button class="btn-sv" onclick="saveOffre()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
 
-  // Tables dashboard (5 derniers)
-  renderDevisTable('tb-d', devis.slice(-5).reverse(), 7);
-  renderMessagesTable('tb-m', messages.slice(-5).reverse());
 
-  // Tables pages dédiées
-  renderDevisTable('tb-d2', devis.slice().reverse(), 9);
-  renderMessagesTableFull(messages);
-  renderCandidaturesTable(candidatures);
-}
+<!-- MODAL MEMBRE ÉQUIPE -->
+<div id="modal-membre" class="modal">
+  <div class="mc" style="max-width:560px">
+    <div class="mh">
+      <h3 id="membre-modal-ttl"><i class="fas fa-user-plus" style="color:#1a2855"></i> Ajouter un membre</h3>
+      <button class="mx" onclick="closeModal()">×</button>
+    </div>
+    <div class="mb">
+      <input type="hidden" id="membre-equipe" value="">
+      <input type="hidden" id="membre-edit-idx" value="-1">
+      <input type="hidden" id="membre-supabase-id" value="">
+      <input type="hidden" id="membre-photo-b64" value="">
 
-function renderDevisTable(tbId, devis, cols) {
-  const tb = document.getElementById(tbId);
-  if (!tb) return;
-  if (!devis.length) {
-    tb.innerHTML = `<tr><td colspan="${cols}" class="es"><i class="fas fa-inbox"></i><p>Aucune demande de devis</p><small>Les soumissions du formulaire apparaîtront ici</small></td></tr>`;
-    return;
-  }
-  tb.innerHTML = devis.map((d,i) => `
-    <tr>
-      <td><strong>DEV-${String(i+1).padStart(3,'0')}</strong></td>
-      <td>${escHtml(d.nom||d.name||'—')}</td>
-      <td>${escHtml(d.email||'—')}</td>
-      ${cols>7 ? `<td>${escHtml(d.tel||d.phone||'—')}</td>` : ''}
-      <td>${escHtml(d.prestation||d.service||'—')}</td>
-      ${cols>7 ? `<td>${escHtml(d.domaine||'—')}</td>` : ''}
-      <td>${escHtml(d.date ? new Date(d.date).toLocaleDateString('fr-FR') : '—')}</td>
-      <td><span class="st ${stCls(d.statut)}">${escHtml(d.statut||'nouveau')}</span></td>
-      <td><button class="btn-ed" onclick="openDevisModal(${i})"><i class="fas fa-eye"></i></button></td>
-    </tr>
-  `).join('');
-}
+      <!-- PHOTO UPLOAD -->
+      <div class="fg" style="margin-bottom:1.3rem">
+        <label style="display:block;font-size:.85rem;font-weight:600;color:#1e293b;margin-bottom:.5rem">
+          <i class="fas fa-camera" style="color:#1a2855;margin-right:.3rem"></i> Photo de profil
+        </label>
+        <div style="display:flex;align-items:center;gap:1rem">
+          <!-- Aperçu -->
+          <div id="membre-photo-wrap" style="width:80px;height:80px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#1a2855,#2c5f7f);flex-shrink:0;display:flex;align-items:center;justify-content:center;border:3px solid #e2e8f0;cursor:pointer;position:relative" onclick="document.getElementById('membre-photo-file').click()" title="Cliquer pour changer">
+            <img id="membre-photo-preview" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:none">
+            <span id="membre-photo-initials" style="color:#fff;font-weight:800;font-size:1.3rem">?</span>
+            <div style="position:absolute;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;border-radius:50%" id="membre-photo-hover">
+              <i class="fas fa-camera" style="color:#fff;font-size:1.1rem"></i>
+            </div>
+          </div>
+          <!-- Boutons upload -->
+          <div style="flex:1">
+            <input type="file" id="membre-photo-file" accept="image/*" style="display:none" onchange="previewMembrePhoto(this)">
+            <button type="button" class="btn-a" onclick="document.getElementById('membre-photo-file').click()" style="width:100%;justify-content:center;margin-bottom:.45rem">
+              <i class="fas fa-upload"></i> Choisir une photo
+            </button>
+            <input type="text" id="membre-photo" placeholder="Ou coller une URL d'image..." oninput="applyMembrePhotoUrl(this.value)"
+              style="width:100%;padding:.55rem .8rem;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.82rem;color:#334155">
+            <div style="font-size:.73rem;color:#94a3b8;margin-top:.35rem"><i class="fas fa-info-circle"></i> Si vide, un avatar coloré sera généré automatiquement</div>
+          </div>
+        </div>
+      </div>
 
-function renderMessagesTable(tbId, messages) {
-  const tb = document.getElementById(tbId);
-  if (!tb) return;
-  if (!messages.length) {
-    tb.innerHTML = '<tr><td colspan="6" class="es"><i class="fas fa-envelope-open"></i><p>Aucun message</p></td></tr>';
-    return;
-  }
-  tb.innerHTML = messages.map((m,i) => `
-    <tr>
-      <td>${escHtml(m.nom||m.name||'—')}</td>
-      <td>${escHtml(m.email||'—')}</td>
-      <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml((m.message||m.msg||'').substring(0,80))}${(m.message||m.msg||'').length>80?'…':''}</td>
-      <td>${escHtml(m.date ? new Date(m.date).toLocaleDateString('fr-FR') : '—')}</td>
-      <td><span class="st ${stCls(m.statut||'nouveau')}">${escHtml(m.statut||'nouveau')}</span></td>
-      <td><button class="btn-ed" onclick="openMsgModal(${i})"><i class="fas fa-eye"></i></button></td>
-    </tr>
-  `).join('');
-}
+      <!-- NOM + POSTE -->
+      <div style="display:flex;gap:1rem">
+        <div class="fg" style="flex:1"><label>Nom complet *</label><input type="text" id="membre-nom" placeholder="Ex: Jean Dupont" oninput="updateMembreInitials(this.value)"></div>
+        <div class="fg" style="flex:1"><label>Poste / Titre *</label><input type="text" id="membre-poste" placeholder="Ex: Directeur des Travaux"></div>
+      </div>
+      <div class="fg"><label>Département / Service</label><input type="text" id="membre-dept" placeholder="Ex: Direction Technique"></div>
+      <div class="fg"><label>Email</label><input type="email" id="membre-email" placeholder="Ex: jean.dupont@dyg-btp.com"></div>
+      <div class="fg"><label>Description / Biographie</label><textarea id="membre-desc" rows="3" placeholder="Courte description du rôle et des missions..."></textarea></div>
+      <div class="fg"><label>Statut</label>
+        <select id="membre-statut"><option value="publié">Publié ✅</option><option value="masqué">Masqué 🚫</option></select>
+      </div>
+    </div>
+    <div class="mf" style="justify-content:flex-end">
+      <button class="btn-cn" onclick="closeModal()">Annuler</button>
+      <button class="btn-sv" onclick="saveMembre()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
 
-function renderMessagesTableFull(messages) {
-  const pg = document.getElementById('pg-messages');
-  if (!pg) return;
-  const tb = pg.querySelector('tbody');
-  if (!tb) return;
-  if (!messages.length) {
-    tb.innerHTML = '<tr><td colspan="6" class="es"><i class="fas fa-envelope-open"></i><p>Aucun message</p></td></tr>';
-    return;
-  }
-  tb.innerHTML = messages.slice().reverse().map((m,i) => `
-    <tr>
-      <td>${escHtml(m.nom||m.name||'—')}</td>
-      <td>${escHtml(m.email||'—')}</td>
-      <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml((m.message||m.msg||'').substring(0,80))}${(m.message||m.msg||'').length>80?'…':''}</td>
-      <td>${escHtml(m.date ? new Date(m.date).toLocaleDateString('fr-FR') : '—')}</td>
-      <td><span class="st ${stCls(m.statut||'nouveau')}">${escHtml(m.statut||'nouveau')}</span></td>
-      <td><button class="btn-ed" onclick="openMsgModal(${i})"><i class="fas fa-eye"></i></button></td>
-    </tr>
-  `).join('');
-}
-
-function renderCandidaturesTable(candidatures) {
-  const pg = document.getElementById('pg-candidatures');
-  if (!pg) return;
-  const tb = pg.querySelector('tbody');
-  if (!tb) return;
-  if (!candidatures.length) {
-    tb.innerHTML = '<tr><td colspan="6" class="es"><i class="fas fa-user-graduate"></i><p>Aucune candidature</p></td></tr>';
-    return;
-  }
-  tb.innerHTML = candidatures.slice().reverse().map((c,i) => `
-    <tr>
-      <td>${escHtml(c.nom||c.name||'—')}</td>
-      <td>${escHtml(c.email||'—')}</td>
-      <td>${escHtml(c.poste||c.position||c.opportunite||'—')}</td>
-      <td>${escHtml(c.date ? new Date(c.date).toLocaleDateString('fr-FR') : '—')}</td>
-      <td><span class="st ${stCls(c.statut||'nouveau')}">${escHtml(c.statut||'nouveau')}</span></td>
-      <td><button class="btn-ed" onclick="openCandidatureModal(${i})"><i class="fas fa-eye"></i></button></td>
-    </tr>
-  `).join('');
-}
-
-function stCls(s) {
-  const m = {nouveau:'og',en_cours:'bl','en-cours':'bl',traite:'gn',archive:'gy',nouveau_msg:'rd'};
-  return m[s] || 'gy';
-}
-
-function escHtml(str) {
-  if (!str) return '';
-  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-// Modals
-let _currentType = '', _currentIdx = -1;
-function openDevisModal(idx) {
-  const devis = JSON.parse(localStorage.getItem('dyg_devis') || '[]');
-  const d = devis[devis.length - 1 - idx] || devis[idx];
-  if (!d) return;
-  _currentType = 'devis'; _currentIdx = idx;
-  document.getElementById('m-ttl').textContent = 'Détails de la demande de devis';
-  document.getElementById('m-st').value = d.statut || 'nouveau';
-  document.getElementById('m-body').innerHTML = `
-    <div class="dr"><span class="dl">Nom</span><span class="dv">${escHtml(d.nom||d.name||'—')}</span></div>
-    <div class="dr"><span class="dl">Email</span><span class="dv">${escHtml(d.email||'—')}</span></div>
-    <div class="dr"><span class="dl">Téléphone</span><span class="dv">${escHtml(d.tel||d.phone||'—')}</span></div>
-    <div class="dr"><span class="dl">Prestation</span><span class="dv">${escHtml(d.prestation||d.service||'—')}</span></div>
-    <div class="dr"><span class="dl">Domaine</span><span class="dv">${escHtml(d.domaine||'—')}</span></div>
-    <div class="dr"><span class="dl">Message</span><span class="dv">${escHtml(d.message||d.description||'—')}</span></div>
-    <div class="dr"><span class="dl">Date</span><span class="dv">${escHtml(d.date ? new Date(d.date).toLocaleString('fr-FR') : '—')}</span></div>
-  `;
-  document.getElementById('modal').classList.add('on');
-}
-
-function openMsgModal(idx) {
-  const messages = JSON.parse(localStorage.getItem('dyg_messages') || '[]');
-  const m = messages[messages.length - 1 - idx] || messages[idx];
-  if (!m) return;
-  _currentType = 'messages'; _currentIdx = idx;
-  document.getElementById('m-ttl').textContent = 'Détails du message';
-  document.getElementById('m-st').value = m.statut || 'nouveau';
-  document.getElementById('m-body').innerHTML = `
-    <div class="dr"><span class="dl">Nom</span><span class="dv">${escHtml(m.nom||m.name||'—')}</span></div>
-    <div class="dr"><span class="dl">Email</span><span class="dv">${escHtml(m.email||'—')}</span></div>
-    <div class="dr"><span class="dl">Message</span><span class="dv" style="white-space:pre-wrap">${escHtml(m.message||m.msg||'—')}</span></div>
-    <div class="dr"><span class="dl">Date</span><span class="dv">${escHtml(m.date ? new Date(m.date).toLocaleString('fr-FR') : '—')}</span></div>
-  `;
-  document.getElementById('modal').classList.add('on');
-}
-
-function openCandidatureModal(idx) {
-  const candidatures = JSON.parse(localStorage.getItem('dyg_candidatures') || '[]');
-  const c = candidatures[candidatures.length - 1 - idx] || candidatures[idx];
-  if (!c) return;
-  _currentType = 'candidatures'; _currentIdx = idx;
-  document.getElementById('m-ttl').textContent = 'Détails de la candidature';
-  document.getElementById('m-st').value = c.statut || 'nouveau';
-  document.getElementById('m-body').innerHTML = `
-    <div class="dr"><span class="dl">Nom</span><span class="dv">${escHtml(c.nom||c.name||'—')}</span></div>
-    <div class="dr"><span class="dl">Email</span><span class="dv">${escHtml(c.email||'—')}</span></div>
-    <div class="dr"><span class="dl">Téléphone</span><span class="dv">${escHtml(c.tel||c.phone||'—')}</span></div>
-    <div class="dr"><span class="dl">Poste ciblé</span><span class="dv">${escHtml(c.poste||c.position||c.opportunite||'—')}</span></div>
-    <div class="dr"><span class="dl">Message</span><span class="dv" style="white-space:pre-wrap">${escHtml(c.message||c.lettre||'—')}</span></div>
-    <div class="dr"><span class="dl">CV</span><span class="dv">${escHtml(c.cv_filename||c.cv||'Non fourni')}</span></div>
-    <div class="dr"><span class="dl">Date</span><span class="dv">${escHtml(c.date ? new Date(c.date).toLocaleString('fr-FR') : '—')}</span></div>
-  `;
-  document.getElementById('modal').classList.add('on');
-}
-
-function closeModal() {
-  document.getElementById('modal').classList.remove('on');
-}
-
-function saveStatut() {
-  const newSt = document.getElementById('m-st').value;
-  if (_currentType && _currentIdx >= 0) {
-    const key = 'dyg_' + _currentType;
-    const arr = JSON.parse(localStorage.getItem(key) || '[]');
-    const realIdx = arr.length - 1 - _currentIdx;
-    if (arr[realIdx] !== undefined) {
-      arr[realIdx].statut = newSt;
-      localStorage.setItem(key, JSON.stringify(arr));
-      addLog('Statut modifié pour ' + _currentType + ' #' + _currentIdx + ' → ' + newSt);
-      loadData();
-    }
-  }
-  closeModal();
-}
-
-// Filtres devis
-function filterDevis() {
-  const st = document.getElementById('flt-st').value;
-  const sr = (document.getElementById('flt-sr').value || '').toLowerCase();
-  let devis = JSON.parse(localStorage.getItem('dyg_devis') || '[]').slice().reverse();
-  if (st) devis = devis.filter(d => (d.statut||'nouveau') === st);
-  if (sr) devis = devis.filter(d => JSON.stringify(d).toLowerCase().includes(sr));
-  renderDevisTable('tb-d2', devis, 9);
-}
-
-// Export CSV
-function exportCSV(type) {
-  const data = JSON.parse(localStorage.getItem('dyg_' + type) || '[]');
-  if (!data.length) { alert('Aucune donnée à exporter.'); return; }
-  const keys = Object.keys(data[0]);
-  const csv = [keys.join(','), ...data.map(r => keys.map(k => '"' + String(r[k]||'').replace(/"/g,'""') + '"').join(','))].join('\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
-  a.download = 'dyg-btp-' + type + '-' + new Date().toISOString().slice(0,10) + '.csv';
-  a.click();
-}
-
-// Journal
-function addLog(action) {
-  const logs = JSON.parse(localStorage.getItem('dyg_logs') || '[]');
-  logs.push({ date: new Date().toISOString(), action, user: 'Administrateur' });
-  localStorage.setItem('dyg_logs', JSON.stringify(logs.slice(-200)));
-  renderLogs();
-}
-
-function renderLogs() {
-  const tb = document.getElementById('tb-j');
-  if (!tb) return;
-  const logs = JSON.parse(localStorage.getItem('dyg_logs') || '[]').slice().reverse().slice(0,50);
-  if (!logs.length) {
-    tb.innerHTML = `<tr><td>${new Date().toLocaleString('fr-FR')}</td><td>Connexion au back-office</td><td>Administrateur</td></tr>`;
-    return;
-  }
-  tb.innerHTML = logs.map(l => `
-    <tr><td>${escHtml(new Date(l.date).toLocaleString('fr-FR'))}</td><td>${escHtml(l.action)}</td><td>${escHtml(l.user||'Admin')}</td></tr>
-  `).join('');
-}
-
-// Sync / Refresh
-function syncData() {
-  loadData();
-  addLog('Synchronisation manuelle des données');
-  const btn = document.querySelector('.btn-sync');
-  if (btn) {
-    btn.innerHTML = '<i class="fas fa-check"></i> Synchronisé';
-    setTimeout(() => { btn.innerHTML = '<i class="fas fa-sync-alt"></i> Sync Données'; }, 2000);
-  }
-}
-
-function refresh() {
-  loadData();
-  const btn = document.querySelector('.btn-r');
-  if (btn) {
-    const now = new Date().toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit'});
-    btn.innerHTML = `<i class="fas fa-clock"></i> Actualisé à ${now}`;
-  }
-}
-
-// Date journal
-const jd = document.getElementById('jd');
-if (jd) jd.textContent = new Date().toLocaleString('fr-FR');
-
-// Initialisation
-loadData();
-addLog('Ouverture du back-office');
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script src="admin.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/admin/supabase-config.js?v=15"></script>
+<script src="/admin/admin.js?v=15"></script>
 </body>
 </html>
