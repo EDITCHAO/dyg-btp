@@ -75,7 +75,7 @@ const TEMOIGNAGES_DEFAULT = [
         role: 'Promoteur immobilier, Lomé',
         texte: '« DYG-BTP a réalisé notre immeuble commercial dans les délais et avec une qualité remarquable. Leur rigueur technique et leur professionnalisme nous ont pleinement satisfaits. Je les recommande sans hésitation pour tout projet de construction. »',
         note: 5, statut: 'publié', une: true,
-        avatar: 'https://ui-avatars.com/api/?name=Kofi+Mensah&background=1a2855&color=fff&size=80',
+        avatar: 'https://ui-avatars.com/api/?name=Kofi+Mensah&background=1a2855&color=fff&size=512&bold=true',
         date: '2024-01-10T08:00:00.000Z'
     },
     {
@@ -83,7 +83,7 @@ const TEMOIGNAGES_DEFAULT = [
         role: 'Responsable Travaux, Mairie d\'Agoe',
         texte: '« Nous avons fait appel à DYG-BTP pour la réhabilitation d\'une route communale. Leur équipe a su s\'adapter aux contraintes du terrain tout en livrant un ouvrage solide et bien fini. Un partenaire de confiance pour les collectivités. »',
         note: 5, statut: 'publié', une: true,
-        avatar: 'https://ui-avatars.com/api/?name=Afi+Dossou&background=2c5f7f&color=fff&size=80',
+        avatar: 'https://ui-avatars.com/api/?name=Afi+Dossou&background=2c5f7f&color=fff&size=512&bold=true',
         date: '2024-02-14T08:00:00.000Z'
     },
     {
@@ -91,7 +91,7 @@ const TEMOIGNAGES_DEFAULT = [
         role: 'Directeur Technique, BTP Invest',
         texte: '« La prestation de DYG-BTP en topographie pour notre projet d\'aménagement a été irréprochable. Précision, réactivité et sens du détail — leur équipe maîtrise parfaitement son métier. Nous travaillons avec eux depuis trois ans. »',
         note: 5, statut: 'publié', une: true,
-        avatar: 'https://ui-avatars.com/api/?name=Yao+Koffi&background=1a2855&color=fff&size=80',
+        avatar: 'https://ui-avatars.com/api/?name=Yao+Koffi&background=1a2855&color=fff&size=512&bold=true',
         date: '2024-03-05T08:00:00.000Z'
     },
     {
@@ -99,7 +99,7 @@ const TEMOIGNAGES_DEFAULT = [
         role: 'Chef de projet, ONG Eau & Vie',
         texte: '« Grâce à DYG-BTP, notre réseau d\'assainissement a été conçu et réalisé avec un soin exceptionnel. Leur rigueur, leur transparence et leur respect des engagements font de cette entreprise un partenaire de confiance. »',
         note: 5, statut: 'publié', une: true,
-        avatar: 'https://ui-avatars.com/api/?name=Aicha+Ouedraogo&background=2c5f7f&color=fff&size=80',
+        avatar: 'https://ui-avatars.com/api/?name=Aicha+Ouedraogo&background=2c5f7f&color=fff&size=512&bold=true',
         date: '2024-04-20T08:00:00.000Z'
     }
 ];
@@ -1082,7 +1082,7 @@ async function renderMessages() {
         <tr>
             <td>${esc(m.prenom||'')} ${esc(m.nom||'')}${sourceTag(m)}</td>
             <td>${esc(m.email||'-')}</td>
-            <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc((m.message||'').substring(0,60))}...</td>
+            <td style="max-width:280px;white-space:pre-wrap">${esc((m.message||'').substring(0,180))}</td>
             <td><small>${fmtDate(m.created_at||m.date)}</small></td>
             <td><span class="st ${m.lu?'gn':'og'}">${m.lu?'Lu':'Non lu'}</span></td>
             <td>
@@ -1305,7 +1305,11 @@ function showDetail(table, idx) {
     };
     const fields = Object.entries(item)
         .filter(([k, v]) => !['id','created_at','lu','cv_filename','lettre_filename'].includes(k) && !fileKeys.has(k) && !String(v || '').startsWith('data:'))
-        .map(([k, v]) => `<div class="dr"><span class="dl">${esc(k)}</span><span class="dv">${esc(String(v||'-'))}</span></div>`)
+        .map(([k, v]) => {
+            const text = esc(String(v || '-'));
+            const body = k === 'message' ? text.replace(/\n/g, '<br>') : text;
+            return `<div class="dr"><span class="dl">${esc(k)}</span><span class="dv"${k === 'message' ? ' style="white-space:pre-wrap"' : ''}>${body}</span></div>`;
+        })
         .join('')
         + fileRow('CV', item.cv_url, item.cv_filename)
         + fileRow('Lettre de motivation', item.lettre_url, item.lettre_filename);
@@ -1492,8 +1496,9 @@ function cacheItem(table, idx) {
 // ============================================================
 
 function sourceTag(row) {
-    const source = row && row.source === 'chatbot' ? 'Chat' : (row && row.source ? 'Site' : '');
-    return source ? `<br><small style="color:#64748b">${source}</small>` : '';
+    const source = row && row.source;
+    const label = source === 'euloge' ? 'Euloge' : source === 'chatbot' ? 'Chat' : (source ? 'Site' : '');
+    return label ? `<br><small style="color:#64748b">${label}</small>` : '';
 }
 function setTxt(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
 function setBadge(id, val) { const el = document.getElementById(id); if (el) el.textContent = val > 0 ? val : '0'; }
@@ -2037,7 +2042,7 @@ async function saveTemoignage() {
     } else if (!avatar) {
         avatar = previous?.avatar && !String(previous.avatar).includes('ui-avatars.com')
             ? previous.avatar
-            : `https://ui-avatars.com/api/?name=${encodeURIComponent(nom)}&background=1a2855&color=fff&size=160`;
+            : `https://ui-avatars.com/api/?name=${encodeURIComponent(nom)}&background=1a2855&color=fff&size=512&bold=true`;
     }
 
     const obj = {

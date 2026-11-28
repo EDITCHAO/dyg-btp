@@ -9,11 +9,22 @@
 
   function fixUrl(url) {
     if (!url || typeof url !== 'string') return url;
-    if (url.startsWith('data:') || url.startsWith('/') || url.includes('ui-avatars.com')) return url;
+    if (url.startsWith('data:') || url.startsWith('/')) return url;
+    if (url.includes('ui-avatars.com')) return sharpAvatar(url, '');
     if (url.includes('.supabase.co/storage/')) {
       return url.split('?')[0];
     }
     return url;
+  }
+
+  function sharpAvatar(url, name) {
+    var fallback = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(name || 'Client') + '&background=1a2855&color=fff&size=512&bold=true';
+    if (!url) return fallback;
+    if (url.indexOf('ui-avatars.com') === -1) return fixUrl(url);
+    var next = url.replace(/([?&])size=\d+/i, '$1size=512');
+    if (!/[?&]size=/.test(next)) next += (next.indexOf('?') === -1 ? '?' : '&') + 'size=512';
+    if (!/[?&]bold=/.test(next)) next += '&bold=true';
+    return next;
   }
 
   function localData(key) {
@@ -48,12 +59,12 @@
     });
     var track = document.getElementById('temoTrack');
     if (!track || !items.length) return;
-    track.innerHTML = items.map(function (t) {
-      var rawAvatar = t.avatar || t.avatar_url || ('https://ui-avatars.com/api/?name=' + encodeURIComponent(t.nom || '') + '&background=1a2855&color=fff&size=80');
-      var avatarSrc = esc(fixUrl(rawAvatar));
-      return '<div class="temo-slide">' +
+    track.innerHTML = items.map(function (t, index) {
+      var rawAvatar = t.avatar || t.avatar_url || '';
+      var avatarSrc = esc(sharpAvatar(rawAvatar, t.nom || ''));
+      return '<div class="temo-slide' + (index === 0 ? ' is-active' : '') + '">' +
         '<div class="temo-avatar">' +
-        '<img src="' + avatarSrc + '" alt="' + esc(t.nom) + '" loading="lazy" onerror="this.style.display=\'none\'">' +
+        '<img src="' + avatarSrc + '" alt="' + esc(t.nom) + '" width="156" height="156" decoding="async" fetchpriority="' + (index === 0 ? 'high' : 'low') + '" loading="' + (index === 0 ? 'eager' : 'lazy') + '" onerror="this.style.display=\'none\'">' +
         '</div>' +
         '<div class="temo-body">' +
         '<p class="temo-text">' + esc(t.texte) + '</p>' +
@@ -214,6 +225,50 @@
     var grid = document.querySelector('.eq-membres-grid');
     if (!grid) return;
 
+    function paint(list) {
+      var people = (list || []).filter(function (m) {
+        if (!m || !m.nom || (m.statut && m.statut !== 'publié')) return false;
+        var key = String(m.nom).trim().toLowerCase();
+        return !{
+          'directeur général': 1,
+          'responsable administrative': 1,
+          'chef de projet': 1,
+          'chef approvisionnement': 1,
+          'directeur des travaux': 1,
+          'chef de chantier': 1,
+          'ingénieur structure': 1,
+          'ingénieur voirie & réseaux': 1,
+          'responsable hsse / qhse': 1,
+          'chargé hse terrain': 1,
+          'inspecteur sécurité': 1,
+          'responsable environnement': 1,
+          'responsable qualité': 1
+        }[key];
+      });
+      if (!people.length) return false;
+      grid.innerHTML = people.map(function (m) {
+        var photo = m.photo || m.photo_url;
+        var photoHtml = photo
+          ? '<img src="' + esc(fixUrl(photo)) + '" alt="' + esc(m.nom) + '" width="640" height="800" decoding="async" fetchpriority="high" loading="eager" onerror="this.style.display=\'none\'">'
+          : '';
+        return '<div class="eq-membre-card">' +
+          '<div class="eq-membre-photo">' + photoHtml + '</div>' +
+          '<div class="eq-membre-info">' +
+          '<h3 class="eq-membre-nom">' + esc(m.nom) + '</h3>' +
+          (m.poste ? '<p class="eq-membre-poste">' + esc(m.poste) + '</p>' : '') +
+          (m.email ? '<p class="eq-membre-email"><i class="fas fa-envelope"></i> ' + esc(m.email) + '</p>' : '') +
+          ((m.desc || m.description) ? '<p class="eq-membre-desc">' + esc(m.desc || m.description) + '</p>' : '') +
+          '</div></div>';
+      }).join('');
+      grid.removeAttribute('aria-busy');
+      window.dispatchEvent(new CustomEvent('dyg:equipe-updated'));
+      return true;
+    }
+
+    var cached = [];
+    try { cached = JSON.parse(localStorage.getItem('dyg_membres_' + equipe) || '[]'); } catch (_) { cached = []; }
+    paint(cached);
+
     var membres = [];
     var client = window.DYG_SUPABASE_CLIENT;
     if (client) {
@@ -234,54 +289,15 @@
       } catch (_) { membres = []; }
     }
 
-    membres = membres.filter(function (m) { return m && m.nom && (!m.statut || m.statut === 'publié'); });
-    if (!membres.length) {
-      try {
-        var stored = JSON.parse(localStorage.getItem('dyg_membres_' + equipe) || '[]');
-        if (Array.isArray(stored)) membres = stored;
-      } catch (_) { membres = []; }
-    }
-    membres = membres.filter(function (m) {
-      if (!m || !m.nom || (m.statut && m.statut !== 'publié')) return false;
-      var key = String(m.nom).trim().toLowerCase();
-      return !{
-        'directeur général': 1,
-        'responsable administrative': 1,
-        'chef de projet': 1,
-        'chef approvisionnement': 1,
-        'directeur des travaux': 1,
-        'chef de chantier': 1,
-        'ingénieur structure': 1,
-        'ingénieur voirie & réseaux': 1,
-        'responsable hsse / qhse': 1,
-        'chargé hse terrain': 1,
-        'inspecteur sécurité': 1,
-        'responsable environnement': 1,
-        'responsable qualité': 1
-      }[key];
-    });
-    if (!membres.length) {
-      grid.innerHTML = '<p class="eq-membres-vide">Aucun membre publié pour le moment.</p>';
-      grid.removeAttribute('aria-busy');
+    if (membres.length) {
+      try { localStorage.setItem('dyg_membres_' + equipe, JSON.stringify(membres)); } catch (_) {}
+      paint(membres);
       return;
     }
-
-    grid.innerHTML = membres.map(function (m) {
-      var photo = m.photo || m.photo_url;
-      var photoHtml = photo
-        ? '<img src="' + esc(fixUrl(photo)) + '" alt="' + esc(m.nom) + '" decoding="async" onerror="this.style.display=\'none\'">'
-        : '';
-      return '<div class="eq-membre-card">' +
-        '<div class="eq-membre-photo">' + photoHtml + '</div>' +
-        '<div class="eq-membre-info">' +
-        '<h3 class="eq-membre-nom">' + esc(m.nom) + '</h3>' +
-        (m.poste ? '<p class="eq-membre-poste">' + esc(m.poste) + '</p>' : '') +
-        (m.email ? '<p class="eq-membre-email"><i class="fas fa-envelope"></i> ' + esc(m.email) + '</p>' : '') +
-        ((m.desc || m.description) ? '<p class="eq-membre-desc">' + esc(m.desc || m.description) + '</p>' : '') +
-        '</div></div>';
-    }).join('');
-    grid.removeAttribute('aria-busy');
-    window.dispatchEvent(new CustomEvent('dyg:equipe-updated'));
+    if (!paint(cached)) {
+      grid.innerHTML = '<p class="eq-membres-vide">Aucun membre publié pour le moment.</p>';
+      grid.removeAttribute('aria-busy');
+    }
   }
 
   function applyGlobalSeo(items) {

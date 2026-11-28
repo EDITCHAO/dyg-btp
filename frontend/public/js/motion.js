@@ -37,7 +37,7 @@
     '.hero-content', '.cluster-col-left', '.cluster-col-right',
     '.bento-card', '.about-edal-left', '.about-edal-right', '.quote-statement-card',
     '.dv2-header', '.dv2-card', '.services-header', '.service-card-new',
-    '.temoignages-header', '.temo-slide', '.ap-equipes-section .ap-equipe-card',
+    '.temoignages-header', '.ap-equipes-section .ap-equipe-card',
     '.proj-header', '.proj-item', '.exp-card', '.faq2-aside', '.faq2-item',
     '.cv2-header', '.cv2-info', '.cv2-form-wrap', '.car2-copy', '.car2-panel',
     '.ap-valeur-card', '.offre-card', '.eq-membre-card', '.eq-hero', '.legal-card', '.legal-col',
@@ -106,7 +106,7 @@
     });
 
     var img = el.querySelector('img');
-    if (img) img.classList.add('dyg-photo', 'is-shown');
+    if (img && !img.closest('.temo-avatar')) img.classList.add('dyg-photo', 'is-shown');
     el.querySelectorAll('.services-title-bar, .about-edal-bar').forEach(function (bar) {
       bar.classList.add('dyg-bar', 'is-on');
     });

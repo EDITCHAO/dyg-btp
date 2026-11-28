@@ -2,18 +2,18 @@
   "entity": {
     "legalName": "DYG-BTP — Ingénieurs Conseils",
     "shortName": "DYG-BTP",
-    "founded": "2004",
-    "yearsExperience": 20,
-    "projectsDelivered": 150,
+    "founded": "2020",
+    "yearsExperience": 6,
+    "projectsDelivered": 8,
     "headquarters": {
-      "building": "Siège Social",
-      "street": "Avenue Principale",
-      "city": "Ville",
-      "country": "Pays"
+      "building": "Siège",
+      "street": "VAKPOSSITO, Rue AGOE NYIVE",
+      "city": "Lomé",
+      "country": "Togo"
     },
     "contacts": {
-      "phone_fixed": "+123 456 7890",
-      "phone_mobile": "+123 456 7891",
+      "phone_fixed": "+228 99 33 96 58",
+      "phone_mobile": "+228 99 33 96 58",
       "email_pro": "contact@dyg-btp.com",
       "website": "https://www.dyg-btp.com"
     },
@@ -99,6 +99,21 @@
         "Calculs de volumes et cubatures",
         "Contrôles de nivellement",
         "Levés de plans et bornages"
+      ]
+    },
+    {
+      "id": "hydro",
+      "name_fr": "Hydraulique",
+      "name_en": "Hydraulics",
+      "subtitle_fr": "Construction d'ouvrages hydrauliques et d'assainissement",
+      "subtitle_en": "Construction of hydraulic and sanitation works",
+      "accreditation": "04 001",
+      "expertise": [
+        "Construction d'ouvrages hydrauliques",
+        "Réseaux d'assainissement et drainage",
+        "Collecteurs d'eaux pluviales et usées",
+        "Protection contre les inondations",
+        "Gestion des ressources en eau"
       ]
     }
   ],
@@ -220,12 +235,12 @@
   "faq": [
     {
       "q": "Quels types de projets DYG-BTP prend-il en charge ?",
-      "a": "DYG-BTP intervient en bâtiments (IGH, ERP, villas, hôtels, hôpitaux, écoles), infrastructures routières (routes, ponts, ouvrages d'art) et topographie (relevés, implantations, calculs de volumes).",
+      "a": "DYG-BTP construit et réalise sur quatre domaines : bâtiments, routes, hydraulique (ouvrages d'eau et assainissement) et topographie, de l'étude jusqu'à la réalisation du chantier.",
       "tags": ["services", "domaines", "projets"]
     },
     {
       "q": "Vos qualifications officielles ?",
-      "a": "DYG-BTP est certifié ISO 9001:2015 en Études et Contrôle en Génie Civil. Nous intervenons en tant qu'ingénieurs-conseils depuis 2004.",
+      "a": "DYG-BTP est agréé par l'État. Depuis 2020 à Lomé, l'entreprise construit et suit des chantiers en bâtiments, routes, hydraulique et topographie.",
       "tags": ["certification", "qualifications", "ISO"]
     },
     {
@@ -260,6 +275,7 @@
     "bâtiment": ["construction", "immeuble", "édifice", "building"],
     "route": ["voirie", "chaussée", "road", "infrastructure"],
     "topographie": ["relevé", "plan", "survey", "géomètre"],
+    "hydraulique": ["eau", "assainissement", "drainage", "inondation", "hydro"],
     "contrôle": ["supervision", "suivi", "vérification", "inspection"],
     "étude": ["analyse", "expertise", "conception", "design"],
     "qualité": ["ISO", "certification", "norme", "standard"],

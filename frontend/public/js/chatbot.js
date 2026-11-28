@@ -42,35 +42,39 @@
       foot: "DYG-BTP · Ingénieurs Conseils",
       ph: "Écrivez votre message…",
       g1: "Bonjour 👋 Je suis <b>" + CFG.name + "</b>, votre interlocuteur chez <b>DYG-BTP</b>.",
-      gGen: "Ingénieurs-conseils en bâtiments, routes et topographie. Comment puis-je vous accompagner ?",
+      gGen: "Nous construisons en <b>bâtiments</b>, <b>routes</b>, <b>hydraulique</b> et <b>topographie</b>. Comment puis-je vous accompagner ?",
       mServices: "Découvrir nos services", 
       mDevis: "Demander un devis",
       mService: "Demander ce service",
       mTeam: "Écrire à l'équipe",
       mFaq: "Questions fréquentes", 
       mWa: "Parler sur WhatsApp",
-      svcIntro: "Nous intervenons sur <b>trois domaines</b>, agréés par l'État — études et contrôle technique :",
+      svcIntro: "Nous construisons et réalisons sur <b>quatre domaines</b>, agréés par l'État :",
       svc: {
         bat: {
           name: "Bâtiments & Construction",
-          desc: "Immeubles IGH/ERP, habitats planifiés, équipements publics, contrôle technique et supervision de chantiers. Agrément État."
+          desc: "Construction d'immeubles, villas, hôtels, hôpitaux, écoles et équipements publics, de l'étude jusqu'au chantier."
         },
         route: {
-          name: "Infrastructures routières",
-          desc: "Routes, voiries urbaines, ponts, ouvrages d'art, drainage et signalisation. Agrément État pour études et contrôle."
+          name: "Routes & ouvrages",
+          desc: "Construction de routes, voiries, ponts et ouvrages d'art, avec le drainage et la signalisation."
+        },
+        hydro: {
+          name: "Hydraulique",
+          desc: "Construction d'ouvrages hydrauliques, réseaux d'assainissement, drainage, protection contre les inondations et gestion de l'eau."
         },
         topo: {
           name: "Topographie",
-          desc: "Relevés topographiques, implantations de chantiers, calculs de volumes, contrôles de nivellement et bornages."
+          desc: "Relevés topographiques, implantations de chantiers, calculs de volumes, nivellement et bornages."
         }
       },
       svcQ: "Souhaitez-vous être recontacté pour ce type de projet ?", 
       cOther: "Un autre domaine", 
       cWa: "WhatsApp",
       dStart: "Avec plaisir — 30 secondes pour préparer votre demande. Quel est le <b>type de projet</b> ?",
-      dTypes: ["Bâtiment", "Route / Ouvrage", "Topographie", "Autre"],
+      dTypes: ["Bâtiment / Construction", "Route", "Hydraulique", "Topographie"],
       dBesoinQ: "Et votre <b>besoin</b> principal ?",
-      dBesoins: ["Étude", "Contrôle de travaux", "Conseil / Expertise", "Je ne sais pas encore"], 
+      dBesoins: ["Construction / Réalisation", "Étude", "Suivi de chantier", "Je ne sais pas encore"], 
       dBesoinX: "À définir",
       dNameQ: "Parfait. À quel <b>nom</b> dois-je préparer la demande ?",
       dContactQ: "Merci {n} ! Laissez-moi votre <b>e-mail ou téléphone</b> — notre équipe revient vers vous sous 24 h.",
@@ -89,11 +93,11 @@
       faq: [
         {
           q: "Quels types de projets prenez-vous en charge ?",
-          a: "DYG-BTP intervient en bâtiments (IGH, ERP, villas, hôtels, hôpitaux, écoles), infrastructures routières (routes, ponts, ouvrages d'art) et topographie (relevés, implantations, calculs de volumes)."
+          a: "DYG-BTP construit et réalise en quatre domaines : bâtiments, routes, hydraulique (assainissement et ouvrages d'eau) et topographie. Nous prenons le projet de l'étude jusqu'à la réalisation."
         },
         {
           q: "Vos qualifications officielles ?",
-          a: "DYG-BTP est agréé par l'État, certifié ISO 9001:2015 en Études et Contrôle en Génie Civil. Nous intervenons en tant qu'ingénieurs-conseils depuis 2004."
+          a: "DYG-BTP est agréé par l'État. Depuis 2020, à Lomé, nous réalisons la construction, les études et le suivi de chantiers en bâtiments, routes, hydraulique et topographie."
         },
         {
           q: "Intervenez-vous en dehors de votre région ?",
@@ -131,35 +135,39 @@
       foot: "DYG-BTP · Engineering Consultants",
       ph: "Type your message…",
       g1: "Hello 👋 I'm <b>" + CFG.name + "</b>, your contact at <b>DYG-BTP</b>.",
-      gGen: "Consulting engineers in buildings, roads and surveying. How can I help you?",
+      gGen: "We build in <b>buildings</b>, <b>roads</b>, <b>hydraulics</b> and <b>surveying</b>. How can I help you?",
       mServices: "Discover our services", 
       mDevis: "Request a quote",
       mService: "Request this service",
       mTeam: "Write to the team",
       mFaq: "FAQ", 
       mWa: "Chat on WhatsApp",
-      svcIntro: "We operate across <b>three fields</b>, state-accredited — studies and technical supervision:",
+      svcIntro: "We build and deliver across <b>four fields</b>, state-accredited:",
       svc: {
         bat: {
           name: "Buildings & Construction",
-          desc: "High-rise/public buildings, planned housing, public facilities, technical control and construction supervision. State accredited."
+          desc: "Construction of buildings, villas, hotels, hospitals, schools and public facilities, from design through to the works."
         },
         route: {
-          name: "Road Infrastructure",
-          desc: "Roads, urban streets, bridges, structures, drainage and signage. State accredited for studies and control."
+          name: "Roads & structures",
+          desc: "Construction of roads, streets, bridges and structures, including drainage and signage."
+        },
+        hydro: {
+          name: "Hydraulics",
+          desc: "Construction of hydraulic works, sanitation networks, drainage, flood protection and water management."
         },
         topo: {
           name: "Surveying",
-          desc: "Topographic surveys, construction siting, volume calculations, leveling controls and boundary markers."
+          desc: "Topographic surveys, construction siting, volume calculations, leveling and boundary markers."
         }
       },
       svcQ: "Would you like to be contacted about this type of project?", 
       cOther: "Another field", 
       cWa: "WhatsApp",
       dStart: "With pleasure — 30 seconds to prepare your request. What is the <b>project type</b>?",
-      dTypes: ["Building", "Road / Structure", "Surveying", "Other"],
+      dTypes: ["Building / Construction", "Road", "Hydraulics", "Surveying"],
       dBesoinQ: "And your main <b>need</b>?",
-      dBesoins: ["Study", "Works supervision", "Consulting / Appraisal", "Not sure yet"], 
+      dBesoins: ["Construction / Delivery", "Study", "Site supervision", "Not sure yet"], 
       dBesoinX: "To be defined",
       dNameQ: "Great. Under what <b>name</b> should I prepare the request?",
       dContactQ: "Thank you {n}! Leave your <b>email or phone</b> — our team will get back to you within 24h.",
@@ -178,11 +186,11 @@
       faq: [
         {
           q: "What types of projects do you handle?",
-          a: "DYG-BTP works on buildings (high-rise, public buildings, villas, hotels, hospitals, schools), road infrastructure (roads, bridges, structures) and surveying (surveys, siting, volume calculations)."
+          a: "DYG-BTP builds across four fields: buildings, roads, hydraulics (sanitation and water works) and surveying, from design through to construction."
         },
         {
           q: "Your official qualifications?",
-          a: "DYG-BTP is state-accredited, ISO 9001:2015 certified in Studies and Control in Civil Engineering. We have been working as consulting engineers since 2004."
+          a: "DYG-BTP is state-accredited. Since 2020, in Lomé, we carry out construction, studies and site supervision in buildings, roads, hydraulics and surveying."
         },
         {
           q: "Do you work outside your region?",
@@ -352,11 +360,68 @@
     }); 
   }
 
+  var pendingTalk = [];
+  var talkTimer = null;
+
+  function plainText(html) {
+    var box = document.createElement("div");
+    box.innerHTML = String(html || "");
+    return (box.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  function rememberTalk(role, text) {
+    var clean = role === "Client" ? String(text || "").trim() : plainText(text);
+    if (!clean) return;
+    if (role !== "Client" && !pendingTalk.some(function (line) { return line.indexOf("Client : ") === 0; })) return;
+    pendingTalk.push(role + " : " + clean);
+    clearTimeout(talkTimer);
+    talkTimer = setTimeout(flushTalk, 1200);
+  }
+
+  function visitorName() {
+    var parts = String(lead.nom || "Visiteur").trim().split(/\s+/);
+    return { prenom: parts[0] || "Visiteur", nom: parts.slice(1).join(" ") };
+  }
+
+  function flushTalk() {
+    if (!pendingTalk.length) return;
+    var lines = pendingTalk.slice();
+    pendingTalk = [];
+    var contact = String(lead.contact || "");
+    var email = /@/.test(contact) ? contact : "";
+    var phone = email ? "" : contact;
+    var who = visitorName();
+    var row = {
+      prenom: who.prenom,
+      nom: who.nom,
+      email: email,
+      telephone: phone,
+      message: "Discussion avec Euloge\n" + lines.join("\n"),
+      statut: "nouveau",
+      lu: false,
+      source: "euloge",
+      date: new Date().toISOString()
+    };
+    try {
+      var saved = JSON.parse(localStorage.getItem("dyg_messages") || "[]");
+      saved.unshift(row);
+      localStorage.setItem("dyg_messages", JSON.stringify(saved));
+    } catch (err) {}
+    if (window.DYG_DB && window.DYG_DB.insertPublic) {
+      window.DYG_DB.insertPublic("messages", row).catch(function (error) {
+        console.warn("[DYG Chat] message admin :", error.message);
+      });
+    }
+  }
+
+  window.addEventListener("pagehide", flushTalk);
+
   function me(text) { 
     var r = el('div', {class: "dc-row me"}); 
     r.innerHTML = '<div class="dc-b">' + esc(text) + '</div>'; 
     log.appendChild(r); 
-    scroll(); 
+    scroll();
+    rememberTalk("Client", text);
   }
 
   function typing() { 
@@ -374,7 +439,8 @@
       var r = el('div', {class: "dc-row bot"}); 
       r.innerHTML = '<div class="dc-b">' + html + '</div>'; 
       log.appendChild(r); 
-      scroll(); 
+      scroll();
+      rememberTalk("Euloge", html);
       if (cb) cb();
     }, reduce ? 60 : CFG.delay + Math.min(html.length * 7, 700)); 
   }
@@ -477,6 +543,7 @@
       chips([
         {label: T.svc.bat.name, act: function() { svc("bat"); }},
         {label: T.svc.route.name, act: function() { svc("route"); }},
+        {label: T.svc.hydro.name, act: function() { svc("hydro"); }},
         {label: T.svc.topo.name, act: function() { svc("topo"); }}
       ]); 
     });
@@ -645,6 +712,10 @@
     var T = t();
 
     // Intents rapides (menus/actions dynamiques)
+    if (/hydraul|hydroli|assain/.test(s)) return svc("hydro");
+    if (/topograph|relev[ée]|g[ée]om[èe]tre/.test(s)) return svc("topo");
+    if (/route|voirie|pont|chauss/.test(s)) return svc("route");
+    if (/b[âa]timent|construction|immeuble/.test(s)) return svc("bat");
     if (/devis|quote|prix|tarif|price|co[uû]t|estimat|offre/.test(s)) return devisStart();
     if (/whatsapp|appel|t[ée]l[ée]phone|phone|call|joindre/.test(s)) return openWA();
     if (/bonjour|salut|hello|hi|bonsoir|hey/.test(s)) return bot(T.hi, menu);
@@ -721,6 +792,7 @@
       row.innerHTML = '<div class="dc-b">' + answer.replace(/\n/g, '<br>') + '</div>';
       log.appendChild(row); 
       scroll();
+      rememberTalk("Euloge", answer);
       faqMore();
     })
     .catch(function() {

@@ -25,14 +25,19 @@
         });
         dots = Array.from(dotsWrap.querySelectorAll('.temo-dot'));
         current = 0;
-        track.style.transform = 'translateX(0)';
+        show();
+    }
+
+    function show() {
+        slides.forEach((slide, i) => slide.classList.toggle('is-active', i === current));
+        track.style.transform = 'none';
     }
 
     function goTo(index) {
         const total = slides.length;
         if (!total) return;
         current = (index + total) % total;
-        track.style.transform = `translateX(-${current * 100}%)`;
+        show();
         dots.forEach((d, i) => d.classList.toggle('active', i === current));
         resetTimer();
     }

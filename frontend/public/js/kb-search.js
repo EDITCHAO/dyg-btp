@@ -82,7 +82,7 @@
 
   // === Chargement de la base de connaissances ===
   function loadKB() {
-    return fetch("data/dyg-kb.json", { cache: "force-cache" })
+    return fetch("data/dyg-kb.json?v=3", { cache: "force-cache" })
       .then(function (r) { return r.json(); })
       .then(function (kb) {
         STATE.kb = kb;

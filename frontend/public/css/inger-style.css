@@ -1186,14 +1186,14 @@ body {
     line-height: 1.6;
 }
 
-/* Grille 3 colonnes */
+/* Quatre pôles sur une seule ligne */
 .dv2-grid {
-    max-width: 1200px;
+    max-width: 1440px;
     margin: 0 auto;
-    padding: 0 2rem;
+    padding: 0 1.5rem;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
 }
 
 /* Carte domaine */
@@ -1342,7 +1342,14 @@ body {
 }
 
 /* Responsive */
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
+    .dv2-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 900px;
+    }
+}
+
+@media (max-width: 700px) {
     .dv2-grid {
         grid-template-columns: 1fr;
         max-width: 520px;

@@ -960,18 +960,22 @@ body {
 }
 
 .temo-track {
-    display: flex;
-    transition: transform 0.5s cubic-bezier(.23,1,.32,1);
+    display: block;
+    transform: none;
 }
 
 /* Une slide */
 .temo-slide {
     min-width: 100%;
-    display: flex;
+    display: none;
     align-items: center;
     gap: 2.5rem;
     padding: 0 1rem;
     text-align: left;
+}
+
+.temo-slide.is-active {
+    display: flex;
 }
 
 /* Avatar */
@@ -980,12 +984,15 @@ body {
 }
 
 .temo-avatar img {
-    width: 120px;
-    height: 120px;
+    width: 156px;
+    height: 156px;
+    max-width: none;
     border-radius: 50%;
     object-fit: cover;
-    object-position: center 20%;
+    object-position: center 18%;
     image-rendering: auto;
+    transform: none;
+    filter: none;
     border: 3px solid #e8edf2;
 }
 
