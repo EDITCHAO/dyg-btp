@@ -44,7 +44,7 @@
       "url": "https://www.dyg-btp.com/",
       "logo": "https://www.dyg-btp.com/logo-dyg-btp.png",
       "image": "https://www.dyg-btp.com/images/hero-batiment.jpg",
-      "telephone": "+123-456-7890",
+      "telephone": "+22899339658",
       "email": "contact@dyg-btp.com",
       "foundingDate": "2020",
       "slogan": "Construisons l'avenir ensemble",
@@ -52,12 +52,11 @@
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "VAKPOSSITO, Rue AGOE NYIVE",
-        "addressLocality": "Ville",
-        "addressRegion": "Région",
-        "postalCode": "00000",
+        "addressLocality": "Lomé",
+        "addressRegion": "Région Maritime",
         "addressCountry": {
           "@type": "Country",
-          "name": "Pays"
+          "name": "Togo"
         }
       },
       "openingHoursSpecification": [
@@ -71,7 +70,7 @@
       "contactPoint": [
         {
           "@type": "ContactPoint",
-          "telephone": "+123-456-7890",
+          "telephone": "+22899339658",
           "contactType": "customer service",
           "availableLanguage": ["French","English"]
         }
@@ -160,10 +159,10 @@
 
     <!-- Font Awesome & Styles -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/dyg.css">
+    <link rel="stylesheet" href="css/dyg.css?v=9">
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/inger-style.css">
-    <link rel="stylesheet" href="css/apropos.css">
+    <link rel="stylesheet" href="css/inger-style.css?v=9">
+    <link rel="stylesheet" href="css/apropos.css?v=9">
     
     <!-- Favicon - Logo DYG-BTP -->
     <link rel="icon" type="image/png" href="logo-dyg-btp.png">
@@ -504,7 +503,7 @@
         </div>
 
         <!-- Grille des services -->
-        <div class="services-grid-new">
+        <div class="services-grid-new" id="cms-services-grid">
 
             <!-- 1 - Construction de Bâtiments -->
             <div class="service-card-new">
@@ -818,6 +817,10 @@
 
         </div>
 
+        <div class="proj-more">
+            <a href="realisations.html" class="proj-more-btn">Voir plus</a>
+        </div>
+
         <!-- Lightbox -->
         <div class="proj-lightbox" id="projLightbox" aria-hidden="true">
             <button class="proj-lb-close" id="projLbClose" aria-label="Fermer"><i class="fas fa-times"></i></button>
@@ -986,6 +989,10 @@
                     Vous avez un projet ou souhaitez mieux comprendre les prestations de
                     <strong>DYG-BTP</strong> ? Voici les réponses aux questions les plus fréquemment posées.
                 </p>
+                <label class="faq2-search">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input id="faq-search" type="search" placeholder="Rechercher une question" autocomplete="off">
+                </label>
                 <a href="#contact" class="faq2-cta">
                     <span>Contacter DYG-BTP</span>
                     <i class="fas fa-arrow-right"></i>
@@ -1004,6 +1011,7 @@
 
             <!-- Colonne droite — accordéon -->
             <div class="faq2-list">
+                <p class="faq2-empty" id="faq-empty" hidden>Aucune question ne correspond à votre recherche.</p>
 
                 <div class="faq2-item">
                     <button class="faq2-q" aria-expanded="false">
@@ -1075,6 +1083,16 @@
                     </div>
                 </div>
 
+                <div class="faq2-item">
+                    <button class="faq2-q" aria-expanded="false">
+                        <span class="faq2-q-text">Comment postuler à une offre DYG-BTP ?</span>
+                        <span class="faq2-q-icon"><i class="fas fa-plus"></i></span>
+                    </button>
+                    <div class="faq2-a">
+                        <p>Ouvrez la page Carrière, choisissez une offre publiée puis envoyez le formulaire. Votre candidature arrive directement dans l'administration. Sans offre correspondante, utilisez la candidature spontanée.</p>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -1100,7 +1118,7 @@
                         <div class="cv2-info-icon"><i class="fas fa-map-marker-alt"></i></div>
                         <div>
                             <p class="cv2-info-label">Adresse</p>
-                            <p class="cv2-info-val">VAKPOSSITO, Rue AGOE NYIVE<br>Lomé, Région Maritime<br>République Togolaise</p>
+                            <p class="cv2-info-val" data-cms="adresse">VAKPOSSITO, Rue AGOE NYIVE<br>Lomé, Région Maritime<br>République Togolaise</p>
                         </div>
                     </div>
 
@@ -1108,7 +1126,7 @@
                         <div class="cv2-info-icon"><i class="fas fa-phone-alt"></i></div>
                         <div>
                             <p class="cv2-info-label">Téléphone & WhatsApp</p>
-                            <a href="tel:+22899339658" class="cv2-info-val cv2-link">+228 99 33 96 58</a>
+                            <a href="tel:+22899339658" class="cv2-info-val cv2-link" data-cms="telephone">+228 99 33 96 58</a>
                             <a href="https://wa.me/22899339658" class="cv2-wa-btn">
                                 <i class="fab fa-whatsapp"></i> WhatsApp
                             </a>
@@ -1119,7 +1137,7 @@
                         <div class="cv2-info-icon"><i class="fas fa-envelope"></i></div>
                         <div>
                             <p class="cv2-info-label">Email</p>
-                            <a href="mailto:contact@dyg-btp.com" class="cv2-info-val cv2-link">contact@dyg-btp.com</a>
+                            <a href="mailto:contact@dyg-btp.com" class="cv2-info-val cv2-link" data-cms="email">contact@dyg-btp.com</a>
                             <a href="mailto:guillaumeyana91@gmail.com" class="cv2-info-val cv2-link" style="font-size:.85rem;opacity:.75">guillaumeyana91@gmail.com</a>
                         </div>
                     </div>
@@ -1141,14 +1159,23 @@
 
                     <form class="cv2-form" id="contact-form">
 
+                        <div class="cv2-field">
+                            <label for="cf-demande">Type de demande <span class="cv2-required">*</span></label>
+                            <select id="cf-demande" name="demande" required>
+                                <option value="devis">Demande de devis</option>
+                                <option value="service">Demande de service</option>
+                                <option value="message">Message</option>
+                            </select>
+                        </div>
+
                         <div class="cv2-row">
                             <div class="cv2-field">
-                                <label for="cf-prenom">Prénom</label>
-                                <input id="cf-prenom" type="text" name="prenom" placeholder="Votre prénom" autocomplete="given-name">
+                                <label for="cf-prenom">Prénom <span class="cv2-required">*</span></label>
+                                <input id="cf-prenom" type="text" name="prenom" placeholder="Votre prénom" autocomplete="given-name" required>
                             </div>
                             <div class="cv2-field">
-                                <label for="cf-nom">Nom</label>
-                                <input id="cf-nom" type="text" name="nom" placeholder="Votre nom" autocomplete="family-name">
+                                <label for="cf-nom">Nom <span class="cv2-required">*</span></label>
+                                <input id="cf-nom" type="text" name="nom" placeholder="Votre nom" autocomplete="family-name" required>
                             </div>
                         </div>
 
@@ -1196,8 +1223,8 @@
                         </div>
 
                         <div class="cv2-field">
-                            <label for="cf-msg">Description du projet</label>
-                            <textarea id="cf-msg" name="message" placeholder="Quelques lignes sur votre projet, sa localisation et son calendrier..." rows="4"></textarea>
+                            <label for="cf-msg">Description du projet <span class="cv2-required">*</span></label>
+                            <textarea id="cf-msg" name="message" placeholder="Quelques lignes sur votre projet, sa localisation et son calendrier..." rows="4" required></textarea>
                         </div>
 
                         <p class="cv2-privacy">
@@ -1225,9 +1252,32 @@
                 <h2 class="car2-title">Construire l'avenir, <em>avec vous</em></h2>
                 <p class="car2-desc">Ingénieurs, techniciens, projeteurs, professionnels du métier : rejoignez <strong>DYG-BTP</strong> pour contribuer à l'essor des infrastructures nouvelles.</p>
             </div>
-            <a href="carriere.html" class="car2-cta">
-                Découvrir nos opportunités <span>→</span>
-            </a>
+            <div class="car2-offer-wrap">
+                <a class="home-offre" id="home-offre" href="carriere.html#offres">
+                    <p class="home-offre-kicker">Offre en cours</p>
+                    <h3>Chef de Chantier</h3>
+                    <p class="home-offre-meta">CDI · Travaux · Lomé, Togo</p>
+                    <p class="home-offre-desc">Supervision et coordination des travaux de construction et d’infrastructure.</p>
+                </a>
+                <a href="carriere.html#offres" class="car2-cta">Voir plus <span>→</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mentions légales & confidentialité -->
+    <section class="legal-band" id="mentions">
+        <div class="legal-band-inner">
+            <div>
+                <h2>Mentions légales</h2>
+                <p><strong>DYG-BTP SARLU</strong> — Bâtiment et travaux publics. Siège : VAKPOSSITO, Rue AGOE NYIVE, Lomé, Togo.</p>
+                <p>RCCM TG-LFW-01-2025-B13-00709 · NIF 1001884049 · CNSS 179260 · CFE 12921PM2023 / 2025.</p>
+                <p>Directeur : YANA Douguemaga. Contact : <a href="mailto:contact@dyg-btp.com">contact@dyg-btp.com</a> · <a href="tel:+22899339658">+228 99 33 96 58</a>.</p>
+            </div>
+            <div id="confidentialite">
+                <h2>Confidentialité</h2>
+                <p>Les informations envoyées via les formulaires (contact, devis, candidature) servent uniquement à répondre à votre demande. Elles ne sont ni vendues ni cédées à des tiers.</p>
+                <p>Vous pouvez demander l’accès, la rectification ou la suppression de vos données en écrivant à <a href="mailto:contact@dyg-btp.com">contact@dyg-btp.com</a>.</p>
+            </div>
         </div>
     </section>
 
@@ -1279,7 +1329,7 @@
             
             <div class="footer-bottom">
                 <div class="footer-bottom-content">
-                    <div class="footer-copy">© 2024 DYG-BTP — Ingénieurs Conseils</div>
+                    <div class="footer-copy">© 2026 DYG-BTP — Ingénieurs Conseils</div>
                     <div class="footer-legal">
                         <a href="#mentions">Mentions légales</a> · 
                         <a href="#confidentialite">Politique de confidentialité</a> · 
@@ -1305,14 +1355,12 @@
     <!-- Scripts -->
     <!-- Moteur d'Animations INGER -->
     <script src="js/inger-animations.js"></script>
-    <!-- 0. Ajout automatique des data-i18n -->
-    <script src="js/add-translations.js?v=1"></script>
-    
-    <!-- 1. Système de traduction FR/EN -->
-    <script src="js/translations.js?v=2"></script>
+    <!-- Langue + mouvement -->
+    <script src="js/i18n.js?v=8"></script>
+    <script src="js/motion.js?v=3"></script>
     
     <!-- 2. Gestion des cookies RGPD (doit être chargé en premier) -->
-    <script src="js/cookies.js?v=2"></script>
+    <script src="js/cookies.js?v=4"></script>
     
     <!-- 3. Google Analytics GA4 (chargé si consentement) -->
     <script src="js/analytics.js?v=2"></script>
@@ -1321,7 +1369,7 @@
     <script src="js/kb-search.js?v=2"></script>
     
     <!-- 5. Chatbot conversationnel -->
-    <script src="js/chatbot.js?v=3"></script>
+    <script src="js/chatbot.js?v=5"></script>
     
     <!-- 6. Script principal du site -->
     <script src="js/dyg.js?v=3"></script>
@@ -1329,25 +1377,44 @@
     <!-- 7. Architecture modulaire professionnelle -->
     <script src="js/main.js?v=1" defer></script>
     <!-- 8. Navigation Pill -->
-    <script src="js/nav.js?v=1" defer></script>
+    <script src="js/nav.js?v=2" defer></script>
     <!-- 9. Témoignages Slider — avec sync admin -->
-    <script src="js/temoignages.js?v=2" defer></script>
+    <script src="js/temoignages.js?v=3" defer></script>
 
     <!-- 10. Réalisations Lightbox -->
     <script src="js/realisations.js?v=2" defer></script>
     <!-- 12. FAQ accordion -->
     <script>
     document.addEventListener('DOMContentLoaded', () => {
-        document.querySelectorAll('.faq2-q').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const item = btn.closest('.faq2-item');
+        const items = () => document.querySelectorAll('.faq2-item');
+        function setOpen(item, open) {
+            item.classList.toggle('open', open);
+            const btn = item.querySelector('.faq2-q');
+            if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        items().forEach(item => {
+            item.querySelector('.faq2-q')?.addEventListener('click', () => {
                 const isOpen = item.classList.contains('open');
-                // Fermer tous
-                document.querySelectorAll('.faq2-item.open').forEach(i => i.classList.remove('open'));
-                // Ouvrir celui cliqué (sauf s'il était déjà ouvert)
-                if (!isOpen) item.classList.add('open');
+                items().forEach(other => setOpen(other, false));
+                if (!isOpen) setOpen(item, true);
             });
         });
+        const search = document.getElementById('faq-search');
+        const empty = document.getElementById('faq-empty');
+        if (search) {
+            search.addEventListener('input', () => {
+                const q = search.value.trim().toLowerCase();
+                let shown = 0;
+                items().forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    const match = !q || text.includes(q);
+                    item.hidden = !match;
+                    if (match) shown += 1;
+                    else setOpen(item, false);
+                });
+                if (empty) empty.hidden = shown !== 0;
+            });
+        }
     });
     </script>
     
@@ -1361,18 +1428,10 @@
 
     <!-- Supabase + Sauvegarde formulaire contact -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="admin/supabase-config.js?v=17"></script>
     <script>
     (function() {
         'use strict';
-        const SB_URL = 'https://kudpduceglskljzzwlzb.supabase.co';
-        const SB_KEY = 'sb_publishable_asaw-10ckpg1khGq1sJytw_EJthT1df';
-        let sb = window.DYG_SUPABASE_CLIENT || null;
-        try {
-            if (!sb) sb = window.supabase.createClient(SB_URL, SB_KEY);
-            window.DYG_SUPABASE_CLIENT = sb;
-            console.log('Supabase connecté');
-        } catch(e) {}
-
         document.addEventListener('DOMContentLoaded', () => {
             const form = document.getElementById('contact-form');
             if (!form) return;
@@ -1396,16 +1455,25 @@
                     lu:          false,
                     created_at:  new Date().toISOString()
                 };
-                const table = data.prestation || data.domaine ? 'devis' : 'messages';
-                const submission = table === 'devis' ? data : {
+                if (!data.prenom || !data.nom || !data.email || !data.message) {
+                    const statusEarly = document.getElementById('form-status');
+                    if (statusEarly) statusEarly.innerHTML = '<div style="color:#b91c1c;font-weight:600;margin-top:.8rem;padding:1rem;background:#fee2e2;border-radius:8px"><i class="fas fa-exclamation-circle"></i> Indiquez votre nom, votre e-mail et une description du projet.</div>';
+                    return;
+                }
+                const kind = fd.get('demande') || 'message';
+                const table = kind === 'devis' ? 'devis' : (kind === 'service' ? 'demandes_service' : 'messages');
+                const submission = table === 'devis' ? data : (table === 'demandes_service' ? {
+                    prenom: data.prenom, nom: data.nom, email: data.email, telephone: data.telephone,
+                    service: data.prestation || data.domaine || 'Service',
+                    description: data.message, message: data.message,
+                    statut: 'nouveau', source: 'formulaire_site', date: data.date, lu: false
+                } : {
                     prenom: data.prenom, nom: data.nom, email: data.email,
                     telephone: data.telephone, message: data.message,
-                    statut: data.statut, source: data.source, date: data.date,
-                    created_at: data.created_at, lu: data.lu
-                };
+                    statut: 'nouveau', source: 'formulaire_site', date: data.date, lu: false
+                });
                 const localId = window.crypto?.randomUUID?.() || `local-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 
-                // 1. localStorage (toujours)
                 try {
                     const key = `dyg_${table}`;
                     const arr = JSON.parse(localStorage.getItem(key) || '[]');
@@ -1416,32 +1484,24 @@
                     localStorage.setItem('dyg_pending_submissions', JSON.stringify(pending));
                 } catch(err) {}
 
-                // 2. Supabase (si disponible)
                 let delivered = false;
-                if (sb) {
-                    const { error } = await sb.from(table).insert([submission]);
-                    if (error) console.warn('Supabase submission error:', error.message);
-                    else {
-                        delivered = true;
-                        const pending = JSON.parse(localStorage.getItem('dyg_pending_submissions') || '[]')
-                            .filter(item => item.local_id !== localId);
-                        localStorage.setItem('dyg_pending_submissions', JSON.stringify(pending));
-                        const key = `dyg_${table}`;
-                        const local = JSON.parse(localStorage.getItem(key) || '[]');
-                        const entry = local.find(item => item._local_id === localId);
-                        if (entry) {
-                            delete entry._local_id;
-                            localStorage.setItem(key, JSON.stringify(local));
-                        }
-                        console.log('Soumission sauvegardée dans Supabase :', table);
+                if (window.DYG_DB?.insertPublic) {
+                    try {
+                        delivered = await window.DYG_DB.insertPublic(table, submission);
+                    } catch (err) {
+                        console.warn('Supabase submission error:', err.message);
                     }
                 }
+                if (delivered) {
+                    const pending = JSON.parse(localStorage.getItem('dyg_pending_submissions') || '[]')
+                        .filter(item => item.local_id !== localId);
+                    localStorage.setItem('dyg_pending_submissions', JSON.stringify(pending));
+                }
 
-                // Feedback
                 const status = document.getElementById('form-status');
                 if (status) {
                     const message = delivered
-                        ? (table === 'devis' ? 'Demande envoyée ! Nous vous recontactons sous 24h.' : 'Message envoyé ! Nous vous répondrons rapidement.')
+                        ? (table === 'devis' ? 'Demande de devis envoyée. Nous vous recontactons sous 24h.' : (table === 'demandes_service' ? 'Demande de service envoyée. Nous vous recontactons sous 24h.' : 'Message envoyé. Nous vous répondrons rapidement.'))
                         : 'Soumission enregistrée sur cet appareil. Elle sera synchronisée dès qu’un administrateur se connectera.';
                     status.innerHTML = `<div style="color:${delivered ? '#22c55e' : '#b45309'};font-weight:600;margin-top:.8rem;padding:1rem;background:${delivered ? '#dcfce7' : '#fef3c7'};border-radius:8px"><i class="fas ${delivered ? 'fa-check-circle' : 'fa-clock'}"></i> ${message}</div>`;
                     setTimeout(() => { status.innerHTML = ''; }, 5000);
@@ -1451,7 +1511,7 @@
         });
     })();
     </script>
-    <script src="js/cms-content.js?v=2"></script>
+    <script src="js/cms-content.js?v=23"></script>
 
 </body>
 </html>

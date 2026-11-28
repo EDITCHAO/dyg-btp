@@ -14,7 +14,7 @@
     name: "Euloge", 
     org: "DYG-BTP", 
     wa: "22899339658", // Numéro WhatsApp DYG-BTP
-    tel: "+123-456-7890", 
+    tel: "+22899339658", 
     mail: "contact@dyg-btp.com",
     endpoint: window.DYG_CHAT_ENDPOINT || null,
     llmEndpoint: window.DYG_LLM_ENDPOINT || null, // Cloudflare Worker URL (optionnel)
@@ -44,7 +44,9 @@
       g1: "Bonjour 👋 Je suis <b>" + CFG.name + "</b>, votre interlocuteur chez <b>DYG-BTP</b>.",
       gGen: "Ingénieurs-conseils en bâtiments, routes et topographie. Comment puis-je vous accompagner ?",
       mServices: "Découvrir nos services", 
-      mDevis: "Demander un devis", 
+      mDevis: "Demander un devis",
+      mService: "Demander ce service",
+      mTeam: "Écrire à l'équipe",
       mFaq: "Questions fréquentes", 
       mWa: "Parler sur WhatsApp",
       svcIntro: "Nous intervenons sur <b>trois domaines</b>, agréés par l'État — études et contrôle technique :",
@@ -107,7 +109,7 @@
         }
       ],
       hi: "Bonjour 👋 Comment puis-je vous aider ?",
-      fallback: "Je peux vous orienter vers le bon service, répondre à vos questions ou préparer un devis. Que souhaitez-vous ?",
+      fallback: "Je peux vous orienter vers le bon service, répondre à vos questions ou transmettre votre message à l'équipe. Que souhaitez-vous ?",
       nudge: "Besoin d'un conseil ou d'un devis ? Je suis là 👋",
       hooks: { 
         domaines: "Vous explorez nos domaines d'expertise. Souhaitez-vous être orienté vers le bon service ?",
@@ -131,7 +133,9 @@
       g1: "Hello 👋 I'm <b>" + CFG.name + "</b>, your contact at <b>DYG-BTP</b>.",
       gGen: "Consulting engineers in buildings, roads and surveying. How can I help you?",
       mServices: "Discover our services", 
-      mDevis: "Request a quote", 
+      mDevis: "Request a quote",
+      mService: "Request this service",
+      mTeam: "Write to the team",
       mFaq: "FAQ", 
       mWa: "Chat on WhatsApp",
       svcIntro: "We operate across <b>three fields</b>, state-accredited — studies and technical supervision:",
@@ -194,7 +198,7 @@
         }
       ],
       hi: "Hello 👋 How can I help you?",
-      fallback: "I can point you to the right service, answer your questions or prepare a quote. What would you like?",
+      fallback: "I can point you to the right service, answer your questions or pass your message to the team. What would you like?",
       nudge: "Need advice or a quote? I'm here 👋",
       hooks: { 
         domaines: "Exploring our fields of expertise? Shall I point you to the right service?",
@@ -397,6 +401,8 @@
       a.push(Object.assign({ts: Date.now(), page: location.pathname + location.hash, lang: getLang()}, lead)); 
       localStorage.setItem("dyg_leads", JSON.stringify(a)); 
     } catch(e) {}
+
+    deliverLead();
     
     if (CFG.endpoint) { 
       try { 
@@ -411,13 +417,55 @@
     if (typeof window.DYG_CHAT_ON_LEAD === "function") window.DYG_CHAT_ON_LEAD(lead);
   }
 
+  function deliverLead() {
+    if (!window.DYG_DB || !window.DYG_DB.insertPublic) return;
+    var contact = String(lead.contact || "");
+    var email = /@/.test(contact) ? contact : "";
+    var phone = email ? "" : contact;
+    var parts = String(lead.nom || "Visiteur").trim().split(/\s+/);
+    var row = {
+      prenom: parts[0] || "Visiteur",
+      nom: parts.slice(1).join(" "),
+      email: email,
+      telephone: phone,
+      message: [lead.type, lead.besoin].filter(Boolean).join(" — "),
+      statut: "nouveau",
+      lu: false,
+      source: "chatbot",
+      date: new Date().toISOString()
+    };
+    var table = "devis";
+    if (lead.inbox === "messages") table = "messages";
+    else if (lead.inbox === "service") {
+      table = "demandes_service";
+      row.service = lead.type || "Service";
+      row.description = lead.besoin || row.message;
+    } else {
+      row.prestation = lead.type || "";
+      row.domaine = lead.besoin || "";
+    }
+    window.DYG_DB.insertPublic(table, row).catch(function (err) {
+      console.warn("[DYG Chat] envoi admin :", err.message);
+    });
+  }
+
   /* ---------- Scénarios ---------- */
+  function teamChips(text) {
+    var T = t();
+    chips([
+      {label: T.mTeam, act: function() { relayStart(text || ""); }},
+      {label: T.mDevis, act: devisStart},
+      {label: T.mServices, act: services}
+    ]);
+  }
+
   function menu() { 
     var T = t(); 
     chips([
       {label: T.mServices, act: services},
       {label: T.mDevis, act: devisStart},
       {label: T.mFaq, act: faqMenu},
+      {label: T.mTeam, act: function() { relayStart(""); }},
       {label: T.mWa, wa: true, act: function() { me(T.mWa); openWA(); }}
     ]); 
   }
@@ -441,6 +489,7 @@
     bot("<b>" + o.name + "</b> — " + o.desc, function() {
       bot(T.svcQ, function() { 
         chips([
+          {label: T.mService, act: function() { serviceStart(); }},
           {label: T.mDevis, act: devisStart},
           {label: T.cOther, act: services},
           {label: T.cWa, wa: true, act: function() { me(T.cWa); openWA(); }}
@@ -449,8 +498,34 @@
     });
   }
 
+  function serviceStart() {
+    var T = t();
+    lead.inbox = "service";
+    lead.besoin = lead.besoin || "Demande de service";
+    me(T.mService);
+    bot(T.dNameQ, function() {
+      ask = "nom";
+      quick.innerHTML = "";
+      input.focus();
+    });
+  }
+
+  function relayStart(text) {
+    var T = t();
+    lead.inbox = "messages";
+    lead.type = "Message du chat";
+    lead.besoin = text || "";
+    me(T.mTeam);
+    bot(T.dNameQ, function() {
+      ask = "nom";
+      quick.innerHTML = "";
+      input.focus();
+    });
+  }
+
   function devisStart() { 
-    var T = t(); 
+    var T = t();
+    lead.inbox = "devis";
     me(T.mDevis);
     bot(T.dStart, function() { 
       chips(T.dTypes.map(function(x) { 
@@ -606,7 +681,7 @@
 
     // 3) Menu par défaut
     console.log("[DYG Chat] → menu fallback");
-    bot(T.fallback, menu);
+    bot(T.fallback, function() { teamChips(query); });
   }
 
   function formatKbAnswer(top, hits) {

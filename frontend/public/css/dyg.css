@@ -185,6 +185,9 @@ body {
   align-items: center;
   gap: 14px;          /* espace entre langue et bouton */
   padding-right: 6px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
 }
 
 /* Diviseur visuel entre langue et bouton */
@@ -201,6 +204,9 @@ body {
   border-radius: 40px;
   border: 1px solid var(--nav-border);
   background: var(--nav-glass-d2);
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
 }
 
 .lang-sep {
@@ -399,9 +405,10 @@ body {
 
 @media (max-width: 560px) {
   .nav-cta .btn.btn-primary { display: none; }
-  .nav-inner     { margin: 8px auto 0; height: 60px; }
+  .nav-inner     { margin: 8px 10px 0; height: 60px; max-width: calc(100% - 20px); }
   .nav-logo-tagline { display: none; }
   .nav-logo-img  { height: 30px; mix-blend-mode: multiply; }
+  .lang-opt { padding: 8px 11px; }
 }
 
 /* Décalage page pour nav fixe */
@@ -973,10 +980,12 @@ body {
 }
 
 .temo-avatar img {
-    width: 90px;
-    height: 90px;
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
     object-fit: cover;
+    object-position: center 20%;
+    image-rendering: auto;
     border: 3px solid #e8edf2;
 }
 
@@ -1098,7 +1107,7 @@ body {
 }
 
 .project-card:hover img {
-    transform: scale(1.1);
+    transform: none;
 }
 
 .project-overlay {
@@ -1263,7 +1272,7 @@ body {
 }
 
 .about-edal-right:hover img {
-    transform: scale(1.05);
+    transform: none;
 }
 
 /* Tag section */
@@ -1716,7 +1725,7 @@ footer {
 }
 
 .team-card:hover .team-img img {
-    transform: scale(1.1);
+    transform: none;
 }
 
 .team-overlay {
@@ -3465,6 +3474,7 @@ section {
 img {
     max-width: 100%;
     height: auto;
+    image-rendering: auto;
 }
 
 /* Vidéos et iframes */

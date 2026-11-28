@@ -1,13 +1,13 @@
 <svg width="180" height="50" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- DYG -->
-  <text x="0" y="35" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#1a1a1a">DYG</text>
+  <!-- DYG — couleur sombre pour fond clair (pages du site) -->
+  <text x="0" y="36" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#1a2855">DYG</text>
   
-  <!-- Séparateur -->
-  <line x1="75" y1="15" x2="75" y2="40" stroke="#2c5f7f" stroke-width="2"/>
+  <!-- Séparateur doré -->
+  <line x1="76" y1="10" x2="76" y2="42" stroke="#f59e0b" stroke-width="2.5"/>
   
-  <!-- BTP -->
-  <text x="85" y="35" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#2c5f7f">BTP</text>
+  <!-- BTP — doré -->
+  <text x="86" y="36" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#f59e0b">BTP</text>
   
-  <!-- Icône construction -->
-  <rect x="0" y="40" width="180" height="2" fill="#d4af37"/>
+  <!-- Ligne décorative dorée -->
+  <rect x="0" y="44" width="180" height="3" fill="#f59e0b" rx="1.5"/>
 </svg>

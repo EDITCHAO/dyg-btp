@@ -13,6 +13,7 @@
 
   /* ---- Scroll : classe scrolled ---- */
   const onScroll = () => {
+    if (!nav) return;
     if (window.scrollY > 40) nav.classList.add('scrolled');
     else nav.classList.remove('scrolled');
   };
@@ -32,6 +33,7 @@
 
   /* ---- Fermer menu mobile ---- */
   const closeMenu = () => {
+    if (!mmenu || !burger) return;
     mmenu.classList.remove('open');
     burger.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');
@@ -75,9 +77,8 @@
         b.setAttribute('aria-pressed', active);
       });
       // Déclencher traduction si module dispo
-      if (window.DYG && window.DYG.Language) {
-        window.DYG.Language.switchLanguage(lang);
-      }
+      if (window.DYG_setLang) window.DYG_setLang(lang);
+      else if (window.DYG && window.DYG.Language) window.DYG.Language.switchLanguage(lang);
     });
   });
 

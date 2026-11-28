@@ -14,10 +14,12 @@
 
     if (!lb) return;
 
-    const items = Array.from(document.querySelectorAll('.proj-item'));
+    let items = Array.from(document.querySelectorAll('.proj-item'));
     let current = 0;
 
     function open(index) {
+        items = Array.from(document.querySelectorAll('.proj-item'));
+        if (!items.length) return;
         current = index;
         update();
         lb.classList.add('active');
@@ -39,17 +41,19 @@
         lbCat.textContent   = item.dataset.cat   || '';
     }
 
-    function prev() { current = (current - 1 + items.length) % items.length; update(); }
-    function next() { current = (current + 1) % items.length; update(); }
+    function prev() { if (items.length) { current = (current - 1 + items.length) % items.length; update(); } }
+    function next() { if (items.length) { current = (current + 1) % items.length; update(); } }
 
-    // Clic sur le bouton zoom de chaque item
-    items.forEach((item, i) => {
-        item.querySelector('.proj-zoom')?.addEventListener('click', (e) => {
-            e.stopPropagation();
-            open(i);
-        });
-        // Clic sur l'image aussi
-        item.querySelector('img')?.addEventListener('click', () => open(i));
+    // Délégation : les items peuvent être remplacés par le CMS après le chargement.
+    document.querySelector('.proj-grid')?.addEventListener('click', event => {
+        const item = event.target.closest('.proj-item');
+        if (!item || (!event.target.closest('.proj-zoom') && event.target.tagName !== 'IMG')) return;
+        items = Array.from(document.querySelectorAll('.proj-item'));
+        open(items.indexOf(item));
+    });
+    window.addEventListener('dyg:projects-updated', () => {
+        items = Array.from(document.querySelectorAll('.proj-item'));
+        if (lb.classList.contains('active') && items.length) open(Math.min(current, items.length - 1));
     });
 
     btnClose?.addEventListener('click', close);

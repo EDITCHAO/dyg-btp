@@ -7,10 +7,10 @@
     <meta name="description" content="Rejoignez DYG-BTP — Découvrez nos opportunités d'emploi et déposez votre candidature en ligne.">
     <link rel="icon" type="image/png" href="logo-dyg-btp.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/dyg.css">
+    <link rel="stylesheet" href="css/dyg.css?v=9">
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/inger-style.css">
-    <link rel="stylesheet" href="css/apropos.css">
+    <link rel="stylesheet" href="css/inger-style.css?v=9">
+    <link rel="stylesheet" href="css/apropos.css?v=9">
 </head>
 <body>
 
@@ -102,72 +102,8 @@
     </div>
 
     <div class="offres-grid" id="offres-grid">
+      <p class="offres-vide" id="offres-vide">Aucune offre publiée pour le moment. Vous pouvez envoyer une candidature spontanée.</p>
 
-      <!-- Offre 1 -->
-      <div class="offre-card" data-poste="Chef de Chantier" data-dept="Travaux" data-type="CDI" data-lieu="Lomé, Togo" data-ref="DYG-2026-01" onclick="selectOffre(this)">
-        <div class="offre-top">
-          <div class="offre-icon"><i class="fas fa-hard-hat"></i></div>
-          <div class="offre-badges">
-            <span class="offre-badge cdi">CDI</span>
-            <span class="offre-badge urgent">Urgent</span>
-          </div>
-        </div>
-        <h3 class="offre-title">Chef de Chantier</h3>
-        <p class="offre-dept"><i class="fas fa-tools"></i> Département Travaux</p>
-        <p class="offre-lieu"><i class="fas fa-map-marker-alt"></i> Lomé, Togo</p>
-        <p class="offre-desc">Supervision et coordination des travaux de construction et d'infrastructure. Gestion des équipes et suivi des délais et de la qualité.</p>
-        <div class="offre-skills">
-          <span>BTP</span><span>Gestion équipe</span><span>Suivi chantier</span>
-        </div>
-        <div class="offre-footer">
-          <span class="offre-ref">Réf: DYG-2026-01</span>
-          <span class="offre-select-btn">Postuler <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </div>
-
-      <!-- Offre 2 -->
-      <div class="offre-card" data-poste="Ingénieur Topographe" data-dept="Topographie" data-type="CDI" data-lieu="Lomé, Togo" data-ref="DYG-2026-02" onclick="selectOffre(this)">
-        <div class="offre-top">
-          <div class="offre-icon"><i class="fas fa-map-marked-alt"></i></div>
-          <div class="offre-badges">
-            <span class="offre-badge cdi">CDI</span>
-          </div>
-        </div>
-        <h3 class="offre-title">Ingénieur Topographe</h3>
-        <p class="offre-dept"><i class="fas fa-ruler-combined"></i> Département Topographie</p>
-        <p class="offre-lieu"><i class="fas fa-map-marker-alt"></i> Lomé, Togo</p>
-        <p class="offre-desc">Réalisation de relevés topographiques, implantations de chantiers, calculs de volumes et utilisation d'équipements modernes (GPS RTK, station totale).</p>
-        <div class="offre-skills">
-          <span>AutoCAD</span><span>GPS RTK</span><span>SIG</span>
-        </div>
-        <div class="offre-footer">
-          <span class="offre-ref">Réf: DYG-2026-02</span>
-          <span class="offre-select-btn">Postuler <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </div>
-
-      <!-- Offre 3 -->
-      <div class="offre-card" data-poste="Technicien en Génie Civil" data-dept="Études" data-type="CDD" data-lieu="Lomé, Togo" data-ref="DYG-2026-03" onclick="selectOffre(this)">
-        <div class="offre-top">
-          <div class="offre-icon"><i class="fas fa-drafting-compass"></i></div>
-          <div class="offre-badges">
-            <span class="offre-badge cdd">CDD</span>
-          </div>
-        </div>
-        <h3 class="offre-title">Technicien en Génie Civil</h3>
-        <p class="offre-dept"><i class="fas fa-building"></i> Département Études</p>
-        <p class="offre-lieu"><i class="fas fa-map-marker-alt"></i> Lomé, Togo</p>
-        <p class="offre-desc">Assistance aux ingénieurs pour les études techniques, préparation de plans d'exécution et suivi des travaux sur les chantiers de construction.</p>
-        <div class="offre-skills">
-          <span>Plans</span><span>Suivi travaux</span><span>Béton</span>
-        </div>
-        <div class="offre-footer">
-          <span class="offre-ref">Réf: DYG-2026-03</span>
-          <span class="offre-select-btn">Postuler <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </div>
-
-      <!-- Candidature spontanée -->
       <div class="offre-card offre-spontanee" data-poste="Candidature Spontanée" data-dept="Tous départements" data-type="Ouvert" data-lieu="Lomé, Togo" data-ref="DYG-SPON" onclick="selectOffre(this)">
         <div class="offre-top">
           <div class="offre-icon offre-icon-spon"><i class="fas fa-user-plus"></i></div>
@@ -222,9 +158,6 @@
           <div class="cf-select-wrap">
             <select id="cf-poste" name="poste" required>
               <option value="">Sélectionner un poste ou une offre ci-dessus</option>
-              <option value="Chef de Chantier">Chef de Chantier (DYG-2026-01)</option>
-              <option value="Ingénieur Topographe">Ingénieur Topographe (DYG-2026-02)</option>
-              <option value="Technicien en Génie Civil">Technicien en Génie Civil (DYG-2026-03)</option>
               <option value="Candidature Spontanée">Candidature Spontanée</option>
               <option value="Autre">Autre poste</option>
             </select>
@@ -286,6 +219,14 @@
         <div class="cf-field">
           <label for="cf-lettre">Lettre de motivation</label>
           <textarea id="cf-lettre" name="lettre" rows="5" placeholder="Présentez-vous brièvement, expliquez votre intérêt pour DYG-BTP et ce que vous apporterez à notre équipe..."></textarea>
+          <div class="cv-upload cv-upload-doc" id="lettre-upload" onclick="document.getElementById('cf-lettre-file').click()">
+            <input type="file" id="cf-lettre-file" name="lettre_fichier" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none" onchange="handleDoc(this,'lettre-inner','lettre-upload')">
+            <div class="cv-upload-inner" id="lettre-inner">
+              <i class="fas fa-file-word"></i>
+              <p>Joindre une lettre de motivation</p>
+              <small>Word ou PDF — max 5 Mo</small>
+            </div>
+          </div>
         </div>
 
         <!-- CV Upload -->
@@ -365,73 +306,64 @@
   </div>
 </footer>
 
-<script src="js/nav.js?v=1" defer></script>
+<script src="js/i18n.js?v=6"></script>
+<script src="js/motion.js?v=3"></script>
+<script src="js/nav.js?v=2" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script>
-// ---- Supabase init ----
-const _SB_URL = 'https://kudpduceglskljzzwlzb.supabase.co';
-const _SB_KEY = 'sb_publishable_asaw-10ckpg1khGq1sJytw_EJthT1df';
-let _sb = window.DYG_SUPABASE_CLIENT || null;
-try {
-    if (!_sb) _sb = window.supabase.createClient(_SB_URL, _SB_KEY);
-    window.DYG_SUPABASE_CLIENT = _sb;
-} catch(e) {}
-</script>
+<script src="admin/supabase-config.js?v=17"></script>
 <script>
 // ============================================================
 // CARRIÈRE — Sélection d'offre et synchronisation formulaire
 // ============================================================
 
 function selectOffre(card) {
-    // Retirer la sélection précédente
     document.querySelectorAll('.offre-card').forEach(c => c.classList.remove('selected'));
-
-    // Marquer la carte cliquée
     card.classList.add('selected');
 
-    // Récupérer les données de la carte
-    const poste  = card.dataset.poste;
-    const dept   = card.dataset.dept;
-    const type   = card.dataset.type;
-    const lieu   = card.dataset.lieu;
-    const ref    = card.dataset.ref;
+    const poste  = card.dataset.poste || '';
+    const dept   = card.dataset.dept || '';
+    const type   = card.dataset.type || '';
+    const lieu   = card.dataset.lieu || '';
+    const ref    = card.dataset.ref || '';
 
-    // Synchroniser le formulaire
     const selectPoste = document.getElementById('cf-poste');
-    if (selectPoste) {
-        // Chercher l'option correspondante
+    if (selectPoste && poste) {
+        let found = false;
         for (let i = 0; i < selectPoste.options.length; i++) {
             if (selectPoste.options[i].value === poste) {
                 selectPoste.selectedIndex = i;
+                found = true;
                 break;
             }
         }
+        if (!found) {
+            const opt = document.createElement('option');
+            opt.value = poste;
+            opt.textContent = ref ? poste + ' (' + ref + ')' : poste;
+            selectPoste.appendChild(opt);
+            selectPoste.value = poste;
+        }
     }
 
-    // Remplir les champs cachés
     const cfRef  = document.getElementById('cf-ref');
     const cfDept = document.getElementById('cf-dept');
     if (cfRef)  cfRef.value  = ref;
     if (cfDept) cfDept.value = dept;
 
-    // Afficher le bandeau de confirmation
     const selBanner = document.getElementById('selected-offre');
     const selPoste  = document.getElementById('sel-poste');
     const selMeta   = document.getElementById('sel-meta');
 
     if (selBanner) {
         selPoste.textContent = poste;
-        selMeta.textContent  = `${type} · ${dept} · ${lieu} · Réf: ${ref}`;
+        selMeta.textContent  = [type, dept, lieu, ref ? 'Réf: ' + ref : ''].filter(Boolean).join(' · ');
         selBanner.style.display = 'flex';
     }
 
-    // Scroll vers le formulaire
     setTimeout(() => {
         const formSection = document.getElementById('candidature');
-        if (formSection) {
-            formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-    }, 300);
+        if (formSection) formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 200);
 }
 
 function resetOffre() {
@@ -444,18 +376,30 @@ function resetOffre() {
     if (cfDept) cfDept.value = '';
 }
 
-// ---- Upload CV ----
-function handleCV(input) {
-    const inner = document.getElementById('cv-inner');
+// ---- Upload CV et lettre ----
+function handleDoc(input, innerId, boxId) {
+    const inner = document.getElementById(innerId);
+    const box = document.getElementById(boxId);
     if (!inner || !input.files[0]) return;
     const file = input.files[0];
-    const size  = (file.size / 1024 / 1024).toFixed(2);
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!['pdf', 'doc', 'docx'].includes(ext) || file.size > 5 * 1024 * 1024) {
+        input.value = '';
+        alert('Choisissez un fichier Word ou PDF de 5 Mo maximum.');
+        return;
+    }
+    const size = (file.size / 1024 / 1024).toFixed(2);
+    const safeName = file.name.replace(/[&<>"']/g, '');
     inner.innerHTML = `
-        <i class="fas fa-file-pdf" style="color:#2c5f7f;font-size:2rem"></i>
-        <p style="font-weight:600;color:#1a2855">${file.name}</p>
+        <i class="fas fa-file-alt" style="color:#2c5f7f;font-size:2rem"></i>
+        <p style="font-weight:600;color:#1a2855">${safeName}</p>
         <small style="color:#22c55e">✓ ${size} Mo — Prêt à envoyer</small>
     `;
-    document.getElementById('cv-upload').style.borderColor = '#22c55e';
+    if (box) box.style.borderColor = '#22c55e';
+}
+
+function handleCV(input) {
+    handleDoc(input, 'cv-inner', 'cv-upload');
 }
 
 // ---- Soumission formulaire ----
@@ -473,9 +417,22 @@ document.addEventListener('DOMContentLoaded', () => {
         const nomSeul    = fd.get('nom')    || '';
         const nomComplet = [prenom, nomSeul].filter(Boolean).join(' ') || 'Anonyme';
 
-        // Nom du fichier CV (si sélectionné)
-        const cvInput    = document.getElementById('cf-cv');
-        const cvFilename = (cvInput && cvInput.files && cvInput.files[0]) ? cvInput.files[0].name : '';
+        const cvInput = document.getElementById('cf-cv');
+        const lettreInput = document.getElementById('cf-lettre-file');
+        let cvFile = { path: '', filename: '' };
+        let lettreFile = { path: '', filename: '' };
+        try {
+            if ((cvInput?.files?.[0] || lettreInput?.files?.[0]) && !window.DYG_DB?.uploadPublicFile) {
+                throw new Error('Le stockage des documents n’est pas disponible pour le moment.');
+            }
+            if (cvInput?.files?.[0]) cvFile = await window.DYG_DB.uploadPublicFile(cvInput.files[0], 'cv');
+            if (lettreInput?.files?.[0]) lettreFile = await window.DYG_DB.uploadPublicFile(lettreInput.files[0], 'lettres');
+        } catch (error) {
+            if (status) {
+                status.innerHTML = `<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:1rem;margin-top:1rem;color:#991b1b">${error.message || 'Le document n’a pas pu être envoyé.'}</div>`;
+            }
+            return;
+        }
 
         const candidature = {
             nom:          nomComplet,
@@ -485,7 +442,10 @@ document.addEventListener('DOMContentLoaded', () => {
             poste:        fd.get('poste')        || '',
             opportunite:  fd.get('reference')   || fd.get('poste') || '',
             message:      fd.get('lettre')       || '',
-            cv_filename:  cvFilename,
+            cv_filename:  cvFile.filename,
+            cv_url:       cvFile.path,
+            lettre_filename: lettreFile.filename,
+            lettre_url:   lettreFile.path,
             date:         new Date().toISOString(),
             statut:       'nouveau',
             // Champs supplémentaires conservés pour le contexte
@@ -505,22 +465,20 @@ document.addEventListener('DOMContentLoaded', () => {
         pending.push({ type: 'candidatures', local_id: localId, data: candidature });
         localStorage.setItem('dyg_pending_submissions', JSON.stringify(pending));
 
-        // Supabase
         let delivered = false;
-        if (typeof _sb !== 'undefined' && _sb) {
-            const { error } = await _sb.from('candidatures').insert([candidature]);
-            if (error) console.warn('Supabase candidature:', error.message);
-            else {
-                delivered = true;
-                const queue = JSON.parse(localStorage.getItem('dyg_pending_submissions') || '[]')
-                    .filter(item => item.local_id !== localId);
-                localStorage.setItem('dyg_pending_submissions', JSON.stringify(queue));
-                const local = JSON.parse(localStorage.getItem('dyg_candidatures') || '[]');
-                const entry = local.find(item => item._local_id === localId);
-                if (entry) {
-                    delete entry._local_id;
-                    localStorage.setItem('dyg_candidatures', JSON.stringify(local));
-                }
+        if (window.DYG_DB?.insertPublic) {
+            try { delivered = await window.DYG_DB.insertPublic('candidatures', candidature); }
+            catch (err) { console.warn('Supabase candidature:', err.message); }
+        }
+        if (delivered) {
+            const queue = JSON.parse(localStorage.getItem('dyg_pending_submissions') || '[]')
+                .filter(item => item.local_id !== localId);
+            localStorage.setItem('dyg_pending_submissions', JSON.stringify(queue));
+            const local = JSON.parse(localStorage.getItem('dyg_candidatures') || '[]');
+            const entry = local.find(item => item._local_id === localId);
+            if (entry) {
+                delete entry._local_id;
+                localStorage.setItem('dyg_candidatures', JSON.stringify(local));
             }
         }
 
@@ -564,6 +522,15 @@ document.addEventListener('DOMContentLoaded', () => {
   background: linear-gradient(135deg, #f5f7fa 0%, #e8edf5 100%);
   padding: 4rem 0;
 }
+.offres-vide {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 1.2rem 1.4rem;
+  border: 1px dashed #c5d0dc;
+  border-radius: 14px;
+  color: #5c6b7a;
+  background: #fff;
+}
 .car-hero-inner {
   max-width: 1200px; margin: 0 auto; padding: 0 2rem;
   display: grid; grid-template-columns: 1fr 1fr;
@@ -593,7 +560,7 @@ document.addEventListener('DOMContentLoaded', () => {
 .car-hero-img img { width: 100%; height: 360px; object-fit: cover; }
 
 /* Section offres */
-.car-offres { padding: 5rem 0; background: #fff; }
+.car-offres { padding: 5rem 0; background: #fff; scroll-margin-top: 6.5rem; }
 .car-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
 .car-section-head { text-align: center; max-width: 600px; margin: 0 auto 3rem; }
 .car-label {
@@ -634,6 +601,9 @@ document.addEventListener('DOMContentLoaded', () => {
 .offre-spontanee:hover { border-color: #f59e0b; }
 .offre-spontanee.selected { border-color: #f59e0b; background: #fffbeb; }
 
+.offre-photo { margin: -1.8rem -1.8rem 1rem; height: 160px; background: #e8eef4; }
+.offre-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.offre-badges-photo { position: absolute; top: .8rem; right: .8rem; }
 .offre-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
 .offre-icon {
   width: 48px; height: 48px; border-radius: 12px;
@@ -734,6 +704,7 @@ document.addEventListener('DOMContentLoaded', () => {
 .cv-upload-inner i { font-size: 2rem; color: #c0c8d4; margin-bottom: .6rem; }
 .cv-upload-inner p { font-size: .9rem; color: #555; margin-bottom: .3rem; font-weight: 500; }
 .cv-upload-inner small { font-size: .75rem; color: #999; }
+.cv-upload-doc { padding: 1.1rem; margin-top: .35rem; }
 
 .cf-privacy { display: flex; align-items: flex-start; gap: .6rem; font-size: .78rem; color: #888; line-height: 1.6; }
 .cf-privacy i { color: #2c5f7f; margin-top: .15rem; flex-shrink: 0; }
@@ -786,6 +757,6 @@ document.addEventListener('DOMContentLoaded', () => {
 }
 </style>
 
-<script src="js/cms-content.js?v=2"></script>
+<script src="js/cms-content.js?v=23"></script>
 </body>
 </html>

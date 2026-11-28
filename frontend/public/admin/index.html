@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -325,13 +325,13 @@ tbody tr:last-child td{border-bottom:none}
 .temo-card.is-une{border-color:#f59e0b;box-shadow:0 2px 16px rgba(245,158,11,.18)}
 .temo-card-top{display:flex;align-items:center;gap:.9rem}
 .temo-card-avatar{
-  width:52px;height:52px;border-radius:50%;
+  width:88px;height:88px;border-radius:50%;
   background:linear-gradient(135deg,#1a2855,#2c5f7f);
   color:#fff;font-weight:800;font-size:1.1rem;
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;overflow:hidden;
 }
-.temo-card-avatar img{width:100%;height:100%;object-fit:cover}
+.temo-card-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%;image-rendering:auto}
 .temo-card-info{flex:1;min-width:0}
 .temo-card-name{font-weight:700;font-size:.98rem;color:#1a2855;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .temo-card-role{font-size:.8rem;color:#f59e0b;font-weight:600;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -470,13 +470,10 @@ tbody tr:last-child td{border-bottom:none}
   </div>
   <div class="tb-c">
     <span class="rl">Rôle actif :</span>
-    <button class="rb on" onclick="setRole(this)">Administrateur</button>
-    <button class="rb" onclick="setRole(this)">Éditeur</button>
-    <button class="rb" onclick="setRole(this)">Commercial</button>
-    <button class="rb" onclick="setRole(this)">RH</button>
+    <span class="rb on" id="active-role">Administrateur</span>
   </div>
   <div class="tb-r">
-    <button class="btn-sync" onclick="syncData()"><i class="fas fa-sync-alt"></i> Sync Données</button>
+    <button class="btn-sync" onclick="syncData(true)"><i class="fas fa-sync-alt"></i> Sync Données</button>
     <a href="/index.html" class="btn-site" target="_blank"><i class="fas fa-external-link-alt"></i> Voir le site</a>
     <button class="btn-sync" id="auth-action" onclick="signOutAdmin()" title="Fermer la session"><i class="fas fa-sign-out-alt"></i></button>
     <div class="av">AD</div>
@@ -509,6 +506,7 @@ tbody tr:last-child td{border-bottom:none}
 
       <span class="sec-ttl">3. SYSTÈME</span>
       <button class="ni" onclick="go('seo')"><i class="fas fa-globe"></i> SEO & Paramètres</button>
+      <button class="ni" onclick="go('comptes')"><i class="fas fa-user-shield"></i> Comptes</button>
       <button class="ni" onclick="go('journal')"><i class="fas fa-shield-alt"></i> Journal de sécurité</button>
     </div>
     <div class="sb-ft">
@@ -699,7 +697,7 @@ tbody tr:last-child td{border-bottom:none}
           .eq-admin-card:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(26,40,85,.15);border-color:#1a2855}
           .eq-admin-card-img{height:210px;overflow:hidden;position:relative}
           .eq-admin-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-          .eq-admin-card:hover .eq-admin-card-img img{transform:scale(1.07)}
+          .eq-admin-card:hover .eq-admin-card-img img{transform:none}
           .eq-admin-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,40,85,.8) 0%,transparent 55%);display:flex;align-items:flex-end;padding:1.1rem;opacity:0;transition:opacity .25s}
           .eq-admin-card:hover .eq-admin-card-overlay{opacity:1}
           .eq-admin-card-overlay span{color:#fff;font-weight:700;font-size:.9rem;background:rgba(245,158,11,.92);padding:.4rem 1rem;border-radius:20px;display:inline-flex;align-items:center;gap:.4rem}
@@ -715,7 +713,7 @@ tbody tr:last-child td{border-bottom:none}
           .mb-card{background:#fff;border-radius:14px;overflow:hidden;border:1.5px solid #e2e8f0;box-shadow:0 2px 12px rgba(0,0,0,.06);transition:all .22s;display:flex;flex-direction:column}
           .mb-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
           .mb-card-photo{
-            height:160px;
+            height:280px;
             background:linear-gradient(135deg,#1a2855,#2c5f7f);
             display:flex;align-items:center;justify-content:center;
             position:relative;overflow:hidden;flex-shrink:0;
@@ -723,11 +721,10 @@ tbody tr:last-child td{border-bottom:none}
           .mb-card-photo img{
             position:absolute;inset:0;
             width:100%;height:100%;
-            object-fit:cover;object-position:center top;
+            object-fit:cover;object-position:center 18%;
             display:block;
-            image-rendering:-webkit-optimize-contrast;
-            image-rendering:crisp-edges;
-            transition:none;
+            image-rendering:auto;
+            transform:none;
           }
           .mb-card-photo .mb-initials{
             position:relative;z-index:1;
@@ -856,13 +853,42 @@ tbody tr:last-child td{border-bottom:none}
       </div>
     </div>
 
+    <!-- COMPTES -->
+    <div id="pg-comptes" class="pg">
+      <div class="ph">
+        <div>
+          <h1><i class="fas fa-user-shield"></i> Comptes</h1>
+          <div class="ph-sub">Créez un accès au back-office et choisissez son rôle</div>
+        </div>
+      </div>
+      <form id="staff-form" class="sf" onsubmit="return createStaffAccount(event)">
+        <div class="fg"><label>Nom affiché</label><input id="staff-name" type="text" required minlength="2" placeholder="Ex. Awa K."></div>
+        <div class="fg"><label>Email de connexion</label><input id="staff-email" type="email" required placeholder="nom@dyg-btp.com"></div>
+        <div class="fg"><label>Mot de passe</label><input id="staff-password" type="text" required minlength="8" autocomplete="new-password" placeholder="8 caractères minimum"></div>
+        <div class="fg"><label>Rôle</label>
+          <select id="staff-role">
+            <option value="editeur">Éditeur — contenu du site</option>
+            <option value="commercial">Commercial — devis, services, messages</option>
+            <option value="rh">RH — offres, équipes, candidatures</option>
+            <option value="admin">Administrateur — accès complet</option>
+          </select>
+        </div>
+        <button class="btn-sv" type="submit"><i class="fas fa-user-plus"></i> Créer le compte</button>
+      </form>
+      <p id="staff-note" class="ph-sub" style="margin:1rem 0">Les comptes existants apparaissent ci-dessous. Un administrateur peut changer le rôle ou suspendre l’accès.</p>
+      <div class="tw"><table>
+        <thead><tr><th>NOM</th><th>EMAIL</th><th>RÔLE</th><th>ACCÈS</th><th>ACTIONS</th></tr></thead>
+        <tbody id="tb-staff"><tr><td colspan="5" class="es"><p>Chargement des comptes…</p></td></tr></tbody>
+      </table></div>
+    </div>
+
     <!-- JOURNAL -->
     <div id="pg-journal" class="pg">
-      <div class="ph"><div><h1><i class="fas fa-shield-alt"></i> Journal de sécurité</h1><div class="ph-sub">Historique des actions administratives</div></div></div>
+      <div class="ph"><div><h1><i class="fas fa-shield-alt"></i> Journal de sécurité</h1><div class="ph-sub">Connexions, modifications et création de comptes</div></div></div>
       <div class="tw"><table>
         <thead><tr><th>DATE</th><th>ACTION</th><th>UTILISATEUR</th></tr></thead>
         <tbody id="tb-j">
-          <tr><td id="jd"></td><td>Connexion au back-office</td><td>Administrateur</td></tr>
+          <tr><td colspan="3" class="es"><p>Aucune action enregistrée</p></td></tr>
         </tbody>
       </table></div>
     </div>
@@ -962,10 +988,9 @@ tbody tr:last-child td{border-bottom:none}
     <h2>Accès administrateur</h2>
     <p>Connectez-vous avec un compte créé dans Supabase Auth pour gérer le contenu et les demandes.</p>
     <input id="auth-email" type="email" autocomplete="username" placeholder="Adresse e-mail" required>
-    <input id="auth-password" type="password" autocomplete="current-password" placeholder="Mot de passe" required>
+    <input id="auth-password" type="text" autocomplete="current-password" placeholder="Mot de passe" required>
     <div id="auth-error" class="auth-error" role="status"></div>
     <button class="btn-a" type="submit" style="width:100%;justify-content:center"><i class="fas fa-sign-in-alt"></i> Se connecter</button>
-    <button class="btn-cn" type="button" onclick="continueLocalMode()" style="width:100%;margin-top:.5rem">Continuer en mode local</button>
   </form>
 </div>
 
@@ -1016,9 +1041,10 @@ tbody tr:last-child td{border-bottom:none}
             <i class="fas fa-user" style="color:rgba(255,255,255,.5);font-size:1.3rem" id="temo-avatar-icon"></i>
           </div>
           <div style="flex:1">
-            <input type="file" id="temo-avatar-file" accept="image/*" style="display:none" onchange="previewUpload(this,'temo-avatar','temo-avatar-preview','temo-avatar-icon')">
+            <input type="hidden" id="temo-avatar-b64" value="">
+            <input type="file" id="temo-avatar-file" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none" onchange="previewUpload(this,'temo-avatar-b64','temo-avatar-preview','temo-avatar-icon')">
             <button type="button" class="btn-a" onclick="document.getElementById('temo-avatar-file').click()" style="width:100%;justify-content:center;margin-bottom:.4rem;font-size:.8rem"><i class="fas fa-upload"></i> Choisir une photo</button>
-            <input type="text" id="temo-avatar" placeholder="Ou coller une URL..." oninput="applyUrlPreview(this.value,'temo-avatar-preview','temo-avatar-icon')" style="width:100%;padding:.5rem .8rem;border:1.5px solid #e2e8f0;border-radius:7px;font-size:.82rem">
+            <input type="text" id="temo-avatar" placeholder="Ou coller une URL..." oninput="document.getElementById('temo-avatar-b64').value=''; applyUrlPreview(this.value,'temo-avatar-preview','temo-avatar-icon')" style="width:100%;padding:.5rem .8rem;border:1.5px solid #e2e8f0;border-radius:7px;font-size:.82rem">
           </div>
         </div>
       </div>
@@ -1151,7 +1177,21 @@ tbody tr:last-child td{border-bottom:none}
         <div class="fg" style="flex:1"><label>Lieu</label><input type="text" id="offre-lieu" placeholder="Ex: Lomé, Togo" value="Lomé, Togo"></div>
         <div class="fg" style="flex:1"><label>Date limite</label><input type="date" id="offre-deadline"></div>
       </div>
-      <div class="fg"><label>Image (URL, facultatif)</label><input type="text" id="offre-img" placeholder="/images/offre.jpg ou https://..."></div>
+      <div class="fg">
+        <label>Image de l'offre <span style="color:#94a3b8;font-weight:400;font-size:.8rem">— photo du poste ou du chantier</span></label>
+        <div style="display:flex;gap:.7rem;align-items:center">
+          <div style="width:88px;height:64px;border:1.5px solid #e2e8f0;border-radius:8px;overflow:hidden;flex-shrink:0;background:#f8fafc;display:flex;align-items:center;justify-content:center">
+            <img id="offre-img-preview" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:none">
+            <i class="fas fa-image" style="color:#cbd5e1;font-size:1.2rem" id="offre-img-icon"></i>
+          </div>
+          <div style="flex:1">
+            <input type="hidden" id="offre-img-data" value="">
+            <input type="file" id="offre-img-file" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none" onchange="previewOffreImage(this)">
+            <button type="button" class="btn-a" onclick="document.getElementById('offre-img-file').click()" style="width:100%;justify-content:center;margin-bottom:.4rem;font-size:.8rem"><i class="fas fa-upload"></i> Choisir une image</button>
+            <input type="text" id="offre-img" placeholder="Ou coller une URL..." oninput="document.getElementById('offre-img-data').value='';applyUrlPreview(this.value,'offre-img-preview','offre-img-icon')" style="width:100%;padding:.5rem .8rem;border:1.5px solid #e2e8f0;border-radius:7px;font-size:.82rem">
+          </div>
+        </div>
+      </div>
       <div class="fg"><label>Description</label><textarea id="offre-desc" rows="4" placeholder="Description du poste, missions, profil recherché..."></textarea></div>
     </div>
     <div class="mf" style="justify-content:flex-end">
@@ -1172,7 +1212,6 @@ tbody tr:last-child td{border-bottom:none}
     <div class="mb">
       <input type="hidden" id="membre-equipe" value="">
       <input type="hidden" id="membre-edit-idx" value="-1">
-      <input type="hidden" id="membre-supabase-id" value="">
       <input type="hidden" id="membre-photo-b64" value="">
 
       <!-- PHOTO UPLOAD -->
@@ -1222,7 +1261,7 @@ tbody tr:last-child td{border-bottom:none}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/admin/supabase-config.js?v=15"></script>
-<script src="/admin/admin.js?v=15"></script>
+<script src="/admin/supabase-config.js?v=20"></script>
+<script src="/admin/admin.js?v=24"></script>
 </body>
 </html>

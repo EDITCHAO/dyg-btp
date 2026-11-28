@@ -186,21 +186,13 @@ const LanguageModule = (() => {
     /**
      * Change la langue de l'interface
      */
-    const switchLanguage = (lang) => {
+        const switchLanguage = (lang) => {
+        if (window.DYG_setLang) {
+            window.DYG_setLang(lang);
+            return;
+        }
         currentLang = lang;
         document.documentElement.lang = lang;
-        
-        // Mise à jour de tous les éléments avec data-i18n
-        const elements = document.querySelectorAll('[data-i18n]');
-        elements.forEach(element => {
-            const key = element.dataset.i18n;
-            const translation = getTranslation(key, lang);
-            if (translation) {
-                element.textContent = translation;
-            }
-        });
-        
-        console.log(`🌐 Langue changée: ${lang}`);
     };
     
     /**

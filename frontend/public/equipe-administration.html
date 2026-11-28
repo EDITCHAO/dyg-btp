@@ -6,11 +6,11 @@
     <title>Administration — DYG-BTP</title>
     <link rel="icon" type="image/png" href="logo-dyg-btp.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/dyg.css">
+    <link rel="stylesheet" href="css/dyg.css?v=9">
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/inger-style.css">
-    <link rel="stylesheet" href="css/apropos.css">
-    <link rel="stylesheet" href="css/equipe.css">
+    <link rel="stylesheet" href="css/inger-style.css?v=9">
+    <link rel="stylesheet" href="css/apropos.css?v=9">
+    <link rel="stylesheet" href="css/equipe.css?v=4">
 </head>
 <body>
 
@@ -86,61 +86,7 @@
   </div>
 
   <div class="eq-container">
-    <div class="eq-membres-grid">
-
-      <!-- Membre 1 -->
-      <div class="eq-membre-card">
-        <div class="eq-membre-photo">
-          <img src="images/team-directeur.svg" alt="Directeur Général DYG-BTP">
-        </div>
-        <div class="eq-membre-info">
-          <h3 class="eq-membre-nom">Directeur Général</h3>
-          <p class="eq-membre-poste">Direction Générale</p>
-          <p class="eq-membre-email"><i class="fas fa-envelope"></i> contact@dyg-btp.com</p>
-          <p class="eq-membre-desc">Il incarne le leadership et la vision stratégique de DYG-BTP. Son engagement envers l'excellence guide chaque décision pour le développement durable de l'entreprise.</p>
-        </div>
-      </div>
-
-      <!-- Membre 2 -->
-      <div class="eq-membre-card">
-        <div class="eq-membre-photo">
-          <img src="images/team-directrice.svg" alt="Responsable Administrative DYG-BTP">
-        </div>
-        <div class="eq-membre-info">
-          <h3 class="eq-membre-nom">Responsable Administrative</h3>
-          <p class="eq-membre-poste">Administration & RH</p>
-          <p class="eq-membre-email"><i class="fas fa-envelope"></i> admin@dyg-btp.com</p>
-          <p class="eq-membre-desc">Elle assure la coordination administrative de l'ensemble des projets, veillant au respect des délais et à la qualité des livrables documentaires.</p>
-        </div>
-      </div>
-
-      <!-- Membre 3 -->
-      <div class="eq-membre-card">
-        <div class="eq-membre-photo">
-          <img src="images/team-chef-projet.svg" alt="Chef de Projet DYG-BTP">
-        </div>
-        <div class="eq-membre-info">
-          <h3 class="eq-membre-nom">Chef de Projet</h3>
-          <p class="eq-membre-poste">Gestion de Projets</p>
-          <p class="eq-membre-email"><i class="fas fa-envelope"></i> projets@dyg-btp.com</p>
-          <p class="eq-membre-desc">Coordinateur principal des projets, il garantit la bonne exécution des missions et le respect des engagements contractuels auprès de nos clients.</p>
-        </div>
-      </div>
-
-      <!-- Membre 4 -->
-      <div class="eq-membre-card">
-        <div class="eq-membre-photo">
-          <img src="images/team-topographe.svg" alt="Responsable Approvisionnement DYG-BTP">
-        </div>
-        <div class="eq-membre-info">
-          <h3 class="eq-membre-nom">Chef Approvisionnement</h3>
-          <p class="eq-membre-poste">Achats & Logistique</p>
-          <p class="eq-membre-email"><i class="fas fa-envelope"></i> logistique@dyg-btp.com</p>
-          <p class="eq-membre-desc">Responsable de la chaîne d'approvisionnement, il optimise les achats et la logistique pour garantir la disponibilité des ressources sur nos chantiers.</p>
-        </div>
-      </div>
-
-    </div>
+    <div class="eq-membres-grid" aria-busy="true"></div>
   </div>
 </main>
 
@@ -153,6 +99,12 @@
   </div>
 </footer>
 
-<script src="js/nav.js?v=1" defer></script>
+<script src="js/i18n.js?v=5"></script>
+<script src="js/motion.js?v=3"></script>
+<script src="js/nav.js?v=2" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="admin/supabase-config.js?v=15"></script>
+<script src="js/cms-content.js?v=22"></script>
+<script src="js/equipe.js?v=1" defer></script>
 </body>
 </html>

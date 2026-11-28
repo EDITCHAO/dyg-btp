@@ -6,11 +6,11 @@
     <title>Équipe Travaux — DYG-BTP</title>
     <link rel="icon" type="image/png" href="logo-dyg-btp.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/dyg.css">
+    <link rel="stylesheet" href="css/dyg.css?v=9">
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/inger-style.css">
-    <link rel="stylesheet" href="css/apropos.css">
-    <link rel="stylesheet" href="css/equipe.css">
+    <link rel="stylesheet" href="css/inger-style.css?v=9">
+    <link rel="stylesheet" href="css/apropos.css?v=9">
+    <link rel="stylesheet" href="css/equipe.css?v=4">
 </head>
 <body>
 
@@ -83,57 +83,7 @@
   </div>
 
   <div class="eq-container">
-    <div class="eq-membres-grid">
-
-      <div class="eq-membre-card">
-        <div class="eq-membre-photo">
-          <img src="images/team-directeur.svg" alt="Directeur Travaux DYG-BTP">
-        </div>
-        <div class="eq-membre-info">
-          <h3 class="eq-membre-nom">Directeur des Travaux</h3>
-          <p class="eq-membre-poste">Direction Technique</p>
-          <p class="eq-membre-email"><i class="fas fa-envelope"></i> travaux@dyg-btp.com</p>
-          <p class="eq-membre-desc">Il supervise l'ensemble des opérations de construction, coordonne les équipes sur le terrain et garantit la conformité aux normes techniques.</p>
-        </div>
-      </div>
-
-      <div class="eq-membre-card">
-        <div class="eq-membre-photo">
-          <img src="images/team-chef-projet.svg" alt="Chef Chantier DYG-BTP">
-        </div>
-        <div class="eq-membre-info">
-          <h3 class="eq-membre-nom">Chef de Chantier</h3>
-          <p class="eq-membre-poste">Conduite de Travaux</p>
-          <p class="eq-membre-email"><i class="fas fa-envelope"></i> chantier@dyg-btp.com</p>
-          <p class="eq-membre-desc">Responsable de l'exécution quotidienne des travaux, il coordonne les équipes d'ouvriers et veille au respect des plannings et des normes qualité.</p>
-        </div>
-      </div>
-
-      <div class="eq-membre-card">
-        <div class="eq-membre-photo">
-          <img src="images/team-topographe.svg" alt="Ingénieur Structure DYG-BTP">
-        </div>
-        <div class="eq-membre-info">
-          <h3 class="eq-membre-nom">Ingénieur Structure</h3>
-          <p class="eq-membre-poste">Études & Calculs</p>
-          <p class="eq-membre-email"><i class="fas fa-envelope"></i> structure@dyg-btp.com</p>
-          <p class="eq-membre-desc">Spécialiste des calculs de structure, il conçoit des solutions techniques robustes et durables adaptées à chaque projet de construction.</p>
-        </div>
-      </div>
-
-      <div class="eq-membre-card">
-        <div class="eq-membre-photo">
-          <img src="images/team-directrice.svg" alt="Ingénieur Voirie DYG-BTP">
-        </div>
-        <div class="eq-membre-info">
-          <h3 class="eq-membre-nom">Ingénieur Voirie & Réseaux</h3>
-          <p class="eq-membre-poste">Infrastructures Routières</p>
-          <p class="eq-membre-email"><i class="fas fa-envelope"></i> voirie@dyg-btp.com</p>
-          <p class="eq-membre-desc">Experte en infrastructures routières et réseaux d'assainissement, elle pilote les études et travaux de voirie avec précision et efficacité.</p>
-        </div>
-      </div>
-
-    </div>
+    <div class="eq-membres-grid" aria-busy="true"></div>
   </div>
 </main>
 
@@ -145,6 +95,12 @@
   </div>
 </footer>
 
-<script src="js/nav.js?v=1" defer></script>
+<script src="js/i18n.js?v=5"></script>
+<script src="js/motion.js?v=3"></script>
+<script src="js/nav.js?v=2" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="admin/supabase-config.js?v=15"></script>
+<script src="js/cms-content.js?v=22"></script>
+<script src="js/equipe.js?v=1" defer></script>
 </body>
 </html>

@@ -8,23 +8,29 @@
     const dotsWrap= document.getElementById('temoDots');
     if (!track) return;
 
-    const slides  = track.querySelectorAll('.temo-slide');
-    const total   = slides.length;
+    let slides  = [];
+    let dots = [];
     let current   = 0;
     let timer;
 
-    /* Créer les points */
-    slides.forEach((_, i) => {
-        const dot = document.createElement('button');
-        dot.className = 'temo-dot' + (i === 0 ? ' active' : '');
-        dot.setAttribute('aria-label', `Témoignage ${i + 1}`);
-        dot.addEventListener('click', () => goTo(i));
-        dotsWrap.appendChild(dot);
-    });
-
-    const dots = dotsWrap.querySelectorAll('.temo-dot');
+    function refresh() {
+        slides = Array.from(track.querySelectorAll('.temo-slide'));
+        dotsWrap.innerHTML = '';
+        slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'temo-dot' + (i === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `${document.documentElement.lang === 'en' ? 'Testimonial' : 'Témoignage'} ${i + 1}`);
+            dot.addEventListener('click', () => goTo(i));
+            dotsWrap.appendChild(dot);
+        });
+        dots = Array.from(dotsWrap.querySelectorAll('.temo-dot'));
+        current = 0;
+        track.style.transform = 'translateX(0)';
+    }
 
     function goTo(index) {
+        const total = slides.length;
+        if (!total) return;
         current = (index + total) % total;
         track.style.transform = `translateX(-${current * 100}%)`;
         dots.forEach((d, i) => d.classList.toggle('active', i === current));
@@ -33,7 +39,7 @@
 
     function resetTimer() {
         clearInterval(timer);
-        timer = setInterval(() => goTo(current + 1), 5000);
+        if (slides.length > 1) timer = setInterval(() => goTo(current + 1), 5000);
     }
 
     /* Flèches */
@@ -48,6 +54,16 @@
         if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
     });
 
-    /* Démarrer */
+    window.addEventListener('dyg:testimonials-updated', () => {
+        refresh();
+        resetTimer();
+    });
+    window.addEventListener('dyg:lang', () => {
+        refresh();
+        resetTimer();
+    });
+
+    /* Initialiser le carrousel */
+    refresh();
     resetTimer();
 })();

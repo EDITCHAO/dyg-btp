@@ -109,8 +109,9 @@
   el.setAttribute("role", "dialog"); 
   el.setAttribute("aria-label", "Cookies");
 
-  function render() {
-    var t = T[getLang()];
+  function render(forceLang) {
+    var lang = forceLang === 'en' || forceLang === 'fr' ? forceLang : getLang();
+    var t = T[lang];
 
     el.innerHTML =
       '<div class="ck-card">' +
@@ -211,8 +212,13 @@
   };
 
   // Met à jour la langue de la bannière si elle est affichée
+  document.addEventListener("dyg:lang", function (event) {
+    render(event.detail && event.detail.lang);
+    if (el.classList.contains("show")) show();
+  });
+
   document.addEventListener("DOMContentLoaded", function() {
-    document.querySelectorAll(".lang-btn").forEach(function(b) {
+    document.querySelectorAll(".lang-btn, .lang-opt").forEach(function(b) {
       b.addEventListener("click", function() { 
         setTimeout(function() { 
           if (el.classList.contains("show")) { 

@@ -6,11 +6,11 @@
     <title>HSSE / QHSE — DYG-BTP</title>
     <link rel="icon" type="image/png" href="logo-dyg-btp.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/dyg.css">
+    <link rel="stylesheet" href="css/dyg.css?v=9">
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/inger-style.css">
-    <link rel="stylesheet" href="css/apropos.css">
-    <link rel="stylesheet" href="css/equipe.css">
+    <link rel="stylesheet" href="css/inger-style.css?v=9">
+    <link rel="stylesheet" href="css/apropos.css?v=9">
+    <link rel="stylesheet" href="css/equipe.css?v=4">
 </head>
 <body>
 
@@ -104,57 +104,7 @@
       </div>
     </div>
 
-    <div class="eq-membres-grid">
-
-      <div class="eq-membre-card">
-        <div class="eq-membre-photo">
-          <img src="images/team-directeur.svg" alt="Responsable QHSE DYG-BTP">
-        </div>
-        <div class="eq-membre-info">
-          <h3 class="eq-membre-nom">Responsable HSSE / QHSE</h3>
-          <p class="eq-membre-poste">Qualité, Hygiène, Sécurité</p>
-          <p class="eq-membre-email"><i class="fas fa-envelope"></i> qhse@dyg-btp.com</p>
-          <p class="eq-membre-desc">Il pilote la politique SST de l'entreprise, assure la conformité aux normes et coordonne les audits de sécurité sur tous les chantiers DYG-BTP.</p>
-        </div>
-      </div>
-
-      <div class="eq-membre-card">
-        <div class="eq-membre-photo">
-          <img src="images/team-chef-projet.svg" alt="Inspecteur Sécurité DYG-BTP">
-        </div>
-        <div class="eq-membre-info">
-          <h3 class="eq-membre-nom">Inspecteur Sécurité</h3>
-          <p class="eq-membre-poste">Contrôle & Prévention</p>
-          <p class="eq-membre-email"><i class="fas fa-envelope"></i> securite@dyg-btp.com</p>
-          <p class="eq-membre-desc">Il effectue les inspections régulières sur les chantiers, identifie les risques et met en place des mesures préventives pour garantir la sécurité de tous.</p>
-        </div>
-      </div>
-
-      <div class="eq-membre-card">
-        <div class="eq-membre-photo">
-          <img src="images/team-topographe.svg" alt="Responsable Environnement DYG-BTP">
-        </div>
-        <div class="eq-membre-info">
-          <h3 class="eq-membre-nom">Responsable Environnement</h3>
-          <p class="eq-membre-poste">Protection Environnementale</p>
-          <p class="eq-membre-email"><i class="fas fa-envelope"></i> environnement@dyg-btp.com</p>
-          <p class="eq-membre-desc">Spécialiste en gestion environnementale, il veille à minimiser l'impact écologique de nos activités et à respecter les réglementations en vigueur.</p>
-        </div>
-      </div>
-
-      <div class="eq-membre-card">
-        <div class="eq-membre-photo">
-          <img src="images/team-directrice.svg" alt="Responsable Qualité DYG-BTP">
-        </div>
-        <div class="eq-membre-info">
-          <h3 class="eq-membre-nom">Responsable Qualité</h3>
-          <p class="eq-membre-poste">Management de la Qualité</p>
-          <p class="eq-membre-email"><i class="fas fa-envelope"></i> qualite@dyg-btp.com</p>
-          <p class="eq-membre-desc">Elle gère le système de management de la qualité, coordonne les processus d'amélioration continue et prépare la certification ISO 9001:2015.</p>
-        </div>
-      </div>
-
-    </div>
+    <div class="eq-membres-grid" aria-busy="true"></div>
   </div>
 </main>
 
@@ -166,6 +116,12 @@
   </div>
 </footer>
 
-<script src="js/nav.js?v=1" defer></script>
+<script src="js/i18n.js?v=5"></script>
+<script src="js/motion.js?v=3"></script>
+<script src="js/nav.js?v=2" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="admin/supabase-config.js?v=15"></script>
+<script src="js/cms-content.js?v=22"></script>
+<script src="js/equipe.js?v=1" defer></script>
 </body>
 </html>

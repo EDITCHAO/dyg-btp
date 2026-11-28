@@ -226,7 +226,7 @@
 }
 
 .ap-equipe-card:hover .ap-equipe-img img {
-    transform: scale(1.06);
+    transform: none;
 }
 
 /* QHSE card spéciale */
