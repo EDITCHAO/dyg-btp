@@ -248,9 +248,10 @@
       if (!people.length) return false;
       grid.innerHTML = people.map(function (m) {
         var photo = m.photo || m.photo_url;
+        var letters = String(m.nom || '').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
         var photoHtml = photo
           ? '<img src="' + esc(fixUrl(photo)) + '" alt="' + esc(m.nom) + '" width="640" height="800" decoding="async" fetchpriority="high" loading="eager" onerror="this.style.display=\'none\'">'
-          : '';
+          : '<span class="eq-membre-initials">' + esc(letters) + '</span>';
         return '<div class="eq-membre-card">' +
           '<div class="eq-membre-photo">' + photoHtml + '</div>' +
           '<div class="eq-membre-info">' +
@@ -294,7 +295,17 @@
       paint(membres);
       return;
     }
-    if (!paint(cached)) {
+    if (paint(cached)) return;
+
+    var published = [];
+    try {
+      var file = await fetch('data/equipe.json?v=1', { cache: 'force-cache' });
+      if (file.ok) {
+        var roster = await file.json();
+        published = roster[equipe] || [];
+      }
+    } catch (_) { published = []; }
+    if (!paint(published)) {
       grid.innerHTML = '<p class="eq-membres-vide">Aucun membre publié pour le moment.</p>';
       grid.removeAttribute('aria-busy');
     }

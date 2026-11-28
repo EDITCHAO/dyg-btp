@@ -1,0 +1,18 @@
+{
+  "administration": [
+    {
+      "nom": "YANA Douguemaga",
+      "poste": "Directeur Général",
+      "email": "contact@dyg-btp.com",
+      "statut": "publié"
+    },
+    {
+      "nom": "EDITCHAO Sam Euloge",
+      "poste": "Responsable communication & informaticien",
+      "email": "editchaosam@gmail.com",
+      "statut": "publié"
+    }
+  ],
+  "travaux": [],
+  "qhse": []
+}
