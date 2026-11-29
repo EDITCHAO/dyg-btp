@@ -58,12 +58,9 @@ Nom de domaine plus tard : `dyg-btp.com` et `www.dyg-btp.com` ne sont pas encore
 
 ## 3. Garder Supabase actif
 
-Sur l’offre gratuite, un projet Supabase inactif plusieurs jours se met en pause. Deux envois automatiques font une lecture publique d’une seule ligne (`membres_equipe`, colonne `id`) :
+Sur l’offre gratuite, un projet Supabase inactif plusieurs jours se met en pause. Vercel envoie chaque jour à 08:00 UTC une lecture publique d’une seule ligne (`membres_equipe`, colonne `id`) vers `/api/keepalive`. Le code est `frontend/api/keepalive.js`. Sur le plan Hobby, Vercel n’autorise qu’une exécution par jour : c’est suffisant pour éviter la pause.
 
-- GitHub Actions, tous les jours à 08:00 UTC : `.github/workflows/supabase-keepalive.yml`. On peut aussi le lancer à la main dans l’onglet Actions du dépôt, bouton « Run workflow ».
-- Vercel Cron, même horaire, qui appelle `/api/keepalive`. Le code est `frontend/api/keepalive.js`. Sur le plan Hobby, Vercel n’autorise qu’une exécution par jour : c’est suffisant.
-
-Les deux utilisent la clé publique déjà présente dans `frontend/public/admin/supabase-config.js`. Ils ne lisent pas les messages, les candidatures ni les mots de passe.
+Cette lecture utilise la clé publique déjà présente dans `frontend/public/admin/supabase-config.js`. Elle ne lit pas les messages, les candidatures ni les mots de passe.
 
 Pour verrouiller l’adresse `/api/keepalive` : dans Vercel → Settings → Environment Variables, créer `CRON_SECRET` avec une longue valeur aléatoire, puis redéployer. Vercel l’envoie tout seul à la tâche planifiée. Sans cette variable, l’adresse reste ouverte mais ne fait qu’une lecture publique.
 
@@ -99,7 +96,7 @@ Les images d’équipe et de domaines ont une taille adaptée au web. Les textes
 - Les images dans `/images` sont mises en cache une semaine. Après un remplacement de photo, le nom du fichier peut être changé si l’ancienne image reste affichée.
 - Ne pas déployer les fichiers `tmp-*` ni un dossier `node_modules`.
 - Avant un push : vérifier la page concernée en local, y compris une page qui partage le même script.
-- Le journal GitHub Actions « Supabase keepalive » doit rester vert. Un échec veut dire que la base n’a pas répondu.
+- Dans Vercel → Settings → Cron Jobs, la tâche `/api/keepalive` doit apparaître après le déploiement. Un échec veut dire que la base n’a pas répondu. Le jeton GitHub actuel n’a pas le droit `workflow`, donc une Action GitHub ne peut pas être ajoutée tant que ce droit n’est pas activé sur le jeton.
 - Exporter de temps en temps une sauvegarde Supabase (Database → Backups, ou un export SQL depuis le tableau de bord) et la garder hors du dépôt.
 
 ## 6. Astuces sécurité
