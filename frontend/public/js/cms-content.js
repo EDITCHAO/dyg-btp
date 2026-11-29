@@ -299,7 +299,7 @@
 
     var published = [];
     try {
-      var file = await fetch('data/equipe.json?v=1', { cache: 'force-cache' });
+      var file = await fetch('data/equipe.json?v=2', { cache: 'force-cache' });
       if (file.ok) {
         var roster = await file.json();
         published = roster[equipe] || [];

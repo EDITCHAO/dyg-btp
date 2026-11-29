@@ -3,13 +3,19 @@
     {
       "nom": "YANA Douguemaga",
       "poste": "Directeur Général",
+      "dept": "Direction",
       "email": "contact@dyg-btp.com",
+      "desc": "Il incarne le leadership et la vision stratégique de DYG-BTP. Son engagement envers l'excellence guide chaque décision pour le développement durable de l'entreprise.",
+      "photo": "images/equipe/yana-douguemaga.jpg",
       "statut": "publié"
     },
     {
       "nom": "EDITCHAO Sam Euloge",
-      "poste": "Responsable communication & informaticien",
+      "poste": "Responsable Communication & informaticien",
+      "dept": "Communication & informaticien",
       "email": "editchaosam@gmail.com",
+      "desc": "Il se distingue par sa polyvalence dans les domaines de la communication et du développement informatique. Il assure la gestion de la communication digitale de l’entreprise, valorise son image de marque et pilote la création de contenus et de supports de communication adaptés à ses objectifs.\n\nEn parallèle, il conçoit, développe et assure le suivi des solutions informatiques et des logiciels destinés à optimiser les activités de l’entreprise. Grâce à sa maîtrise des technologies numériques, il contribue à la digitalisation des processus, à l’amélioration des outils de travail et à l’innovation technologique.\n\nSon expertise constitue un véritable atout pour renforcer la visibilité, l’efficacité opérationnelle et la transformation numérique de DYG BTP.",
+      "photo": "images/equipe/editchao-sam-euloge.jpg",
       "statut": "publié"
     }
   ],
