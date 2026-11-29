@@ -26,7 +26,7 @@ Côté administration, après connexion :
 - Demandes de devis, demandes de service, messages, candidatures.
 - Comptes administrateurs et journal de sécurité.
 
-La lecture publique ne voit que les contenus au statut publié. L’écriture des formulaires est limitée par les règles Supabase. Le back-office n’est pas référencé.
+La lecture publique ne voit que les contenus au statut publié. L’écriture des formulaires est limitée par les règles Supabase. La page de connexion du back-office est visible par Google. L’accès aux données reste protégé par le mot de passe.
 
 ## 2. Déployer le site
 
@@ -54,13 +54,34 @@ npx serve public -p 3000
 
 Puis ouvrir http://127.0.0.1:3000
 
-Nom de domaine plus tard : `dyg-btp.com` et `www.dyg-btp.com` ne sont pas encore enregistrés dans le DNS. Quand le domaine sera acheté, l’ajouter dans Vercel → Settings → Domains, puis chez le registrar copier les enregistrements indiqués par Vercel. Ensuite remplacer `https://dyg-btp.vercel.app` par `https://www.dyg-btp.com` dans `frontend/public/sitemap.xml`, `frontend/public/robots.txt`, et les liens canoniques des pages. Tant que le domaine n’existe pas, les moteurs doivent pointer vers l’adresse Vercel, sinon ils cherchent une adresse vide.
+## 2 bis. Utiliser un domaine .tg
+
+Le nom visé est `dyg-btp.tg`. Au 29 novembre 2026, ce nom n’existe pas encore dans le DNS : il faut d’abord l’acheter. Cet achat est payé au bureau d’enregistrement du `.tg`, pas à Vercel et pas à Supabase. Le réveil de la base ne fait pas partie de cette facture.
+
+1. Acheter `dyg-btp.tg` (et `www.dyg-btp.tg` si le registrar le propose) auprès d’un registrar qui vend le `.tg`.
+2. Ouvrir le projet sur https://vercel.com, puis Settings → Domains.
+3. Ajouter `dyg-btp.tg`, puis `www.dyg-btp.tg`.
+4. Vercel affiche les enregistrements DNS à copier. Les coller tels quels chez le registrar. Ne pas inventer d’autres adresses.
+5. Attendre que Vercel marque le domaine comme valide et que le cadenas HTTPS soit actif. Cela peut prendre de quelques minutes à quelques heures.
+6. Quand https://dyg-btp.tg ouvre le site, remplacer `https://dyg-btp.vercel.app` par `https://dyg-btp.tg` dans `frontend/public/sitemap.xml`, `frontend/public/robots.txt` et les liens canoniques. Tant que le `.tg` ne répond pas, Google doit continuer à utiliser l’adresse Vercel.
+
+L’adresse `dyg-btp.vercel.app` continue de fonctionner après le branchement du domaine.
 
 ## 3. Garder Supabase actif
 
 Sur l’offre gratuite, un projet Supabase inactif plusieurs jours se met en pause. Vercel envoie chaque jour à 08:00 UTC une lecture publique d’une seule ligne (`membres_equipe`, colonne `id`) vers `/api/keepalive`. Le code est `frontend/api/keepalive.js`. Sur le plan Hobby, Vercel n’autorise qu’une exécution par jour : c’est suffisant pour éviter la pause.
 
+Cette tâche ne crée pas de facture supplémentaire. Les Cron Jobs sont inclus dans le plan gratuit Hobby, et un compte Hobby ne peut pas acheter d’usage en plus : il reste dans son plafond gratuit. Une lecture par jour reste très loin de ce plafond. Supabase, sur l’offre gratuite, ne facture pas non plus cette lecture. Le seul paiement séparé est l’achat du nom de domaine, s’il est commandé.
+
 Cette lecture utilise la clé publique déjà présente dans `frontend/public/admin/supabase-config.js`. Elle ne lit pas les messages, les candidatures ni les mots de passe.
+
+Pour vérifier que la tâche existe :
+
+1. Ouvrir https://vercel.com et le projet `dyg-btp`.
+2. Dans la colonne de gauche, ouvrir Schedules, puis l’onglet Cron Jobs.
+3. La ligne attendue est le chemin `/api/keepalive`, horaire `0 8 * * *` (une fois par jour, entre 08:00 et 08:59 UTC).
+4. Si la liste est vide, ouvrir le dernier déploiement de production et confirmer qu’il est vert. Le Root Directory du projet doit rester `frontend`. Sur le même onglet, le bouton ne doit pas indiquer que les Cron Jobs sont désactivés.
+5. Pour voir si l’appel a vraiment eu lieu : sur la ligne `/api/keepalive`, cliquer View Logs. Le filtre des journaux devient `requestPath:/api/keepalive`.
 
 Pour verrouiller l’adresse `/api/keepalive` : dans Vercel → Settings → Environment Variables, créer `CRON_SECRET` avec une longue valeur aléatoire, puis redéployer. Vercel l’envoie tout seul à la tâche planifiée. Sans cette variable, l’adresse reste ouverte mais ne fait qu’une lecture publique.
 
@@ -70,11 +91,11 @@ Si le projet est déjà en pause, le réveil automatique ne suffit pas : ouvrir 
 
 Fichiers ajoutés :
 
-- `frontend/public/robots.txt` autorise le site, interdit `/admin` et les pages de test, et indique le sitemap.
-- `frontend/public/sitemap.xml` liste les pages publiques.
+- `frontend/public/robots.txt` autorise le site et le back-office, interdit seulement les pages de test, et indique le sitemap.
+- `frontend/public/sitemap.xml` liste les pages publiques et la page `/admin`.
 - Chaque page publique a un titre, une description et une adresse canonique vers `https://dyg-btp.vercel.app/...`.
 - La page d’accueil contient les données structurées (entreprise, adresse à Lomé, téléphone, quatre domaines).
-- Le back-office et les pages `test-*.html` portent `noindex`.
+- Les pages `test-*.html` portent `noindex`. Le back-office est indexable.
 
 Pour que Google affiche le site :
 
@@ -96,7 +117,7 @@ Les images d’équipe et de domaines ont une taille adaptée au web. Les textes
 - Les images dans `/images` sont mises en cache une semaine. Après un remplacement de photo, le nom du fichier peut être changé si l’ancienne image reste affichée.
 - Ne pas déployer les fichiers `tmp-*` ni un dossier `node_modules`.
 - Avant un push : vérifier la page concernée en local, y compris une page qui partage le même script.
-- Dans Vercel → Settings → Cron Jobs, la tâche `/api/keepalive` doit apparaître après le déploiement. Un échec veut dire que la base n’a pas répondu. Le jeton GitHub actuel n’a pas le droit `workflow`, donc une Action GitHub ne peut pas être ajoutée tant que ce droit n’est pas activé sur le jeton.
+- La vérification de `/api/keepalive` se fait dans Schedules → Cron Jobs, comme décrit plus haut. Le jeton GitHub actuel n’a pas le droit `workflow`, donc une Action GitHub ne peut pas être ajoutée tant que ce droit n’est pas activé sur le jeton.
 - Exporter de temps en temps une sauvegarde Supabase (Database → Backups, ou un export SQL depuis le tableau de bord) et la garder hors du dépôt.
 
 ## 6. Astuces sécurité
@@ -107,5 +128,5 @@ Les images d’équipe et de domaines ont une taille adaptée au web. Les textes
 - Créer les comptes admin depuis le back-office, avec un mot de passe long, un compte par personne. Retirer un compte qui n’est plus utilisé.
 - Le journal de sécurité sert à voir les connexions et les modifications. Le consulter si quelque chose a changé sans raison.
 - Les en-têtes envoyés par Vercel empêchent le site d’être inclus dans une autre page, bloquent le reniflage de type de fichier, et n’autorisent pas la caméra, le micro ni la géolocalisation.
-- `/admin` n’est pas un secret d’adresse : sa protection est le mot de passe et les règles Supabase. Ne pas le désigner dans `robots.txt` ne le rendrait pas privé ; `noindex` évite seulement qu’il apparaisse dans Google.
+- La page `/admin` peut apparaître dans Google. Sa protection est le mot de passe et les règles Supabase, pas le fait de la cacher.
 - Ne pas coller de données clients (messages, candidatures) dans un fichier du dépôt ni dans une conversation.
